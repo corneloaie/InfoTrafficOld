@@ -43,7 +43,7 @@ dependencies {
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.tooling)
     implementation(libs.androidx.ui.tooling.preview)
-    implementation(libs.androidx.foundation)
+    implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.material)
     implementation(libs.androidx.activity.compose)
     implementation(libs.kotlinx.coroutines.android)

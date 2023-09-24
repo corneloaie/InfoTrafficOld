@@ -2,10 +2,11 @@ import com.android.build.gradle.internal.ide.kmp.KotlinAndroidSourceSetMarker.Co
 import org.jetbrains.kotlin.gradle.dsl.KotlinCompile
 
 plugins {
-    kotlin("multiplatform")
-    kotlin("native.cocoapods")
-    id("com.android.library")
-    kotlin("plugin.serialization") version "1.9.10"
+    alias(libs.plugins.kotlinMultiplatform)
+    alias(libs.plugins.cocoapods)
+    alias(libs.plugins.androidLibrary)
+    alias(libs.plugins.serialization)
+    alias(libs.plugins.compose)
 }
 
 @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
@@ -42,6 +43,13 @@ kotlin {
                 implementation(libs.kotlinx.coroutines.core)
                 implementation(libs.ktor.negotiation)
                 implementation(libs.ktor.serialization)
+                implementation(libs.ktor.logging)
+                implementation(libs.apiresult)
+                implementation(compose.foundation)
+                implementation(compose.material)
+                implementation(compose.ui)
+                @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
+                implementation(compose.components.resources)
             }
         }
         val commonTest by getting {

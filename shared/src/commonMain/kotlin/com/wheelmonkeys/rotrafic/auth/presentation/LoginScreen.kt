@@ -8,66 +8,116 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Button
-import androidx.compose.material.Text
-import androidx.compose.material.TextField
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.TextUnit
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
+import com.wheelmonkeys.rotrafic.core.presentation.util.FillSpaceWithMinSize
 
 @Composable
-fun LoginScreen() {
+fun LoginScreen(modifier: Modifier = Modifier) {
     Column(
-        modifier = Modifier.fillMaxSize()
-            .padding(16.dp)
+        modifier = modifier.fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(RoTraficTheme.dimensions.size05)
     ) {
+        Header()
+
+        Spacer(modifier = Modifier.height(RoTraficTheme.dimensions.size10))
+
+        Credentials()
+
+        Spacer(modifier = Modifier.height(RoTraficTheme.dimensions.size04))
+
+        AccountControls()
+
+        FillSpaceWithMinSize(RoTraficTheme.dimensions.size10)
+
+        Button(
+            modifier = Modifier.fillMaxWidth()
+                .height(RoTraficTheme.dimensions.size09),
+            onClick = {},
+            shape = RoTraficTheme.shapes.roundedCornerShape04,
+        ) {
+            Text(
+                text = "Sign in",
+                style = RoTraficTheme.typography.button2,
+            )
+        }
+
+        Spacer(modifier = Modifier.height(RoTraficTheme.dimensions.size04))
+    }
+}
+
+@Composable
+fun Header(modifier: Modifier = Modifier) {
+    Column(modifier = modifier) {
         Text(
             text = "Let's sign you in.",
+            style = RoTraficTheme.typography.header1,
         )
+
+        Spacer(modifier = Modifier.height(RoTraficTheme.dimensions.size05))
 
         Text(
             text = "Welcome back.",
+            style = RoTraficTheme.typography.header2,
         )
+
+        Spacer(modifier = Modifier.height(RoTraficTheme.dimensions.size01))
+
         Text(
             text = "You've been missed!",
+            style = RoTraficTheme.typography.header2,
         )
-        TextField(
+    }
+}
+
+
+@Composable
+fun Credentials(modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(RoTraficTheme.dimensions.size05)
+    ) {
+        OutlinedTextField(
+            modifier = modifier.fillMaxWidth(),
             value = "Email",
             onValueChange = {},
         )
-        TextField(
+        OutlinedTextField(
+            modifier = modifier.fillMaxWidth(),
             value = "Password",
             onValueChange = {},
-        )
 
-        Spacer(
-            modifier = Modifier.height(16.dp)
-        )
+            )
+    }
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+}
+
+@Composable
+fun AccountControls(modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        TextButton(
+            onClick = {},
         ) {
             Text(
                 text = "Don't have an account?",
             )
-            Text(
-                text = "Register",
-            )
         }
-
-        Spacer(
-            modifier = Modifier.height(16.dp)
-        )
-
-        Button(
+        TextButton(
             onClick = {},
         ) {
             Text(
-                text = "Sign in",
-                fontSize = 20.sp,
+                text = "Register",
             )
         }
     }

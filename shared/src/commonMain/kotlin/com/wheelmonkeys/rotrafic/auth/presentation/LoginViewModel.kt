@@ -1,4 +1,6 @@
 package com.wheelmonkeys.rotrafic.auth.presentation
 
-class LoginViewModel {
+import cafe.adriel.voyager.core.model.ScreenModel
+
+class LoginViewModel: ScreenModel {
 }

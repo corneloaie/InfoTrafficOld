@@ -3,7 +3,6 @@ package com.wheelmonkeys.rotrafic.android
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.wheelmonkeys.rotrafic.App
@@ -16,11 +15,6 @@ class MainActivity : ComponentActivity() {
             App()
         }
     }
-}
-
-@Composable
-fun GreetingView(text: String) {
-    Text(text = text)
 }
 
 @Preview

@@ -136,4 +136,3 @@ val md_theme_dark_scrim = Color(0xFF000000)
 
 
 val md_seed = Color(0xFF124E78)
-

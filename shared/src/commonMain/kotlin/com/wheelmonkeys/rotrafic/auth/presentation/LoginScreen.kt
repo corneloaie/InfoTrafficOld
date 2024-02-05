@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.wheelmonkeys.rotrafic.auth.data.AuthStrings
 import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
 import com.wheelmonkeys.rotrafic.core.presentation.util.FillSpaceWithMinSize
 
@@ -45,7 +46,7 @@ fun LoginScreen(modifier: Modifier = Modifier) {
             shape = RoTraficTheme.shapes.roundedCornerShape04,
         ) {
             Text(
-                text = "Sign in",
+                text = AuthStrings.LOGIN_BUTTON_SIGN_IN.localize(),
                 style = RoTraficTheme.typography.button2,
             )
         }
@@ -58,23 +59,17 @@ fun LoginScreen(modifier: Modifier = Modifier) {
 fun Header(modifier: Modifier = Modifier) {
     Column(modifier = modifier) {
         Text(
-            text = "Let's sign you in.",
+            text = AuthStrings.LOGIN_TITLE.localize(),
             style = RoTraficTheme.typography.header1,
         )
 
         Spacer(modifier = Modifier.height(RoTraficTheme.dimensions.size05))
 
         Text(
-            text = "Welcome back.",
+            text = AuthStrings.LOGIN_SUBTITLE.localize(),
             style = RoTraficTheme.typography.header2,
-        )
 
-        Spacer(modifier = Modifier.height(RoTraficTheme.dimensions.size01))
-
-        Text(
-            text = "You've been missed!",
-            style = RoTraficTheme.typography.header2,
-        )
+            )
     }
 }
 
@@ -87,15 +82,14 @@ fun Credentials(modifier: Modifier = Modifier) {
     ) {
         OutlinedTextField(
             modifier = modifier.fillMaxWidth(),
-            value = "Email",
+            value = AuthStrings.LOGIN_USERNAME_HINT.localize(),
             onValueChange = {},
         )
         OutlinedTextField(
             modifier = modifier.fillMaxWidth(),
-            value = "Password",
+            value = AuthStrings.LOGIN_PASSWORD_HINT.localize(),
             onValueChange = {},
-
-            )
+        )
     }
 
 }
@@ -110,14 +104,14 @@ fun AccountControls(modifier: Modifier = Modifier) {
             onClick = {},
         ) {
             Text(
-                text = "Don't have an account?",
+                text = AuthStrings.LOGIN_NO_ACCOUNT.localize(),
             )
         }
         TextButton(
             onClick = {},
         ) {
             Text(
-                text = "Register",
+                text = AuthStrings.LOGIN_REGISTER.localize(),
             )
         }
     }

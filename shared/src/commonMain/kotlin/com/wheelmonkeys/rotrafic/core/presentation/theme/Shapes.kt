@@ -14,5 +14,4 @@ data class Shapes(
     val roundedCornerShape04: RoundedCornerShape = RoundedCornerShape(16.dp),
     val roundedCornerShape05: RoundedCornerShape = RoundedCornerShape(20.dp),
     val roundedCornerShape06: RoundedCornerShape = RoundedCornerShape(24.dp),
-
-    )
+)

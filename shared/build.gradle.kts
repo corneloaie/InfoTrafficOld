@@ -36,11 +36,8 @@ kotlin {
 
         val commonMain by getting {
             dependencies {
-                implementation(libs.ktor.client.core)
+                implementation(libs.bundles.ktor)
                 implementation(libs.kotlinx.coroutines.core)
-                implementation(libs.ktor.negotiation)
-                implementation(libs.ktor.serialization)
-                implementation(libs.ktor.logging)
                 implementation(libs.apiresult)
                 implementation(compose.foundation)
                 implementation(compose.ui)
@@ -48,11 +45,15 @@ kotlin {
                 implementation(compose.components.resources)
                 implementation(compose.material3)
                 implementation(compose.materialIconsExtended)
+                implementation(libs.koin.core)
+                implementation(compose.animation)
+                implementation(libs.bundles.voyager)
             }
         }
         val commonTest by getting {
             dependencies {
                 implementation(kotlin("test"))
+                implementation(libs.koin.test)
             }
         }
 
@@ -83,6 +84,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
     sourceSets["main"].res.srcDirs("src/commonMain/resources", "src/androidMain/res")
     sourceSets["main"].resources.srcDirs("src/commonMain/resources")
 }

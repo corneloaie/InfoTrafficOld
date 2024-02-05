@@ -1,7 +1,7 @@
 package com.wheelmonkeys.rotrafic.core.presentation.util
 
 import androidx.compose.ui.window.ComposeUIViewController
-import com.wheelmonkeys.rotrafic.auth.presentation.LoginScreen
+import com.wheelmonkeys.rotrafic.App
 import platform.Foundation.NSLocale
 import platform.Foundation.preferredLanguages
 import platform.UIKit.UIDevice
@@ -11,7 +11,7 @@ class IOSPlatform: Platform {
 }
 
 @Suppress("unused", "FunctionName")
-fun MainViewController() = ComposeUIViewController { LoginScreen() }
+fun MainViewController() = ComposeUIViewController { App() }
 
 actual fun getPlatform(): Platform = IOSPlatform()
 actual val currentDeviceLanguage: String

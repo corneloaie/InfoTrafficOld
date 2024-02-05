@@ -1,7 +1,9 @@
 package com.wheelmonkeys.rotrafic
 
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import cafe.adriel.voyager.navigator.CurrentScreen
+import cafe.adriel.voyager.navigator.Navigator
 import com.wheelmonkeys.rotrafic.auth.presentation.LoginScreen
 import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
 
@@ -9,8 +11,10 @@ import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
 @Composable
 fun App() {
     RoTraficTheme {
-        Scaffold{
-            LoginScreen()
+        Navigator(LoginScreen()) { _ ->
+            Surface {
+                CurrentScreen()
+            }
         }
     }
 }

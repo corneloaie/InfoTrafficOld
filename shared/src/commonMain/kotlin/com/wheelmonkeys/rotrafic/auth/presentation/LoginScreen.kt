@@ -16,14 +16,22 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import cafe.adriel.voyager.core.model.rememberScreenModel
+import cafe.adriel.voyager.core.screen.Screen
 import com.wheelmonkeys.rotrafic.auth.data.AuthStrings
 import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
 import com.wheelmonkeys.rotrafic.core.presentation.util.FillSpaceWithMinSize
-
+class LoginScreen : Screen {
+    @Composable
+    override fun Content() {
+        val loginViewModel = rememberScreenModel { LoginScreenModel() }
+        _LoginScreen(loginScreenModel = loginViewModel)
+    }
+}
 @Composable
-fun LoginScreen(modifier: Modifier = Modifier) {
+private fun _LoginScreen(loginScreenModel: LoginScreenModel) {
     Column(
-        modifier = modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(RoTraficTheme.dimensions.size05)
     ) {

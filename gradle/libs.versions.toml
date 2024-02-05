@@ -1,20 +1,20 @@
 [versions]
 activity-compose = "1.8.2"
 agp = "8.4.0-alpha07"
-kotlin = "1.9.10"
+kotlin = "1.9.22"
 core-ktx = "1.12.0"
 junit = "4.13.2"
 androidx-test-ext-junit = "1.1.5"
 espresso-core = "3.5.1"
 appcompat = "1.6.1"
-kotlinxCoroutinesCore = "1.8.0-RC2"
+kotlinxCoroutinesCore = "1.7.3"
 ktorVersion = "2.3.4"
 ui-tooling = "1.6.0"
 ui-tooling-preview = "1.6.0"
 apiresult = "1.0.1"
-compose = "1.5.1"
+compose = "1.5.12"
 koin = "3.4.3"
-voyager = "1.0.0"
+voyager = "1.1.0-alpha02"
 
 
 [libraries]
@@ -56,5 +56,5 @@ cocoapods = { id = "org.jetbrains.kotlin.native.cocoapods", version.ref = "kotli
 
 [bundles]
 ktor = ["ktor-client-core", "ktor-negotiation", "ktor-serialization", "ktor-logging"]
-voyager = ["voyager-navigator", "voyager-screenModel", "voyager-bottomSheetNavigator", "voyager-tabNavigator", "voyager-transitions", "voyager-koin"]
+voyager = ["voyager-navigator", "voyager-screenModel", "voyager-koin", "voyager-tabNavigator", "voyager-transitions"]
 

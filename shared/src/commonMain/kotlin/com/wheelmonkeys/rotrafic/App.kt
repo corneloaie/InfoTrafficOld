@@ -11,8 +11,8 @@ import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
 @Composable
 fun App() {
     RoTraficTheme {
-        Navigator(LoginScreen()) { _ ->
-            Surface {
+        Surface {
+            Navigator(LoginScreen()) { _ ->
                 CurrentScreen()
             }
         }

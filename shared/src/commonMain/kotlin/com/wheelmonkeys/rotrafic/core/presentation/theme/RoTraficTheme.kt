@@ -43,7 +43,7 @@ fun RoTraficTheme(
     content: @Composable () -> Unit
 ) {
 
-    val colorScheme = if (isSystemInDarkTheme) LightColors else DarkColors
+    val colorScheme = if (isSystemInDarkTheme) DarkColors else LightColors
 
     CompositionLocalProvider(
         LocalDimensions provides Dimensions(),

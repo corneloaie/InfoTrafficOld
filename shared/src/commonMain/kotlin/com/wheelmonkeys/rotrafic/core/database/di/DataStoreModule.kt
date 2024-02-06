@@ -11,4 +11,6 @@ val dataStoreModule = module {
     single<DataStorePreferencesProvider> {
         DataStorePreferencesProviderImpl(path = get())
     }
+
+    single { get<DataStorePreferencesProvider>().provideDataStore() }
 }

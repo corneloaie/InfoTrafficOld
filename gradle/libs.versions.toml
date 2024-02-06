@@ -44,6 +44,7 @@ voyager-bottomSheetNavigator = { module = "cafe.adriel.voyager:voyager-bottom-sh
 voyager-tabNavigator = { module = "cafe.adriel.voyager:voyager-tab-navigator", version.ref = "voyager" }
 voyager-transitions = { module = "cafe.adriel.voyager:voyager-transitions", version.ref = "voyager" }
 voyager-koin = { module = "cafe.adriel.voyager:voyager-koin", version.ref = "voyager" }
+material = { module = "org.jetbrains.compose.material:material", version.ref = "compose" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
@@ -56,5 +57,5 @@ cocoapods = { id = "org.jetbrains.kotlin.native.cocoapods", version.ref = "kotli
 
 [bundles]
 ktor = ["ktor-client-core", "ktor-negotiation", "ktor-serialization", "ktor-logging"]
-voyager = ["voyager-navigator", "voyager-screenModel", "voyager-koin", "voyager-tabNavigator", "voyager-transitions"]
+voyager = ["voyager-navigator", "voyager-screenModel", "voyager-koin", "voyager-tabNavigator", "voyager-transitions", "voyager-bottomSheetNavigator"]
 

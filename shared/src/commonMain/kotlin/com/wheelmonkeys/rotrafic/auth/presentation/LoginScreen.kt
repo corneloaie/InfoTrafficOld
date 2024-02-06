@@ -21,6 +21,7 @@ import cafe.adriel.voyager.core.screen.Screen
 import com.wheelmonkeys.rotrafic.auth.data.AuthStrings
 import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
 import com.wheelmonkeys.rotrafic.core.presentation.util.FillSpaceWithMinSize
+
 class LoginScreen : Screen {
     @Composable
     override fun Content() {
@@ -47,17 +48,7 @@ private fun _LoginScreen(loginScreenModel: LoginScreenModel) {
 
         FillSpaceWithMinSize(RoTraficTheme.dimensions.size10)
 
-        Button(
-            modifier = Modifier.fillMaxWidth()
-                .height(RoTraficTheme.dimensions.size09),
-            onClick = {},
-            shape = RoTraficTheme.shapes.roundedCornerShape04,
-        ) {
-            Text(
-                text = AuthStrings.LOGIN_BUTTON_SIGN_IN.localize(),
-                style = RoTraficTheme.typography.button2,
-            )
-        }
+        LoginButton()
 
         Spacer(modifier = Modifier.height(RoTraficTheme.dimensions.size04))
     }
@@ -122,5 +113,20 @@ fun AccountControls(modifier: Modifier = Modifier) {
                 text = AuthStrings.LOGIN_REGISTER.localize(),
             )
         }
+    }
+}
+
+@Composable
+fun LoginButton(modifier: Modifier = Modifier) {
+    Button(
+        modifier = modifier.fillMaxWidth()
+            .height(RoTraficTheme.dimensions.size09),
+        onClick = {},
+        shape = RoTraficTheme.shapes.roundedCornerShape04,
+    ) {
+        Text(
+            text = AuthStrings.LOGIN_BUTTON_SIGN_IN.localize(),
+            style = RoTraficTheme.typography.button2,
+        )
     }
 }

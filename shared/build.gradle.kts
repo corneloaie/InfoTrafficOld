@@ -17,9 +17,17 @@ kotlin {
             }
         }
     }
-    iosX64()
-    iosArm64()
-    iosSimulatorArm64()
+
+    listOf(
+        iosX64(),
+        iosArm64(),
+        iosSimulatorArm64()
+    ).forEach { iosTarget ->
+        iosTarget.binaries.framework {
+            baseName = "shared"
+            isStatic = true
+        }
+    }
 
     cocoapods {
         summary = "Some description for the Shared Module"
@@ -47,6 +55,7 @@ kotlin {
                 implementation(compose.materialIconsExtended)
                 implementation(libs.koin.core)
                 implementation(compose.animation)
+                implementation(libs.material)
                 implementation(libs.bundles.voyager)
             }
         }

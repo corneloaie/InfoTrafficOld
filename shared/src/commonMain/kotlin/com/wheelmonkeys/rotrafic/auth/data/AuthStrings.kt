@@ -1,7 +1,7 @@
 package com.wheelmonkeys.rotrafic.auth.data
 
-import com.wheelmonkeys.rotrafic.core.presentation.util.Localize
-import com.wheelmonkeys.rotrafic.core.presentation.util.SupportedLanguages
+import com.wheelmonkeys.rotrafic.core.localization.Localize
+import com.wheelmonkeys.rotrafic.core.localization.SupportedLanguages
 
 enum class AuthStrings (override val supportedLanguages: SupportedLanguages) : Localize {
     LOGIN_TITLE(

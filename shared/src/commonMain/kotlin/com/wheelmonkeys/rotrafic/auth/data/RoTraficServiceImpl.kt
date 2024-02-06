@@ -1,8 +1,8 @@
 package com.wheelmonkeys.rotrafic.auth.data
 
 import com.wheelmonkeys.rotrafic.auth.domain.AuthService
+import com.wheelmonkeys.rotrafic.auth.domain.model.AuthResponse
 import com.wheelmonkeys.rotrafic.auth.domain.model.UserCredentials
-import com.wheelmonkeys.rotrafic.auth.domain.model.UserToken
 import com.wheelmonkeys.rotrafic.core.network.HttpRoutes
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -14,13 +14,13 @@ import io.ktor.http.contentType
 import pro.respawn.apiresult.ApiResult
 
 class AuthServiceImpl(private val client: HttpClient) : AuthService {
-    override suspend fun loginUser(userCredentials: UserCredentials): ApiResult<UserToken?> =
+    override suspend fun loginUser(userCredentials: UserCredentials): ApiResult<AuthResponse> =
         ApiResult {
             val response = client.post {
                 url(HttpRoutes.LOGIN)
                 contentType(ContentType.Application.Json)
                 setBody(userCredentials)
             }
-            response.body<UserToken>()
+            response.body<AuthResponse>()
         }
 }

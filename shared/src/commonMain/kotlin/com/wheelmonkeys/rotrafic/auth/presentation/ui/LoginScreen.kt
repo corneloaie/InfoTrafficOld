@@ -1,4 +1,4 @@
-package com.wheelmonkeys.rotrafic.auth.presentation
+package com.wheelmonkeys.rotrafic.auth.presentation.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,22 +15,30 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import cafe.adriel.voyager.core.model.rememberScreenModel
 import cafe.adriel.voyager.core.screen.Screen
+import cafe.adriel.voyager.koin.getScreenModel
 import com.wheelmonkeys.rotrafic.auth.data.AuthStrings
+import com.wheelmonkeys.rotrafic.auth.presentation.LoginIntent
+import com.wheelmonkeys.rotrafic.auth.presentation.LoginScreenModel
 import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
 import com.wheelmonkeys.rotrafic.core.presentation.util.FillSpaceWithMinSize
 
 class LoginScreen : Screen {
     @Composable
     override fun Content() {
-        val loginViewModel = rememberScreenModel { LoginScreenModel() }
-        _LoginScreen(loginScreenModel = loginViewModel)
+        val loginScreenModel = getScreenModel<LoginScreenModel>()
+        _LoginScreen(loginScreenModel = loginScreenModel)
     }
 }
+
 @Composable
 private fun _LoginScreen(loginScreenModel: LoginScreenModel) {
+
+    val state by loginScreenModel.state.collectAsState()
+
     Column(
         modifier = Modifier.fillMaxSize()
             .verticalScroll(rememberScrollState())
@@ -48,7 +56,11 @@ private fun _LoginScreen(loginScreenModel: LoginScreenModel) {
 
         FillSpaceWithMinSize(RoTraficTheme.dimensions.size10)
 
-        LoginButton()
+        LoginButton(
+            onIntent = loginScreenModel::acceptIntent,
+            username = state.username,
+            password = state.password
+        )
 
         Spacer(modifier = Modifier.height(RoTraficTheme.dimensions.size04))
     }
@@ -81,13 +93,17 @@ fun Credentials(modifier: Modifier = Modifier) {
     ) {
         OutlinedTextField(
             modifier = modifier.fillMaxWidth(),
-            value = AuthStrings.LOGIN_USERNAME_HINT.localize(),
+            value = "",
             onValueChange = {},
+            placeholder = { Text(text = AuthStrings.LOGIN_USERNAME_HINT.localize()) }
         )
         OutlinedTextField(
             modifier = modifier.fillMaxWidth(),
             value = AuthStrings.LOGIN_PASSWORD_HINT.localize(),
             onValueChange = {},
+            placeholder = { Text(text = AuthStrings.LOGIN_PASSWORD_HINT.localize()) },
+            isError = false,
+            supportingText = { Text(text = AuthStrings.LOGIN_PASSWORD_HINT.localize()) },
         )
     }
 
@@ -117,11 +133,16 @@ fun AccountControls(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun LoginButton(modifier: Modifier = Modifier) {
+fun LoginButton(
+    modifier: Modifier = Modifier,
+    username: String,
+    password: String,
+    onIntent: (LoginIntent) -> Unit
+) {
     Button(
         modifier = modifier.fillMaxWidth()
             .height(RoTraficTheme.dimensions.size09),
-        onClick = {},
+        onClick = { onIntent(LoginIntent.Login(username = username, password = password)) },
         shape = RoTraficTheme.shapes.roundedCornerShape04,
     ) {
         Text(

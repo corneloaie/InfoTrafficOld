@@ -1,4 +1,4 @@
-package com.wheelmonkeys.rotrafic.core.presentation.util
+package com.wheelmonkeys.rotrafic.core.localization
 
 class SupportedLanguages(
     val en: String,

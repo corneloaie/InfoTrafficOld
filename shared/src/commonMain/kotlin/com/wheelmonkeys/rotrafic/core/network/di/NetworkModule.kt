@@ -1,6 +1,7 @@
 package com.wheelmonkeys.rotrafic.core.network.di
 
 import io.ktor.client.HttpClient
+import io.ktor.client.plugins.cache.HttpCache
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.logging.DEFAULT
 import io.ktor.client.plugins.logging.LogLevel
@@ -22,6 +23,8 @@ val networkModule = module {
                     }
                 )
             }
+
+            install(HttpCache)
 
             install(Logging) {
                 logger = Logger.DEFAULT

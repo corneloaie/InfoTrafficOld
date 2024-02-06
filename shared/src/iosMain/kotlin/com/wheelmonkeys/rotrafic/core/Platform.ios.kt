@@ -1,4 +1,4 @@
-package com.wheelmonkeys.rotrafic.core.presentation.util
+package com.wheelmonkeys.rotrafic.core
 
 import androidx.compose.ui.window.ComposeUIViewController
 import com.wheelmonkeys.rotrafic.App

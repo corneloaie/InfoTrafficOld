@@ -1,4 +1,6 @@
-package com.wheelmonkeys.rotrafic.core.presentation.util
+package com.wheelmonkeys.rotrafic.core.localization
+
+import com.wheelmonkeys.rotrafic.core.currentDeviceLanguage
 
 interface Localize {
     val supportedLanguages: SupportedLanguages

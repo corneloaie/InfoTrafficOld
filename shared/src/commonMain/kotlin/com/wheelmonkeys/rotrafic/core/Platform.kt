@@ -1,4 +1,4 @@
-package com.wheelmonkeys.rotrafic.core.presentation.util
+package com.wheelmonkeys.rotrafic.core
 
 interface Platform {
     val name: String

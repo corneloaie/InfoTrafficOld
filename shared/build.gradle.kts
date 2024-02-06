@@ -57,6 +57,7 @@ kotlin {
                 implementation(compose.animation)
                 implementation(libs.material)
                 implementation(libs.bundles.voyager)
+                implementation(libs.androidx.data.store.core)
             }
         }
         val commonTest by getting {
@@ -78,6 +79,13 @@ kotlin {
             }
         }
 
+        all {
+            languageSettings {
+                compilerOptions {
+                    freeCompilerArgs.add("-Xexpect-actual-classes")
+                }
+            }
+        }
     }
 }
 

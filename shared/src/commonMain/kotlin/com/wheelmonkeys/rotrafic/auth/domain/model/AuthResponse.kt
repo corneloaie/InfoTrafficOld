@@ -4,7 +4,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class UserToken(
+data class AuthResponse(
     @SerialName(value = "activationCode")
     val activationCode: Int? = null,
     @SerialName(value = "email")

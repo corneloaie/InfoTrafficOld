@@ -10,7 +10,7 @@ android {
         applicationId = "com.wheelmonkeys.rotrafic.android"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
+        versionCode = System.getenv("BUILD_BUILDID")?.toIntOrNull() ?: 1
         versionName = "1.0"
     }
     buildFeatures {

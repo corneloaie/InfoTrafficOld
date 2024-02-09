@@ -21,6 +21,11 @@ class AuthServiceImpl(private val client: HttpClient) : AuthService {
                 contentType(ContentType.Application.Json)
                 setBody(userCredentials)
             }
+            when(response.status.value) {
+                200 -> response.body<AuthResponse>()
+                else -> throw Exception("Error")
+            }
+
             response.body<AuthResponse>()
         }
 }

@@ -1,6 +1,7 @@
 package com.wheelmonkeys.rotrafic.android
 
 import android.app.Application
+import com.wheelmonkeys.rotrafic.core.debugBuild
 import com.wheelmonkeys.rotrafic.di.appModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
@@ -15,5 +16,7 @@ class MainApplication : Application() {
             androidLogger()
             modules(appModule)
         }
+
+        debugBuild()
     }
 }

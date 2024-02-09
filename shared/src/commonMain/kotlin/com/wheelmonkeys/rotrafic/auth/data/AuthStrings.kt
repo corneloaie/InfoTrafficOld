@@ -3,7 +3,7 @@ package com.wheelmonkeys.rotrafic.auth.data
 import com.wheelmonkeys.rotrafic.core.localization.Localize
 import com.wheelmonkeys.rotrafic.core.localization.SupportedLanguages
 
-enum class AuthStrings (override val supportedLanguages: SupportedLanguages) : Localize {
+enum class AuthStrings(override val supportedLanguages: SupportedLanguages) : Localize {
     LOGIN_TITLE(
         SupportedLanguages(
             en = "Let\'s sign you in.",
@@ -30,8 +30,8 @@ enum class AuthStrings (override val supportedLanguages: SupportedLanguages) : L
     ),
     LOGIN_NO_ACCOUNT(
         SupportedLanguages(
-            en = "Don\'t have an account?",
-            ro = "Nu aveți cont?"
+            en = "Forgot your password?",
+            ro = "Ți-ai uitat parola?"
         )
     ),
     LOGIN_USERNAME_HINT(
@@ -46,4 +46,17 @@ enum class AuthStrings (override val supportedLanguages: SupportedLanguages) : L
             ro = "Parolă"
         )
     ),
+    LOGIN_HIDE_PASSWORD(
+        SupportedLanguages(
+            en = "Hide password",
+            ro = "Ascunde parola"
+        )
+    ),
+    LOGIN_SHOW_PASSWORD(
+        SupportedLanguages(
+            en = "Show password",
+            ro = "Arată parola"
+        )
+    ),
+
 }

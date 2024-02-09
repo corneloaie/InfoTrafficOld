@@ -2,18 +2,40 @@ package com.wheelmonkeys.rotrafic.core.base
 
 import cafe.adriel.voyager.core.model.StateScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
+import io.github.aakira.napier.Napier
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flatMapConcat
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.scan
 import kotlinx.coroutines.launch
 
-abstract class BaseStateScreenModel<UI_STATE, PARTIAL_UI_STATE, INTENT>(initialState: UI_STATE) :
+abstract class BaseStateScreenModel<UI_STATE, PARTIAL_UI_STATE, INTENT, EFFECT>(initialState: UI_STATE) :
     StateScreenModel<UI_STATE>(initialState) {
+
+    private val effectChannel = Channel<EFFECT>(Channel.CONFLATED)
+    val effect = effectChannel.receiveAsFlow()
+    fun init() {
+        screenModelScope.launch {
+            merge(
+                userIntents(),
+                continuousFlows()
+            )
+                .scan(initial = state.value, operation = ::reduceUiState)
+                .catch { cause -> Napier.e(cause.message ?: "", cause) }
+                .collect {
+                    mutableState.value = it
+                }
+        }
+    }
 
     private val intentFlowListenerStarted = CompletableDeferred<Unit>()
     private val continuousFlowPartialStateListenerStarted = CompletableDeferred<Unit>()
@@ -50,5 +72,11 @@ abstract class BaseStateScreenModel<UI_STATE, PARTIAL_UI_STATE, INTENT>(initialS
         previousState: UI_STATE,
         partialState: PARTIAL_UI_STATE
     ): UI_STATE
+
+    protected fun sendEffect(event: EFFECT) {
+        screenModelScope.launch {
+            effectChannel.send(event)
+        }
+    }
 
 }

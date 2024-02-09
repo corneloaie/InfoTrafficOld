@@ -58,6 +58,7 @@ kotlin {
                 implementation(libs.material)
                 implementation(libs.bundles.voyager)
                 implementation(libs.androidx.data.store.core)
+                implementation(libs.logging)
             }
         }
         val commonTest by getting {

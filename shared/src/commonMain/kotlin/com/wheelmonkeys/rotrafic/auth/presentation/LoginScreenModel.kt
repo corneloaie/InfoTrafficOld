@@ -4,28 +4,62 @@ import com.wheelmonkeys.rotrafic.auth.domain.LoginRepository
 import com.wheelmonkeys.rotrafic.auth.domain.model.UserCredentials
 import com.wheelmonkeys.rotrafic.auth.presentation.LoginState.PartialState
 import com.wheelmonkeys.rotrafic.core.base.BaseStateScreenModel
+import io.github.aakira.napier.Napier
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
+import pro.respawn.apiresult.onError
+import pro.respawn.apiresult.onSuccess
 
 class LoginScreenModel(initialState: LoginState, private val loginRepository: LoginRepository) :
-    BaseStateScreenModel<LoginState, PartialState, LoginIntent>(initialState) {
-    override fun mapIntents(intent: LoginIntent): Flow<PartialState> {
+    BaseStateScreenModel<LoginState, PartialState, LoginIntent, LoginEffect>(initialState) {
+    override fun mapIntents(intent: LoginIntent): Flow<PartialState> =
         when (intent) {
-            LoginIntent.CreateAccount -> TODO()
-            is LoginIntent.Login -> TODO()
+            LoginIntent.ForgotPassword -> TODO()
+            is LoginIntent.Login -> login(intent.username, intent.password)
+
             LoginIntent.Register -> TODO()
+            is LoginIntent.PasswordChanged -> onPasswordChangedTextChanged(intent.password)
+            is LoginIntent.UsernameChanged -> onUsernameChangedTextChanged(intent.username)
         }
-    }
+
+
+    private fun onUsernameChangedTextChanged(username: String): Flow<PartialState> =
+        flowOf(PartialState.UsernameChanged(username))
+
+    private fun onPasswordChangedTextChanged(password: String): Flow<PartialState> =
+        flowOf(PartialState.PasswordChanged(password))
+
 
     override fun reduceUiState(
         previousState: LoginState,
         partialState: PartialState
-    ): LoginState {
-        TODO("Not yet implemented")
+    ): LoginState = when (partialState) {
+        PartialState.Error -> {
+            previousState
+        }
+
+        PartialState.Loading -> TODO()
+        is PartialState.PasswordChanged -> previousState.copy(password = partialState.password)
+        PartialState.PasswordError -> TODO()
+        is PartialState.UsernameChanged -> previousState.copy(username = partialState.username)
+        PartialState.UsernameError -> TODO()
+        PartialState.Success -> {
+            previousState
+        }
     }
 
 
-    suspend fun login(username: String, password: String) {
-        loginRepository.loginUser(UserCredentials(username, password))
-
-    }
+    private fun login(username: String, password: String): Flow<PartialState> =
+        flow {
+            loginRepository.loginUser(UserCredentials(username, password))
+                .onSuccess {
+                    sendEffect(LoginEffect.LoginSuccess)
+                    Napier.d { "Login success" }
+                }
+                .onError {
+                    emit(PartialState.Error)
+                    Napier.e { "Login error" }
+                }
+        }
 }

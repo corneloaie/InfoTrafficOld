@@ -17,6 +17,7 @@ data class LoginState(
         data object Error : PartialState
         data object UsernameError : PartialState
         data object PasswordError : PartialState
+        data object Success : PartialState
     }
 }
 

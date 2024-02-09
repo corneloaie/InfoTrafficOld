@@ -16,6 +16,7 @@ compose = "1.5.12"
 koin = "3.4.3"
 voyager = "1.1.0-alpha02"
 androidx-data-store = "1.1.0-beta01"
+logging = "2.7.1"
 
 
 [libraries]
@@ -47,6 +48,7 @@ voyager-tabNavigator = { module = "cafe.adriel.voyager:voyager-tab-navigator", v
 voyager-transitions = { module = "cafe.adriel.voyager:voyager-transitions", version.ref = "voyager" }
 voyager-koin = { module = "cafe.adriel.voyager:voyager-koin", version.ref = "voyager" }
 material = { module = "org.jetbrains.compose.material:material", version.ref = "compose" }
+logging = { module = "io.github.aakira:napier", version.ref = "logging" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

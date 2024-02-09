@@ -148,7 +148,6 @@ fun Credentials(
             onValueChange = { onIntent(LoginIntent.PasswordChanged(it)) },
             label = { Text(text = AuthStrings.LOGIN_PASSWORD_HINT.localize()) },
             isError = false,
-            supportingText = { Text(text = AuthStrings.LOGIN_PASSWORD_HINT.localize()) },
             visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
             trailingIcon = {
                 val image = if (passwordVisible)

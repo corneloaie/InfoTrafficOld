@@ -6,7 +6,7 @@ struct iOSApp: App {
 
     init() {
         HelperKt.doInitKoin()
-        NapierProxyKt.debugBuild()
+        HelperKt.debugBuild()
     }
 
 	var body: some Scene {

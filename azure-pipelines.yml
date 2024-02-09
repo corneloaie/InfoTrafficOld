@@ -43,5 +43,5 @@ steps:
     appFile: '$(Build.ArtifactStagingDirectory)/**/*.apk'
     symbolsOption: 'Android'
     releaseNotesOption: 'input'
-    releaseNotesInput: 'App release'
+    releaseNotesInput: '- **Build Number**  : $(build.BuildId)'
     destinationType: 'groups'

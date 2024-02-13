@@ -1,9 +1,9 @@
-package com.wheelmonkeys.rotrafic.auth.data
+package com.wheelmonkeys.rotrafic.login.data
 
 import com.wheelmonkeys.rotrafic.core.localization.Localize
 import com.wheelmonkeys.rotrafic.core.localization.SupportedLanguages
 
-enum class AuthStrings(override val supportedLanguages: SupportedLanguages) : Localize {
+enum class LoginStrings(override val supportedLanguages: SupportedLanguages) : Localize {
     LOGIN_TITLE(
         SupportedLanguages(
             en = "Let\'s sign you in.",

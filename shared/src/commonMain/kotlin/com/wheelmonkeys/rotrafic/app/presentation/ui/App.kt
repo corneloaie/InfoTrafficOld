@@ -13,8 +13,8 @@ import cafe.adriel.voyager.navigator.Navigator
 import com.wheelmonkeys.rotrafic.app.presentation.AppEffect
 import com.wheelmonkeys.rotrafic.app.presentation.AppEffect.ShowSnackbar
 import com.wheelmonkeys.rotrafic.app.presentation.AppScreenModel
-import com.wheelmonkeys.rotrafic.auth.presentation.ui.LoginScreen
 import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
+import com.wheelmonkeys.rotrafic.login.presentation.ui.LoginScreen
 
 
 @Composable
@@ -46,7 +46,7 @@ fun App() {
                         }
 
                         is AppEffect.NavigateToScreen -> {
-                            navigator.push(it.screen)
+                            navigator.replace(it.screen)
                         }
                     }
                 }

@@ -1,4 +1,4 @@
-package com.wheelmonkeys.rotrafic.auth.domain.model
+package com.wheelmonkeys.rotrafic.login.domain.model
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

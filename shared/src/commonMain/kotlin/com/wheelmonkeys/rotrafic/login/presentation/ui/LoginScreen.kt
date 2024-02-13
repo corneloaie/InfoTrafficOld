@@ -1,4 +1,4 @@
-package com.wheelmonkeys.rotrafic.auth.presentation.ui
+package com.wheelmonkeys.rotrafic.login.presentation.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -39,13 +39,13 @@ import cafe.adriel.voyager.navigator.currentOrThrow
 import com.wheelmonkeys.rotrafic.app.presentation.AppIntent
 import com.wheelmonkeys.rotrafic.app.presentation.AppScreenModel
 import com.wheelmonkeys.rotrafic.app.presentation.model.SnackbarUiModel
-import com.wheelmonkeys.rotrafic.auth.data.AuthStrings
-import com.wheelmonkeys.rotrafic.auth.presentation.LoginEffect
-import com.wheelmonkeys.rotrafic.auth.presentation.LoginIntent
-import com.wheelmonkeys.rotrafic.auth.presentation.LoginScreenModel
 import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
 import com.wheelmonkeys.rotrafic.core.presentation.util.FillSpaceWithMinSize
-import com.wheelmonkeys.rotrafic.feed.FeedScreen
+import com.wheelmonkeys.rotrafic.login.data.LoginStrings
+import com.wheelmonkeys.rotrafic.login.presentation.LoginEffect
+import com.wheelmonkeys.rotrafic.login.presentation.LoginIntent
+import com.wheelmonkeys.rotrafic.login.presentation.LoginScreenModel
+import com.wheelmonkeys.rotrafic.main.presentation.MainScreen
 
 object LoginScreen : Screen {
     @Composable
@@ -64,7 +64,7 @@ object LoginScreen : Screen {
             loginScreenModel.effect.collect {
                 when (it) {
                     is LoginEffect.LoginSuccess -> {
-                        appScreenModel.acceptIntent(AppIntent.NavigateToScreen(FeedScreen))
+                        appScreenModel.acceptIntent(AppIntent.NavigateToScreen(MainScreen))
                     }
 
                     is LoginEffect.LoginError -> {
@@ -123,14 +123,14 @@ private fun _LoginScreen(loginScreenModel: LoginScreenModel) {
 fun Header(modifier: Modifier = Modifier) {
     Column(modifier = modifier) {
         Text(
-            text = AuthStrings.LOGIN_TITLE.localize(),
+            text = LoginStrings.LOGIN_TITLE.localize(),
             style = RoTraficTheme.typography.header1,
         )
 
         Spacer(modifier = Modifier.height(RoTraficTheme.dimensions.size05))
 
         Text(
-            text = AuthStrings.LOGIN_SUBTITLE.localize(),
+            text = LoginStrings.LOGIN_SUBTITLE.localize(),
             style = RoTraficTheme.typography.header2,
 
             )
@@ -153,9 +153,9 @@ fun Credentials(
             modifier = Modifier.fillMaxWidth(),
             value = username,
             onValueChange = { onIntent(LoginIntent.UsernameChanged(it)) },
-            placeholder = { Text(text = AuthStrings.LOGIN_USERNAME_HINT.localize()) },
+            placeholder = { Text(text = LoginStrings.LOGIN_USERNAME_HINT.localize()) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-            label = { Text(text = AuthStrings.LOGIN_USERNAME_HINT.localize()) }
+            label = { Text(text = LoginStrings.LOGIN_USERNAME_HINT.localize()) }
 
         )
         var passwordVisible by rememberSaveable { mutableStateOf(false) }
@@ -164,7 +164,7 @@ fun Credentials(
             modifier = Modifier.fillMaxWidth(),
             value = password,
             onValueChange = { onIntent(LoginIntent.PasswordChanged(it)) },
-            label = { Text(text = AuthStrings.LOGIN_PASSWORD_HINT.localize()) },
+            label = { Text(text = LoginStrings.LOGIN_PASSWORD_HINT.localize()) },
             isError = false,
             visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
             trailingIcon = {
@@ -173,7 +173,7 @@ fun Credentials(
                 else Icons.Filled.VisibilityOff
 
                 val description =
-                    if (passwordVisible) AuthStrings.LOGIN_HIDE_PASSWORD.localize() else AuthStrings.LOGIN_SHOW_PASSWORD.localize()
+                    if (passwordVisible) LoginStrings.LOGIN_HIDE_PASSWORD.localize() else LoginStrings.LOGIN_SHOW_PASSWORD.localize()
 
                 IconButton(onClick = { passwordVisible = !passwordVisible }) {
                     Icon(imageVector = image, description)
@@ -195,14 +195,14 @@ fun AccountControls(modifier: Modifier = Modifier, onIntent: (LoginIntent) -> Un
             onClick = { onIntent(LoginIntent.ForgotPassword) },
         ) {
             Text(
-                text = AuthStrings.LOGIN_NO_ACCOUNT.localize(),
+                text = LoginStrings.LOGIN_NO_ACCOUNT.localize(),
             )
         }
         TextButton(
             onClick = { onIntent(LoginIntent.Register) },
         ) {
             Text(
-                text = AuthStrings.LOGIN_REGISTER.localize(),
+                text = LoginStrings.LOGIN_REGISTER.localize(),
             )
         }
     }
@@ -222,7 +222,7 @@ fun LoginButton(
         shape = RoTraficTheme.shapes.roundedCornerShape04,
     ) {
         Text(
-            text = AuthStrings.LOGIN_BUTTON_SIGN_IN.localize(),
+            text = LoginStrings.LOGIN_BUTTON_SIGN_IN.localize(),
             style = RoTraficTheme.typography.button2,
         )
     }

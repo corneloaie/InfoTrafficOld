@@ -1,4 +1,4 @@
-package com.wheelmonkeys.rotrafic.auth.presentation
+package com.wheelmonkeys.rotrafic.login.presentation
 
 data class LoginState(
     val username: String = "",

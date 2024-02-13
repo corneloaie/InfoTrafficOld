@@ -1,9 +1,9 @@
-package com.wheelmonkeys.rotrafic.auth.presentation
+package com.wheelmonkeys.rotrafic.login.presentation
 
-import com.wheelmonkeys.rotrafic.auth.domain.LoginRepository
-import com.wheelmonkeys.rotrafic.auth.domain.model.UserCredentials
-import com.wheelmonkeys.rotrafic.auth.presentation.LoginEffect.LoginError
-import com.wheelmonkeys.rotrafic.auth.presentation.LoginState.PartialState
+import com.wheelmonkeys.rotrafic.login.domain.LoginRepository
+import com.wheelmonkeys.rotrafic.login.domain.model.UserCredentials
+import com.wheelmonkeys.rotrafic.login.presentation.LoginEffect.LoginError
+import com.wheelmonkeys.rotrafic.login.presentation.LoginState.PartialState
 import com.wheelmonkeys.rotrafic.core.base.BaseStateScreenModel
 import com.wheelmonkeys.rotrafic.core.base.BaseStrings
 import io.github.aakira.napier.Napier

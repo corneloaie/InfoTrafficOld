@@ -1,6 +1,6 @@
 package com.wheelmonkeys.rotrafic.core.presentation.util
 
-import com.wheelmonkeys.rotrafic.auth.data.AuthStrings
+import com.wheelmonkeys.rotrafic.login.data.LoginStrings
 import com.wheelmonkeys.rotrafic.core.base.BaseStrings
 import com.wheelmonkeys.rotrafic.core.presentation.util.ValidationResult.InputError
 import com.wheelmonkeys.rotrafic.core.presentation.util.ValidationResult.InputSuccess
@@ -33,7 +33,7 @@ fun validatePasswordField(password: String): ValidationResult =
         password,
         isMandatoryField = true,
         additionalValidation = { it.matches(Regex(REGEX_PASSWORD)) },
-        additionalValidationError = AuthStrings.PASSWORD_ERROR.localize()
+        additionalValidationError = LoginStrings.PASSWORD_ERROR.localize()
     )
 
 
@@ -42,5 +42,5 @@ fun validateEmailField(email: String): ValidationResult =
         email,
         isMandatoryField = true,
         additionalValidation = { it.matches(Regex(REGEX_EMAIL)) },
-        additionalValidationError = AuthStrings.EMAIL_ERROR.localize()
+        additionalValidationError = LoginStrings.EMAIL_ERROR.localize()
     )

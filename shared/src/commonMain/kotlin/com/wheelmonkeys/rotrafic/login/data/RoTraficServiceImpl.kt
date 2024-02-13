@@ -1,8 +1,8 @@
-package com.wheelmonkeys.rotrafic.auth.data
+package com.wheelmonkeys.rotrafic.login.data
 
-import com.wheelmonkeys.rotrafic.auth.domain.AuthService
-import com.wheelmonkeys.rotrafic.auth.domain.model.AuthResponse
-import com.wheelmonkeys.rotrafic.auth.domain.model.UserCredentials
+import com.wheelmonkeys.rotrafic.login.domain.AuthService
+import com.wheelmonkeys.rotrafic.login.domain.model.AuthResponse
+import com.wheelmonkeys.rotrafic.login.domain.model.UserCredentials
 import com.wheelmonkeys.rotrafic.core.network.HttpRoutes
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -23,7 +23,7 @@ class AuthServiceImpl(private val client: HttpClient) : AuthService {
             }
             when(response.status.value) {
                 200 -> response.body<AuthResponse>()
-                else -> throw Exception(AuthStrings.LOGIN_ERROR.localize())
+                else -> throw Exception(LoginStrings.LOGIN_ERROR.localize())
             }
 
             response.body<AuthResponse>()

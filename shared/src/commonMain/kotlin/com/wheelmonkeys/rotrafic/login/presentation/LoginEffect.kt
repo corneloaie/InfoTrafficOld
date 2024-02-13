@@ -1,4 +1,4 @@
-package com.wheelmonkeys.rotrafic.auth.presentation
+package com.wheelmonkeys.rotrafic.login.presentation
 
 sealed interface LoginEffect {
     data object LoginSuccess : LoginEffect

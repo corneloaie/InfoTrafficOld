@@ -1,9 +1,9 @@
 package com.wheelmonkeys.rotrafic.core.presentation.util
 
-import com.wheelmonkeys.rotrafic.login.data.LoginStrings
 import com.wheelmonkeys.rotrafic.core.base.BaseStrings
 import com.wheelmonkeys.rotrafic.core.presentation.util.ValidationResult.InputError
 import com.wheelmonkeys.rotrafic.core.presentation.util.ValidationResult.InputSuccess
+import com.wheelmonkeys.rotrafic.login.data.LoginStrings
 
 const val REGEX_PASSWORD = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[A-Za-z\\d\$@\$!%*?&]{8,}"
 const val REGEX_EMAIL = "^[A-Za-z](.*)([@]{1})(.{1,})(\\.)(.{1,})"

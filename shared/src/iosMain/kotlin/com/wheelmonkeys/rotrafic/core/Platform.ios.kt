@@ -1,7 +1,7 @@
 package com.wheelmonkeys.rotrafic.core
 
 import androidx.compose.ui.window.ComposeUIViewController
-import com.wheelmonkeys.rotrafic.App
+import com.wheelmonkeys.rotrafic.app.presentation.ui.App
 import platform.Foundation.NSLocale
 import platform.Foundation.preferredLanguages
 import platform.UIKit.UIDevice

@@ -2,8 +2,10 @@ package com.wheelmonkeys.rotrafic.auth.presentation
 
 import com.wheelmonkeys.rotrafic.auth.domain.LoginRepository
 import com.wheelmonkeys.rotrafic.auth.domain.model.UserCredentials
+import com.wheelmonkeys.rotrafic.auth.presentation.LoginEffect.LoginError
 import com.wheelmonkeys.rotrafic.auth.presentation.LoginState.PartialState
 import com.wheelmonkeys.rotrafic.core.base.BaseStateScreenModel
+import com.wheelmonkeys.rotrafic.core.base.BaseStrings
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -36,7 +38,7 @@ class LoginScreenModel(initialState: LoginState, private val loginRepository: Lo
         partialState: PartialState
     ): LoginState = when (partialState) {
         PartialState.Error -> {
-            previousState
+            previousState.copy(isError = true, isLoading = false)
         }
 
         PartialState.Loading -> TODO()
@@ -58,8 +60,9 @@ class LoginScreenModel(initialState: LoginState, private val loginRepository: Lo
                     Napier.d { "Login success" }
                 }
                 .onError {
+                    sendEffect(LoginError(it.message ?: BaseStrings.GENERAL_ERROR.localize()))
                     emit(PartialState.Error)
-                    Napier.e { "Login error" }
+                    Napier.e(it) { "Login error" }
                 }
         }
 }

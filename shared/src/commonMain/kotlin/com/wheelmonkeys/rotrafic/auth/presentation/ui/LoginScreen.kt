@@ -32,31 +32,49 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import cafe.adriel.voyager.core.screen.Screen
+import cafe.adriel.voyager.koin.getNavigatorScreenModel
 import cafe.adriel.voyager.koin.getScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
+import com.wheelmonkeys.rotrafic.app.presentation.AppIntent
+import com.wheelmonkeys.rotrafic.app.presentation.AppScreenModel
+import com.wheelmonkeys.rotrafic.app.presentation.model.SnackbarUiModel
 import com.wheelmonkeys.rotrafic.auth.data.AuthStrings
 import com.wheelmonkeys.rotrafic.auth.presentation.LoginEffect
 import com.wheelmonkeys.rotrafic.auth.presentation.LoginIntent
 import com.wheelmonkeys.rotrafic.auth.presentation.LoginScreenModel
 import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
 import com.wheelmonkeys.rotrafic.core.presentation.util.FillSpaceWithMinSize
-import kotlinx.coroutines.flow.onEach
+import com.wheelmonkeys.rotrafic.feed.FeedScreen
 
-class LoginScreen : Screen {
+object LoginScreen : Screen {
     @Composable
     override fun Content() {
 
         val loginScreenModel = getScreenModel<LoginScreenModel>()
         val navigator = LocalNavigator.currentOrThrow
+        val appScreenModel = navigator.getNavigatorScreenModel<AppScreenModel>()
+
+
         LaunchedEffect(loginScreenModel) {
             loginScreenModel.init()
         }
 
         LaunchedEffect(loginScreenModel) {
-            loginScreenModel.effect.onEach {
+            loginScreenModel.effect.collect {
                 when (it) {
-                    is LoginEffect.LoginSuccess -> {/*TODO: navigate to next screen */
+                    is LoginEffect.LoginSuccess -> {
+                        appScreenModel.acceptIntent(AppIntent.NavigateToScreen(FeedScreen))
+                    }
+
+                    is LoginEffect.LoginError -> {
+                        appScreenModel.acceptIntent(
+                            AppIntent.ShowSnackbar(
+                                SnackbarUiModel(
+                                    message = it.message,
+                                )
+                            )
+                        )
                     }
                 }
             }

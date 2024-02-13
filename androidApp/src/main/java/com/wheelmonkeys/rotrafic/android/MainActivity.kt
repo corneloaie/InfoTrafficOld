@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import com.wheelmonkeys.rotrafic.App
+import com.wheelmonkeys.rotrafic.app.presentation.ui.App
 import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
 
 class MainActivity : ComponentActivity() {

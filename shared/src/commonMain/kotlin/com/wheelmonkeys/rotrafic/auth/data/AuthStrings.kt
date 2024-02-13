@@ -58,5 +58,22 @@ enum class AuthStrings(override val supportedLanguages: SupportedLanguages) : Lo
             ro = "Arată parola"
         )
     ),
-
+    LOGIN_ERROR(
+        SupportedLanguages(
+            en = "Invalid username or password",
+            ro = "Nume de utilizator sau parolă incorecte"
+        )
+    ),
+    PASSWORD_ERROR(
+        SupportedLanguages(
+            en = "Password must contain at least 8 characters, one uppercase letter, one lowercase letter and one number.",
+            ro = "Parola trebuie să conțină cel puțin 8 caractere, o literă mare, o literă mică și un număr."
+        )
+    ),
+    EMAIL_ERROR(
+        SupportedLanguages(
+            en = "Invalid email address",
+            ro = "Adresă de email invalidă"
+        )
+    ),
 }

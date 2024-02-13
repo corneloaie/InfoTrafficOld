@@ -23,7 +23,7 @@ class AuthServiceImpl(private val client: HttpClient) : AuthService {
             }
             when(response.status.value) {
                 200 -> response.body<AuthResponse>()
-                else -> throw Exception("Error")
+                else -> throw Exception(AuthStrings.LOGIN_ERROR.localize())
             }
 
             response.body<AuthResponse>()

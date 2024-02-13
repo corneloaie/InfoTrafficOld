@@ -1,6 +1,6 @@
 package com.wheelmonkeys.rotrafic.core.presentation.di
 
-import com.wheelmonkeys.rotrafic.di.appModule
+import com.wheelmonkeys.rotrafic.app.data.di.appModule
 import io.github.aakira.napier.DebugAntilog
 import io.github.aakira.napier.Napier
 import org.koin.core.context.startKoin

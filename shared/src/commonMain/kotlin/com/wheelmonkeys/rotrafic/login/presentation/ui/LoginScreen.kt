@@ -101,6 +101,7 @@ private fun _LoginScreen(loginScreenModel: LoginScreenModel) {
         Credentials(
             username = state.username,
             password = state.password,
+            isError = state.isError,
             onIntent = loginScreenModel::acceptIntent
         )
 
@@ -113,7 +114,7 @@ private fun _LoginScreen(loginScreenModel: LoginScreenModel) {
         LoginButton(
             onIntent = loginScreenModel::acceptIntent,
             username = state.username,
-            password = state.password
+            password = state.password,
         )
 
         Spacer(modifier = Modifier.height(RoTraficTheme.dimensions.size04))
@@ -144,7 +145,8 @@ fun Credentials(
     modifier: Modifier = Modifier,
     username: String,
     password: String,
-    onIntent: (LoginIntent) -> Unit
+    isError: Boolean,
+    onIntent: (LoginIntent) -> Unit,
 ) {
     Column(
         modifier = modifier,
@@ -157,7 +159,8 @@ fun Credentials(
             placeholder = { Text(text = LoginStrings.LOGIN_USERNAME_HINT.localize()) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             label = { Text(text = LoginStrings.LOGIN_USERNAME_HINT.localize()) },
-            singleLine = true
+            singleLine = true,
+            isError = isError
 
         )
         var passwordVisible by rememberSaveable { mutableStateOf(false) }
@@ -167,7 +170,6 @@ fun Credentials(
             value = password,
             onValueChange = { onIntent(LoginIntent.PasswordChanged(it)) },
             label = { Text(text = LoginStrings.LOGIN_PASSWORD_HINT.localize()) },
-            isError = false,
             visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
             trailingIcon = {
                 val image = if (passwordVisible)
@@ -182,7 +184,8 @@ fun Credentials(
                 }
             },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-            singleLine = true
+            singleLine = true,
+            isError = isError
         )
     }
 

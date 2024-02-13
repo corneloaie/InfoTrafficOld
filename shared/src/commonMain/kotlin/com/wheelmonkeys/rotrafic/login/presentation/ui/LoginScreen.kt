@@ -36,7 +36,8 @@ import cafe.adriel.voyager.koin.getNavigatorScreenModel
 import cafe.adriel.voyager.koin.getScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
-import com.wheelmonkeys.rotrafic.app.presentation.AppIntent
+import com.wheelmonkeys.rotrafic.app.presentation.AppIntent.NavigateToScreen
+import com.wheelmonkeys.rotrafic.app.presentation.AppIntent.ShowSnackbar
 import com.wheelmonkeys.rotrafic.app.presentation.AppScreenModel
 import com.wheelmonkeys.rotrafic.app.presentation.model.SnackbarUiModel
 import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
@@ -64,12 +65,12 @@ object LoginScreen : Screen {
             loginScreenModel.effect.collect {
                 when (it) {
                     is LoginEffect.LoginSuccess -> {
-                        appScreenModel.acceptIntent(AppIntent.NavigateToScreen(MainScreen))
+                        appScreenModel.acceptIntent(NavigateToScreen(MainScreen))
                     }
 
                     is LoginEffect.LoginError -> {
                         appScreenModel.acceptIntent(
-                            AppIntent.ShowSnackbar(
+                            ShowSnackbar(
                                 SnackbarUiModel(
                                     message = it.message,
                                 )
@@ -155,7 +156,8 @@ fun Credentials(
             onValueChange = { onIntent(LoginIntent.UsernameChanged(it)) },
             placeholder = { Text(text = LoginStrings.LOGIN_USERNAME_HINT.localize()) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-            label = { Text(text = LoginStrings.LOGIN_USERNAME_HINT.localize()) }
+            label = { Text(text = LoginStrings.LOGIN_USERNAME_HINT.localize()) },
+            singleLine = true
 
         )
         var passwordVisible by rememberSaveable { mutableStateOf(false) }
@@ -179,7 +181,8 @@ fun Credentials(
                     Icon(imageVector = image, description)
                 }
             },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            singleLine = true
         )
     }
 

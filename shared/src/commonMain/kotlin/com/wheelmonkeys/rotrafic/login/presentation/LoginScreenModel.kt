@@ -1,11 +1,11 @@
 package com.wheelmonkeys.rotrafic.login.presentation
 
+import com.wheelmonkeys.rotrafic.core.base.BaseStateScreenModel
+import com.wheelmonkeys.rotrafic.core.base.BaseStrings
 import com.wheelmonkeys.rotrafic.login.domain.LoginRepository
 import com.wheelmonkeys.rotrafic.login.domain.model.UserCredentials
 import com.wheelmonkeys.rotrafic.login.presentation.LoginEffect.LoginError
 import com.wheelmonkeys.rotrafic.login.presentation.LoginState.PartialState
-import com.wheelmonkeys.rotrafic.core.base.BaseStateScreenModel
-import com.wheelmonkeys.rotrafic.core.base.BaseStrings
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -54,7 +54,7 @@ class LoginScreenModel(initialState: LoginState, private val loginRepository: Lo
 
     private fun login(username: String, password: String): Flow<PartialState> =
         flow {
-            loginRepository.loginUser(UserCredentials(username, password))
+            loginRepository.loginUser(UserCredentials(username.trim(), password.trim()))
                 .onSuccess {
                     sendEffect(LoginEffect.LoginSuccess)
                     Napier.d { "Login success" }

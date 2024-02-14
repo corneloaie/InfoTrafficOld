@@ -1,4 +1,4 @@
-# Android
+# Android & iOS
 # Build your Android project with Gradle.
 # Add steps that test, sign, and distribute the APK, save build artifacts, and more:
 # https://docs.microsoft.com/azure/devops/pipelines/languages/android
@@ -15,7 +15,34 @@ steps:
     versionSpec: '17'
     jdkArchitectureOption: 'x64'
     jdkSourceOption: 'PreInstalled'
-- task: Gradle@2
+
+- task: Gradle@3
+  inputs:
+    workingDirectory: 'shared'
+    gradleWrapperFile: 'gradlew'
+    gradleOptions: '-Xmx6g'
+    publishJUnitResults: true
+    testResultsFiles: '**/TEST-*.xml'
+    tasks: 'clean build'
+
+- task: CocoaPods@0
+  inputs:
+    workingDirectory: '$(Build.SourcesDirectory)/iosApp'
+    forceRepoUpdate: false
+
+- task: Xcode@5
+  inputs:
+    actions: 'build'
+    scheme: iosApp
+    packageApp: true
+    configuration: 'Debug'  # Specify debug configuration
+    destinationPlatformOption: 'iOS'
+    signingOption: 'auto'
+    teamId: '8WKK5ZM6J9'
+    xcWorkspacePath: '**/*.xcworkspace'
+    sdk: 'iphoneos'
+
+- task: Gradle@3
   inputs:
     workingDirectory: ''
     gradleWrapperFile: 'gradlew'
@@ -30,6 +57,12 @@ steps:
     contents: '**/*.apk'
     targetFolder: '$(Build.ArtifactStagingDirectory)'
 
+- task: CopyFiles@2
+  inputs:
+    sourceFolder: '$(System.DefaultWorkingDirectory)'
+    contents: '**/*.ipa'
+    targetFolder: '$(Build.ArtifactStagingDirectory)'
+
 - task: PublishBuildArtifacts@1
   inputs:
     targetPath: '$(Pipeline.Workspace)'
@@ -42,6 +75,16 @@ steps:
     appSlug: 'TraficRo/RoTrafic-Android'
     appFile: '$(Build.ArtifactStagingDirectory)/**/*.apk'
     symbolsOption: 'Android'
+    releaseNotesOption: 'input'
+    releaseNotesInput: '- **Build Number**  : $(build.BuildId)'
+    destinationType: 'groups'
+
+- task: AppCenterDistribute@3
+  inputs:
+    serverEndpoint: 'App Center'
+    appSlug: 'TraficRo/RoTrafic-iOS'
+    appFile: '$(Build.ArtifactStagingDirectory)/**/*.ipa'
+    symbolsOption: 'Apple'
     releaseNotesOption: 'input'
     releaseNotesInput: '- **Build Number**  : $(build.BuildId)'
     destinationType: 'groups'

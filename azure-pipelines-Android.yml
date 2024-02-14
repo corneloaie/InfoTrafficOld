@@ -45,4 +45,3 @@ steps:
     releaseNotesOption: 'input'
     releaseNotesInput: '- **Build Number**  : $(build.BuildId)'
     destinationType: 'groups'
-  

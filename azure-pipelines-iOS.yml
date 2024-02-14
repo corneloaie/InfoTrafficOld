@@ -7,7 +7,7 @@ trigger:
 - main
 
 pool:
-  vmImage: 'macos-latest'
+  vmImage: 'macOS-13'
 
 steps:
 - task: JavaToolInstaller@0
@@ -23,7 +23,18 @@ steps:
     gradleOptions: '-Xmx6g'
     publishJUnitResults: true
     testResultsFiles: '**/TEST-*.xml'
-    tasks: 'clean build'
+    tasks: 'clean podspec generateDummyFramework'
+
+- task: InstallAppleCertificate@2
+  inputs:
+    certSecureFile: 'Developer Certificate.p12'
+    certPwd: '$(pwd)'
+    keychain: 'temp'
+
+- task: InstallAppleProvisioningProfile@1
+  inputs:
+    provisioningProfileLocation: 'secureFiles'
+    provProfileSecureFile: 'RoTrafic_Distribution.mobileprovision'
 
 - task: CocoaPods@0
   inputs:
@@ -36,26 +47,12 @@ steps:
     scheme: iosApp
     packageApp: true
     configuration: 'Debug'  # Specify debug configuration
-    destinationPlatformOption: 'iOS'
-    signingOption: 'auto'
+    signingOption: 'manual'
     teamId: '8WKK5ZM6J9'
     xcWorkspacePath: '**/*.xcworkspace'
     sdk: 'iphoneos'
-
-- task: Gradle@3
-  inputs:
-    workingDirectory: ''
-    gradleWrapperFile: 'gradlew'
-    gradleOptions: '-Xmx3072m'
-    publishJUnitResults: false
-    testResultsFiles: '**/TEST-*.xml'
-    tasks: 'clean assembleDebug'
-
-- task: CopyFiles@2
-  inputs:
-    sourceFolder: '$(System.DefaultWorkingDirectory)'  # Specify the folder where your APK is generated
-    contents: '**/*.apk'
-    targetFolder: '$(Build.ArtifactStagingDirectory)'
+    signingIdentity: '$(APPLE_CERTIFICATE_SIGNING_IDENTITY)'
+    provisioningProfileUuid: '$(APPLE_PROV_PROFILE_UUID)'
 
 - task: CopyFiles@2
   inputs:
@@ -68,16 +65,6 @@ steps:
     targetPath: '$(Pipeline.Workspace)'
     pathToPublish: '$(Build.ArtifactStagingDirectory)'
     artifactName: 'drop'
-
-- task: AppCenterDistribute@3
-  inputs:
-    serverEndpoint: 'App Center'
-    appSlug: 'TraficRo/RoTrafic-Android'
-    appFile: '$(Build.ArtifactStagingDirectory)/**/*.apk'
-    symbolsOption: 'Android'
-    releaseNotesOption: 'input'
-    releaseNotesInput: '- **Build Number**  : $(build.BuildId)'
-    destinationType: 'groups'
 
 - task: AppCenterDistribute@3
   inputs:

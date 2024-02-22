@@ -18,7 +18,7 @@ object NotificationsTab : Tab {
     override val options: TabOptions
         @Composable
         get()  {
-            val title = "Notifications"
+            val title = "News"
             val icon = rememberVectorPainter(Icons.Rounded.Public)
 
             return remember {

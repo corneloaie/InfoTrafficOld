@@ -23,35 +23,33 @@ import com.wheelmonkeys.rotrafic.profile.ProfileTab
 object MainScreen : Screen {
     @Composable
     override fun Content() {
-            TabNavigator(FeedTab) { navigator ->
-                Scaffold(
-                    bottomBar = {
-                        NavigationBar(
-
-                        ) {
-                            TabNavigationItem(FeedTab)
-                            TabNavigationItem(ChatTab)
-                            TabNavigationItem(NotificationsTab)
-                            TabNavigationItem(ProfileTab)
-                        }
-                    },
-                    floatingActionButton = {
-                        FloatingActionButton(
-                            onClick = {
-
-                            }
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Add,
-                                contentDescription = "Add Post"
-                            )
-                        }
+        TabNavigator(FeedTab) { navigator ->
+            Scaffold(
+                bottomBar = {
+                    NavigationBar{
+                        TabNavigationItem(FeedTab)
+                        TabNavigationItem(ChatTab)
+                        TabNavigationItem(NotificationsTab)
+                        TabNavigationItem(ProfileTab)
                     }
-                ) {
-                    CurrentTab()
+                },
+                floatingActionButton = {
+                    FloatingActionButton(
+                        onClick = {
+
+                        }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Add,
+                            contentDescription = "Add Post"
+                        )
+                    }
                 }
+            ) {
+                CurrentTab()
             }
         }
+    }
 }
 
 @Composable

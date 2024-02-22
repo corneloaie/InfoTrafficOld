@@ -12,7 +12,7 @@ import cafe.adriel.voyager.navigator.tab.TabOptions
 object FeedTab : Tab {
     @Composable
     override fun Content() {
-        Text("Feed")
+        _FeedScreen()
     }
 
     override val options: TabOptions
@@ -29,4 +29,9 @@ object FeedTab : Tab {
                 )
             }
         }
+}
+
+@Composable
+private fun _FeedScreen() {
+    Text("Feed")
 }

@@ -1,0 +1,32 @@
+package com.wheelmonkeys.rotrafic.feed.domain.model
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class Post(
+    @SerialName(value = "authorId")
+    val authorId: String? = null,
+    @SerialName(value = "comments")
+    val comments: List<Comment>? = null,
+    @SerialName(value = "createdAt")
+    val createdAt: Long? = null,
+    @SerialName(value = "description")
+    val description: String? = null,
+    @SerialName(value = "id")
+    val id: String? = null,
+    @SerialName(value = "lastUpdated")
+    val lastUpdated: String? = null,
+    @SerialName(value = "likes")
+    val likes: Int? = null,
+    @SerialName(value = "name")
+    val name: String? = null,
+    @SerialName(value = "pictureLinks")
+    val pictureLinks: List<String>? = null,
+    @SerialName(value = "reports")
+    val reports: Int? = null,
+    @SerialName(value = "verifications")
+    val verifications: Int? = null,
+    @SerialName(value = "verified")
+    val verified: Boolean? = null
+)

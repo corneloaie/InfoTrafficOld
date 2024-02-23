@@ -9,7 +9,7 @@ import com.wheelmonkeys.rotrafic.feed.presentation.FeedState
 import org.koin.dsl.module
 
 val feedModule = module {
-    single<FeedService> { FeedServiceImpl(get()) }
+    single<FeedService> { FeedServiceImpl(get(), get()) }
     single<FeedRepository> { FeedRepositoryImpl(get()) }
     factory { FeedScreenModel(get(), get()) }
     factory { FeedState() }

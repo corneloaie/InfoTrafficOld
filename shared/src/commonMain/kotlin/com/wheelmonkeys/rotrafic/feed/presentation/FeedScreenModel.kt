@@ -1,50 +1,47 @@
 package com.wheelmonkeys.rotrafic.feed.presentation
 
-import cafe.adriel.voyager.core.model.screenModelScope
 import com.wheelmonkeys.rotrafic.core.base.BaseStateScreenModel
+import com.wheelmonkeys.rotrafic.feed.data.FeedStrings
 import com.wheelmonkeys.rotrafic.feed.domain.FeedRepository
 import com.wheelmonkeys.rotrafic.feed.presentation.FeedState.PartialState
-import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import pro.respawn.apiresult.SuspendResult
-import pro.respawn.apiresult.chain
+import pro.respawn.apiresult.onError
 import pro.respawn.apiresult.onSuccess
 
 class FeedScreenModel(initialState: FeedState, private val feedRepository: FeedRepository) :
     BaseStateScreenModel<FeedState, PartialState, FeedIntent, FeedEffect>(initialState) {
     override fun mapIntents(intent: FeedIntent): Flow<PartialState> =
         when (intent) {
-            FeedIntent.GetFeed -> getFeed("userId")
+            FeedIntent.GetFeed -> getFeed()
         }
 
-    override fun reduceUiState(previousState: FeedState, partialState: PartialState): FeedState {
-        TODO("Not yet implemented")
-    }
+    override fun reduceUiState(previousState: FeedState, partialState: PartialState): FeedState =
+        when (partialState) {
+            is PartialState.FeedLoaded -> previousState.copy(
+                isLoading = false,
+                isError = false,
+                posts = partialState.posts
+            )
+
+            is PartialState.Error -> previousState.copy(
+                isLoading = false,
+                isError = true,
+            )
+
+            PartialState.Loading -> previousState.copy(isLoading = true)
+        }
 
 
-    private fun getFeed(userId: String): Flow<PartialState> = flow {
-        feedRepository.getLikes(userId)
-            .chain { feedRepository.getPosts() }
+    private fun getFeed(): Flow<PartialState> = flow {
+        emit(PartialState.Loading)
+        feedRepository.getFeed()
             .onSuccess {
-
+                emit(PartialState.FeedLoaded(it))
             }
-        SuspendResult(context = screenModelScope.coroutineContext) {
-            val likesResult = async { feedRepository.getLikes(userId) }.await()
-            val postsResult = async { feedRepository.getPosts() }.await()
-            postsResult.onSuccess { posts ->
-                likesResult.onSuccess { likes ->
-                    posts.toMutableList().onEach { post ->
-                        likes.forEach { postId ->
-                            if (post.id == postId) {
-                                post.isLiked = true
-                            }
-
-                        }
-                    }
-                    emit(PartialState.FeedLoaded(posts))
-                }
+            .onError {
+                sendEffect(FeedEffect.Error(it.message ?: FeedStrings.FEED_ERROR.localize()))
+                emit(PartialState.Error)
             }
-        }
     }
 }

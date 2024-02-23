@@ -9,5 +9,7 @@ data class FeedState(
 ) {
     sealed interface PartialState {
         data class FeedLoaded(val posts: List<Post>) : PartialState
+        data object Loading : PartialState
+        data object Error : PartialState
     }
 }

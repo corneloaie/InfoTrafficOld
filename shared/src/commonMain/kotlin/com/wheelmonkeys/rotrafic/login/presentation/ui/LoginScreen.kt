@@ -90,7 +90,6 @@ object LoginScreen : Screen {
 
 @Composable
 private fun _LoginScreen(loginScreenModel: LoginScreenModel) {
-
     val state by loginScreenModel.state.collectAsState()
 
     Column(

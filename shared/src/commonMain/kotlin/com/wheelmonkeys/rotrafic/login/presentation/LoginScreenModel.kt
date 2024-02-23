@@ -37,25 +37,22 @@ class LoginScreenModel(initialState: LoginState, private val loginRepository: Lo
         previousState: LoginState,
         partialState: PartialState
     ): LoginState = when (partialState) {
-        PartialState.Error -> {
-            previousState.copy(isError = true, isLoading = false)
-        }
-
-        PartialState.Loading -> TODO()
-        is PartialState.PasswordChanged -> previousState.copy(password = partialState.password)
+        PartialState.Error -> previousState.copy(isError = true, isLoading = false)
+        PartialState.Loading -> previousState.copy(isLoading = true)
+        is PartialState.PasswordChanged -> previousState.copy(password = partialState.password, isError = false)
         PartialState.PasswordError -> TODO()
-        is PartialState.UsernameChanged -> previousState.copy(username = partialState.username)
+        is PartialState.UsernameChanged -> previousState.copy(username = partialState.username, isError = false)
         PartialState.UsernameError -> TODO()
-        PartialState.Success -> {
-            previousState
-        }
+        PartialState.Success -> previousState.copy(isError = false, isLoading = false)
     }
 
 
     private fun login(username: String, password: String): Flow<PartialState> =
         flow {
+            emit(PartialState.Loading)
             loginRepository.loginUser(UserCredentials(username.trim(), password.trim()))
                 .onSuccess {
+                    emit(PartialState.Success)
                     sendEffect(LoginEffect.LoginSuccess)
                     Napier.d { "Login success" }
                 }

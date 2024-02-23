@@ -2,6 +2,7 @@ package com.wheelmonkeys.rotrafic.feed.domain.model
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 
 @Serializable
 data class Post(
@@ -28,5 +29,7 @@ data class Post(
     @SerialName(value = "verifications")
     val verifications: Int? = null,
     @SerialName(value = "verified")
-    val verified: Boolean? = null
+    val verified: Boolean? = null,
+    @Transient
+    var isLiked: Boolean? = null,
 )

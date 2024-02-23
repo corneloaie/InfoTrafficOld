@@ -16,7 +16,7 @@ import cafe.adriel.voyager.navigator.tab.LocalTabNavigator
 import cafe.adriel.voyager.navigator.tab.Tab
 import cafe.adriel.voyager.navigator.tab.TabNavigator
 import com.wheelmonkeys.rotrafic.chat.ChatTab
-import com.wheelmonkeys.rotrafic.feed.presentation.FeedTab
+import com.wheelmonkeys.rotrafic.feed.presentation.ui.FeedTab
 import com.wheelmonkeys.rotrafic.notifications.NotificationsTab
 import com.wheelmonkeys.rotrafic.profile.ProfileTab
 

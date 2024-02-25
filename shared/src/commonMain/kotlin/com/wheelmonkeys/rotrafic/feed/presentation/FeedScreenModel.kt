@@ -21,7 +21,7 @@ class FeedScreenModel(initialState: FeedState, private val feedRepository: FeedR
             is PartialState.FeedLoaded -> previousState.copy(
                 isLoading = false,
                 isError = false,
-                posts = partialState.posts
+                feed = partialState.posts
             )
 
             is PartialState.Error -> previousState.copy(

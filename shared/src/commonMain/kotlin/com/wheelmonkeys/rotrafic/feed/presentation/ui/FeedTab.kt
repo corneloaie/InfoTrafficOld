@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material3.CircularProgressIndicator
@@ -39,10 +40,6 @@ object FeedTab : Tab {
         val appScreenModel = navigator?.getNavigatorScreenModel<AppScreenModel>()
 
         LaunchedEffect(feedScreenModel) {
-            feedScreenModel.init()
-        }
-
-        LaunchedEffect(feedScreenModel) {
             feedScreenModel.effect.collect {
                 when (it) {
                     is FeedEffect.Error -> {
@@ -58,7 +55,7 @@ object FeedTab : Tab {
             }
         }
 
-        LaunchedEffect(feedScreenModel) {
+        LaunchedEffect(navigator) {
             feedScreenModel.acceptIntent(FeedIntent.GetFeed)
         }
         _FeedScreen(feedScreenModel = feedScreenModel)
@@ -85,7 +82,10 @@ private fun _FeedScreen(feedScreenModel: FeedScreenModel) {
     val state by feedScreenModel.state.collectAsState()
 
     LazyColumn {
+        items(state.feed) { post ->
 
+//            FeedItem(feedItem = feedItem)
+        }
     }
 
     if (state.isLoading) {

@@ -40,8 +40,7 @@ import cafe.adriel.voyager.koin.getNavigatorScreenModel
 import cafe.adriel.voyager.koin.getScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
-import com.wheelmonkeys.rotrafic.app.presentation.AppIntent.NavigateToScreen
-import com.wheelmonkeys.rotrafic.app.presentation.AppIntent.ShowSnackbar
+import com.wheelmonkeys.rotrafic.app.presentation.AppIntent
 import com.wheelmonkeys.rotrafic.app.presentation.AppScreenModel
 import com.wheelmonkeys.rotrafic.app.presentation.model.SnackbarUiModel
 import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
@@ -60,21 +59,16 @@ object LoginScreen : Screen {
         val navigator = LocalNavigator.currentOrThrow
         val appScreenModel = navigator.getNavigatorScreenModel<AppScreenModel>()
 
-
-        LaunchedEffect(loginScreenModel) {
-            loginScreenModel.init()
-        }
-
         LaunchedEffect(loginScreenModel) {
             loginScreenModel.effect.collect {
                 when (it) {
                     is LoginEffect.LoginSuccess -> {
-                        appScreenModel.acceptIntent(NavigateToScreen(MainScreen))
+                        appScreenModel.acceptIntent(AppIntent.NavigateToScreen(MainScreen))
                     }
 
                     is LoginEffect.LoginError -> {
                         appScreenModel.acceptIntent(
-                            ShowSnackbar(
+                            AppIntent.ShowSnackbar(
                                 SnackbarUiModel(
                                     message = it.message,
                                 )

@@ -23,7 +23,7 @@ abstract class BaseStateScreenModel<UI_STATE, PARTIAL_UI_STATE, INTENT, EFFECT>(
 
     private val effectChannel = Channel<EFFECT>(Channel.CONFLATED)
     val effect = effectChannel.receiveAsFlow()
-    fun init() {
+    init {
         screenModelScope.launch {
             merge(
                 userIntents(),

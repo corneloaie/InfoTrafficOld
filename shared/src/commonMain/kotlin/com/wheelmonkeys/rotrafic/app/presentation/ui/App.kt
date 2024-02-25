@@ -14,19 +14,15 @@ import com.wheelmonkeys.rotrafic.app.presentation.AppEffect
 import com.wheelmonkeys.rotrafic.app.presentation.AppEffect.ShowSnackbar
 import com.wheelmonkeys.rotrafic.app.presentation.AppScreenModel
 import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
-import com.wheelmonkeys.rotrafic.login.presentation.ui.LoginScreen
+import com.wheelmonkeys.rotrafic.main.presentation.MainScreen
 
 
 @Composable
 fun App() {
     RoTraficTheme {
         val snackbarHostState = remember { SnackbarHostState() }
-        Navigator(LoginScreen) { navigator ->
+        Navigator(MainScreen) { navigator ->
             val appScreenModel = navigator.getNavigatorScreenModel<AppScreenModel>()
-
-            LaunchedEffect(appScreenModel) {
-                appScreenModel.init()
-            }
 
             LaunchedEffect(appScreenModel) {
                 appScreenModel.effect.collect {

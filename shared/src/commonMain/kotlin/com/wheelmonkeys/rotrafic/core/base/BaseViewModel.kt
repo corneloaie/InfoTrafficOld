@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flatMapConcat
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.scan
@@ -42,13 +43,16 @@ abstract class BaseViewModel<UI_STATE, PARTIAL_UI_STATE, INTENT, EFFECT>(
     private val intentFlow = MutableSharedFlow<INTENT>()
     private val continuousPartialStateFlow = MutableSharedFlow<PARTIAL_UI_STATE>()
 
-    init{
+    init {
         savedStateHolder.registerProvider(SAVED_UI_STATE_KEY) {
             mutableState.value
         }
 
         viewModelScope.launch {
-            userIntents()
+            merge(
+                userIntents(),
+                continuousFlows()
+            )
                 .scan(initial = mutableState.value, operation = ::reduceUiState)
                 .catch { cause -> Napier.e(cause.message ?: "", cause) }
                 .collect {

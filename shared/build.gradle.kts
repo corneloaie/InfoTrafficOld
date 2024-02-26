@@ -47,17 +47,17 @@ kotlin {
                 implementation(libs.kotlinx.coroutines.core)
                 implementation(libs.apiresult)
                 implementation(compose.foundation)
+                implementation(compose.animation)
                 implementation(compose.ui)
+                implementation(compose.material)
                 @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
                 implementation(compose.components.resources)
                 implementation(compose.material3)
                 implementation(compose.materialIconsExtended)
                 implementation(libs.koin.core)
-                implementation(compose.animation)
-                implementation(libs.material)
-                implementation(libs.bundles.voyager)
                 implementation(libs.androidx.data.store.core)
                 implementation(libs.logging)
+                implementation(libs.bundles.precompose)
             }
         }
         val commonTest by getting {

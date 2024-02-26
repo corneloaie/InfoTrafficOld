@@ -45,4 +45,5 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.activity.compose)
     implementation(libs.koin.android)
+    implementation(libs.koin.core)
 }

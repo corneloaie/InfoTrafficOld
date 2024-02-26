@@ -2,21 +2,17 @@
 activity-compose = "1.8.2"
 agp = "8.4.0-alpha11"
 kotlin = "1.9.22"
-core-ktx = "1.12.0"
-junit = "4.13.2"
-androidx-test-ext-junit = "1.1.5"
-espresso-core = "3.5.1"
-appcompat = "1.6.1"
 kotlinxCoroutinesCore = "1.8.0-RC2"
 ktorVersion = "2.3.4"
-ui-tooling = "1.6.1"
-ui-tooling-preview = "1.6.1"
+ui-tooling = "1.6.2"
+ui-tooling-preview = "1.6.2"
 apiresult = "1.0.1"
-compose = "1.5.12"
-koin = "3.4.3"
-voyager = "1.1.0-alpha02"
+compose = "1.6.0-beta02"
+koin = "3.6.0-wasm-alpha2"
 androidx-data-store = "1.1.0-beta01"
 logging = "2.7.1"
+precompsoe = "1.6.0-beta02"
+precompose-typesafe = "0.2.4"
 
 
 [libraries]
@@ -25,11 +21,6 @@ androidx-ui = { module = "androidx.compose.ui:ui", version.ref = "ui-tooling" }
 androidx-ui-tooling = { module = "androidx.compose.ui:ui-tooling", version.ref = "ui-tooling" }
 androidx-data-store-core = { module = "androidx.datastore:datastore-preferences-core", version.ref = "androidx-data-store" }
 androidx-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview", version.ref = "ui-tooling-preview" }
-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "core-ktx" }
-junit = { group = "junit", name = "junit", version.ref = "junit" }
-androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidx-test-ext-junit" }
-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espresso-core" }
-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutinesCore" }
 ktor-client-core = { group = "io.ktor", name = "ktor-client-core", version.ref = "ktorVersion" }
 ktor-client-android = { group = "io.ktor", name = "ktor-client-okhttp", version.ref = "ktorVersion" }
@@ -41,14 +32,11 @@ apiresult = { module = "pro.respawn.apiresult:core", version.ref = "apiresult" }
 koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
 koin-android = { module = "io.insert-koin:koin-android", version.ref = "koin" }
 koin-test = { module = "io.insert-koin:koin-test", version.ref = "koin" }
-voyager-navigator = { module = "cafe.adriel.voyager:voyager-navigator", version.ref = "voyager" }
-voyager-screenModel = { module = "cafe.adriel.voyager:voyager-screenmodel", version.ref = "voyager" }
-voyager-bottomSheetNavigator = { module = "cafe.adriel.voyager:voyager-bottom-sheet-navigator", version.ref = "voyager" }
-voyager-tabNavigator = { module = "cafe.adriel.voyager:voyager-tab-navigator", version.ref = "voyager" }
-voyager-transitions = { module = "cafe.adriel.voyager:voyager-transitions", version.ref = "voyager" }
-voyager-koin = { module = "cafe.adriel.voyager:voyager-koin", version.ref = "voyager" }
-material = { module = "org.jetbrains.compose.material:material", version.ref = "compose" }
 logging = { module = "io.github.aakira:napier", version.ref = "logging" }
+precompose-core = { module = "moe.tlaster:precompose", version.ref = "precompsoe" }
+precompose_viewmodel = { module = "moe.tlaster:precompose-viewmodel", version.ref = "precompsoe" }
+precompose-koin = { module = "moe.tlaster:precompose-koin", version.ref = "precompsoe" }
+precompose-typesafe = { module = "tech.annexflow.precompose:precompose-navigation-typesafe", version.ref = "precompose-typesafe" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
@@ -61,5 +49,6 @@ cocoapods = { id = "org.jetbrains.kotlin.native.cocoapods", version.ref = "kotli
 
 [bundles]
 ktor = ["ktor-client-core", "ktor-negotiation", "ktor-serialization", "ktor-logging"]
-voyager = ["voyager-navigator", "voyager-screenModel", "voyager-koin", "voyager-tabNavigator", "voyager-transitions", "voyager-bottomSheetNavigator"]
+precompose = ["precompose-core", "precompose_viewmodel", "precompose-koin", "precompose-typesafe"]
+
 

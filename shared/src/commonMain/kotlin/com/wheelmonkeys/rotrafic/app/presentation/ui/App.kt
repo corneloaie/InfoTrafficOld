@@ -1,33 +1,44 @@
 package com.wheelmonkeys.rotrafic.app.presentation.ui
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import cafe.adriel.voyager.koin.getNavigatorScreenModel
-import cafe.adriel.voyager.navigator.CurrentScreen
-import cafe.adriel.voyager.navigator.Navigator
+import androidx.compose.ui.Modifier
 import com.wheelmonkeys.rotrafic.app.presentation.AppEffect
-import com.wheelmonkeys.rotrafic.app.presentation.AppEffect.ShowSnackbar
-import com.wheelmonkeys.rotrafic.app.presentation.AppScreenModel
+import com.wheelmonkeys.rotrafic.app.presentation.AppViewModel
 import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
-import com.wheelmonkeys.rotrafic.main.presentation.MainScreen
+import com.wheelmonkeys.rotrafic.login.presentation.LoginViewModel
+import com.wheelmonkeys.rotrafic.login.presentation.ui.LoginScreen
+import moe.tlaster.precompose.PreComposeApp
+import moe.tlaster.precompose.koin.koinViewModel
+import moe.tlaster.precompose.navigation.NavHost
+import moe.tlaster.precompose.navigation.rememberNavigator
+import tech.annexflow.precompose.navigation.typesafe.ExperimentalTypeSafeApi
+import tech.annexflow.precompose.navigation.typesafe.navigate
 
 
+@OptIn(ExperimentalTypeSafeApi::class)
 @Composable
 fun App() {
-    RoTraficTheme {
-        val snackbarHostState = remember { SnackbarHostState() }
-        Navigator(MainScreen) { navigator ->
-            val appScreenModel = navigator.getNavigatorScreenModel<AppScreenModel>()
+    PreComposeApp {
+        RoTraficTheme {
+            val snackbarHostState = remember { SnackbarHostState() }
+            val showBottomBarNav = remember { mutableStateOf(false) }
+            val showFloatingActionButton = remember { mutableStateOf(false) }
+            val navigator = rememberNavigator()
 
-            LaunchedEffect(appScreenModel) {
-                appScreenModel.effect.collect {
+            val appViewModel = koinViewModel(vmClass = AppViewModel::class)
+
+            LaunchedEffect(Unit) {
+                appViewModel.effect.collect {
                     when (it) {
-                        is ShowSnackbar -> {
+                        is AppEffect.ShowSnackbar -> {
                             val snackbarResult =
                                 snackbarHostState.showSnackbar(message = it.snackbarUiModel.message)
                             when (snackbarResult) {
@@ -42,15 +53,37 @@ fun App() {
                         }
 
                         is AppEffect.NavigateToScreen -> {
-                            navigator.replace(it.screen)
+                            navigator.navigate(it.route)
                         }
                     }
                 }
             }
+
             Scaffold(
                 snackbarHost = { SnackbarHost(snackbarHostState) },
+                bottomBar = {
+                    if (showBottomBarNav.value) {
+                        //TODO()
+                    }
+                },
+                floatingActionButton = {
+                    if (showFloatingActionButton.value) {
+                        //TODO()
+                    }
+                }
             ) {
-                CurrentScreen()
+                NavHost(
+                    navigator = navigator,
+                    initialRoute = "Login",
+                    modifier = Modifier.padding(it)
+                ) {
+                    scene("Login") {
+                        val loginViewModel = koinViewModel(vmClass = LoginViewModel::class)
+                        LoginScreen(loginViewModel) { appIntent ->
+                            appViewModel.acceptIntent(appIntent)
+                        }
+                    }
+                }
             }
         }
     }

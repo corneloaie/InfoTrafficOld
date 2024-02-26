@@ -25,7 +25,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -35,56 +34,42 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import cafe.adriel.voyager.core.screen.Screen
-import cafe.adriel.voyager.koin.getNavigatorScreenModel
-import cafe.adriel.voyager.koin.getScreenModel
-import cafe.adriel.voyager.navigator.LocalNavigator
-import cafe.adriel.voyager.navigator.currentOrThrow
+import com.wheelmonkeys.rotrafic.app.domain.AppRoutes
 import com.wheelmonkeys.rotrafic.app.presentation.AppIntent
-import com.wheelmonkeys.rotrafic.app.presentation.AppScreenModel
 import com.wheelmonkeys.rotrafic.app.presentation.model.SnackbarUiModel
 import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
 import com.wheelmonkeys.rotrafic.core.presentation.util.FillSpaceWithMinSize
 import com.wheelmonkeys.rotrafic.login.data.LoginStrings
 import com.wheelmonkeys.rotrafic.login.presentation.LoginEffect
 import com.wheelmonkeys.rotrafic.login.presentation.LoginIntent
-import com.wheelmonkeys.rotrafic.login.presentation.LoginScreenModel
-import com.wheelmonkeys.rotrafic.main.presentation.MainScreen
+import com.wheelmonkeys.rotrafic.login.presentation.LoginViewModel
+import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
-object LoginScreen : Screen {
-    @Composable
-    override fun Content() {
+@Composable
+fun LoginScreen(loginViewModel: LoginViewModel, onAcceptIntent: (AppIntent) -> Unit) {
 
-        val loginScreenModel = getScreenModel<LoginScreenModel>()
-        val navigator = LocalNavigator.currentOrThrow
-        val appScreenModel = navigator.getNavigatorScreenModel<AppScreenModel>()
+    LaunchedEffect(loginViewModel) {
+        loginViewModel.effect.collect {
+            when (it) {
+                is LoginEffect.LoginSuccess -> {
+                    onAcceptIntent(AppIntent.NavigateToScreen(AppRoutes.Feed))
+                }
 
-        LaunchedEffect(loginScreenModel) {
-            loginScreenModel.effect.collect {
-                when (it) {
-                    is LoginEffect.LoginSuccess -> {
-                        appScreenModel.acceptIntent(AppIntent.NavigateToScreen(MainScreen))
-                    }
-
-                    is LoginEffect.LoginError -> {
-                        appScreenModel.acceptIntent(
-                            AppIntent.ShowSnackbar(
-                                SnackbarUiModel(
-                                    message = it.message,
-                                )
+                is LoginEffect.LoginError -> {
+                    onAcceptIntent(
+                        AppIntent.ShowSnackbar(
+                            SnackbarUiModel(
+                                message = it.message,
                             )
                         )
-                    }
+                    )
                 }
             }
         }
-        _LoginScreen(loginScreenModel = loginScreenModel)
     }
-}
 
-@Composable
-private fun _LoginScreen(loginScreenModel: LoginScreenModel) {
-    val state by loginScreenModel.state.collectAsState()
+
+    val state by loginViewModel.uiState.collectAsStateWithLifecycle()
 
     Column(
         modifier = Modifier.fillMaxSize()
@@ -99,17 +84,17 @@ private fun _LoginScreen(loginScreenModel: LoginScreenModel) {
             username = state.username,
             password = state.password,
             isError = state.isError,
-            onIntent = loginScreenModel::acceptIntent
+            onIntent = loginViewModel::acceptIntent
         )
 
         Spacer(modifier = Modifier.height(RoTraficTheme.dimensions.size04))
 
-        AccountControls(onIntent = loginScreenModel::acceptIntent)
+        AccountControls(onIntent = loginViewModel::acceptIntent)
 
         FillSpaceWithMinSize(RoTraficTheme.dimensions.size10)
 
         LoginButton(
-            onIntent = loginScreenModel::acceptIntent,
+            onIntent = loginViewModel::acceptIntent,
             username = state.username,
             password = state.password,
         )

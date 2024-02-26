@@ -43,6 +43,10 @@ abstract class BaseViewModel<UI_STATE, PARTIAL_UI_STATE, INTENT, EFFECT>(
     private val continuousPartialStateFlow = MutableSharedFlow<PARTIAL_UI_STATE>()
 
     init{
+        savedStateHolder.registerProvider(SAVED_UI_STATE_KEY) {
+            mutableState.value
+        }
+
         viewModelScope.launch {
             userIntents()
                 .scan(initial = mutableState.value, operation = ::reduceUiState)

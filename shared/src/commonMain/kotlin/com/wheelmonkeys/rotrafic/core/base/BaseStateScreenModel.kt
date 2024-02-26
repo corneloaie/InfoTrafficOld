@@ -23,6 +23,13 @@ abstract class BaseStateScreenModel<UI_STATE, PARTIAL_UI_STATE, INTENT, EFFECT>(
 
     private val effectChannel = Channel<EFFECT>(Channel.CONFLATED)
     val effect = effectChannel.receiveAsFlow()
+
+    private val intentFlowListenerStarted = CompletableDeferred<Unit>()
+    private val continuousFlowPartialStateListenerStarted = CompletableDeferred<Unit>()
+
+    private val intentFlow = MutableSharedFlow<INTENT>()
+    private val continuousPartialStateFlow = MutableSharedFlow<PARTIAL_UI_STATE>()
+
     init {
         screenModelScope.launch {
             merge(
@@ -36,12 +43,6 @@ abstract class BaseStateScreenModel<UI_STATE, PARTIAL_UI_STATE, INTENT, EFFECT>(
                 }
         }
     }
-
-    private val intentFlowListenerStarted = CompletableDeferred<Unit>()
-    private val continuousFlowPartialStateListenerStarted = CompletableDeferred<Unit>()
-
-    private val intentFlow = MutableSharedFlow<INTENT>()
-    private val continuousPartialStateFlow = MutableSharedFlow<PARTIAL_UI_STATE>()
 
     @OptIn(ExperimentalCoroutinesApi::class)
     private fun userIntents(): Flow<PARTIAL_UI_STATE> =

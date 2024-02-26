@@ -98,7 +98,6 @@ fun App() {
                                     onClick = {
                                         navigator.navigate(
                                             route = navItem.first, options = NavOptions(
-                                                popUpTo = PopUpTo.First(inclusive = true),
                                                 launchSingleTop = true,
                                             )
                                         )
@@ -121,7 +120,7 @@ fun App() {
             ) {
                 NavHost(
                     navigator = navigator,
-                    initialRoute = AppRoutes.Login.value,
+                    initialRoute = AppRoutes.Feed.value,
                     modifier = Modifier.padding(it),
                     navTransition = NavTransition(
                         createTransition = EnterTransition.None,

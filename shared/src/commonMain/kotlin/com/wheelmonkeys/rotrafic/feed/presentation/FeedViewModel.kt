@@ -15,6 +15,11 @@ class FeedViewModel(
     savedStateHolder: SavedStateHolder,
     private val feedRepository: FeedRepository
 ) : BaseViewModel<FeedState, PartialState, FeedIntent, FeedEffect>(initialState, savedStateHolder) {
+
+    init {
+        acceptIntent(FeedIntent.GetFeed)
+    }
+
     override fun mapIntents(intent: FeedIntent): Flow<PartialState> =
         when (intent) {
             FeedIntent.GetFeed -> getFeed()

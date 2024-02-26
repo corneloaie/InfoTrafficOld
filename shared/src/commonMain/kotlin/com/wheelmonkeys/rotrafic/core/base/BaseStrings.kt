@@ -24,4 +24,54 @@ enum class BaseStrings (override val supportedLanguages: SupportedLanguages) : L
             ro = "A apărut o eroare"
         )
     ),
+
+    DAY(
+        SupportedLanguages(
+            en = "day",
+            ro = "zi"
+        )
+    ),
+
+    DAYS(
+        SupportedLanguages(
+            en = "days",
+            ro = "zile"
+        )
+    ),
+
+    HOUR(
+        SupportedLanguages(
+            en = "hour",
+            ro = "oră"
+        )
+    ),
+
+    HOURS(
+        SupportedLanguages(
+            en = "hours",
+            ro = "ore"
+        )
+    ),
+
+    MINUTE(
+        SupportedLanguages(
+            en = "minute",
+            ro = "minut"
+        )
+    ),
+
+    MINUTES(
+        SupportedLanguages(
+            en = "minutes",
+            ro = "minute"
+        )
+    ),
+
+    JUST_NOW(
+        SupportedLanguages(
+            en = "Just now",
+            ro = "Chiar acum"
+        )
+    );
+
 }

@@ -58,6 +58,7 @@ kotlin {
                 implementation(libs.androidx.data.store.core)
                 implementation(libs.logging)
                 implementation(libs.bundles.precompose)
+                implementation(libs.datetime)
             }
         }
         val commonTest by getting {

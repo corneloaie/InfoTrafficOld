@@ -12,6 +12,7 @@ koin = "3.6.0-wasm-alpha2"
 androidx-data-store = "1.1.0-beta01"
 logging = "2.7.1"
 precompsoe = "1.6.0-beta02"
+datetime = "0.5.0"
 
 
 [libraries]
@@ -35,6 +36,7 @@ logging = { module = "io.github.aakira:napier", version.ref = "logging" }
 precompose-core = { module = "moe.tlaster:precompose", version.ref = "precompsoe" }
 precompose_viewmodel = { module = "moe.tlaster:precompose-viewmodel", version.ref = "precompsoe" }
 precompose-koin = { module = "moe.tlaster:precompose-koin", version.ref = "precompsoe" }
+datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "datetime" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

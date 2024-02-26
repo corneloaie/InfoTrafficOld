@@ -26,6 +26,12 @@ data class Typography(
         fontSize = 18.sp,
         lineHeight = 24.sp
     ),
+    val header4: TextStyle = TextStyle(
+        fontFamily = robotoFontFamily,
+        fontWeight = FontWeight.Medium,
+        fontSize = 18.sp,
+        lineHeight = 24.sp
+    ),
     val subHeader: TextStyle = TextStyle(
         fontFamily = robotoFontFamily,
         fontWeight = FontWeight.SemiBold,

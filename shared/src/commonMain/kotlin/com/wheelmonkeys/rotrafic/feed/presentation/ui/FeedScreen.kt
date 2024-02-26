@@ -1,0 +1,130 @@
+package com.wheelmonkeys.rotrafic.feed.presentation.ui
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material.Divider
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import com.wheelmonkeys.rotrafic.app.presentation.AppIntent
+import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
+import com.wheelmonkeys.rotrafic.core.presentation.util.computeTimeElapsed
+import com.wheelmonkeys.rotrafic.feed.domain.model.Post
+import com.wheelmonkeys.rotrafic.feed.presentation.FeedViewModel
+import kotlinx.datetime.Clock
+import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
+
+@Composable
+fun FeedScreen(feedScreenModel: FeedViewModel, onAcceptIntent: (AppIntent) -> Unit) {
+    val state by feedScreenModel.uiState.collectAsStateWithLifecycle()
+
+    LazyColumn(
+        contentPadding = PaddingValues(RoTraficTheme.dimensions.size05)
+    ) {
+        itemsIndexed(state.feed) { index, post ->
+            PostItem(post = post)
+            if (index < state.feed.lastIndex) {
+                Divider(modifier = Modifier.padding(vertical = RoTraficTheme.dimensions.size03))
+            }
+
+        }
+    }
+
+    if (state.isLoading) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+            CircularProgressIndicator(
+                modifier = Modifier
+                    .padding(top = RoTraficTheme.dimensions.size06)
+                    .width(RoTraficTheme.dimensions.size08)
+            )
+        }
+    }
+}
+
+@Composable
+fun PostItem(post: Post) {
+    Column {
+        PostItemHeader(post)
+        Spacer(modifier = Modifier.padding(RoTraficTheme.dimensions.size03))
+        PostDescription(post)
+        PostImage(post)
+        Spacer(modifier = Modifier.padding(RoTraficTheme.dimensions.size02))
+        PostActions(post)
+    }
+}
+
+@Composable
+fun PostImage(post: Post) {
+    post.pictureLinks?.let {
+        //TODO baga imagine aici
+    }
+}
+
+@Composable
+private fun PostActions(post: Post) {
+    Row {
+        Text(
+            text = "Like",
+            style = RoTraficTheme.typography.small1
+        )
+
+        Spacer(modifier = Modifier.weight(1f))
+
+        Text(
+            text = "Comment",
+            style = RoTraficTheme.typography.small1
+        )
+    }
+}
+
+
+@Composable
+private fun PostDescription(post: Post) {
+    post.description?.let {
+        Text(
+            text = post.description,
+            style = RoTraficTheme.typography.body1
+        )
+    }
+
+}
+
+@Composable
+private fun PostItemHeader(post: Post) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+
+        ) {
+        post.name?.let {
+            Text(
+                text = it,
+                style = RoTraficTheme.typography.header4,
+                fontWeight = FontWeight.Normal
+            )
+        }
+
+        Spacer(modifier = Modifier.weight(1f))
+
+        post.createdAt?.let {
+            Text(
+                text = computeTimeElapsed(
+                    Clock.System.now().toEpochMilliseconds(),
+                    it
+                ),
+                style = RoTraficTheme.typography.small1
+            )
+        }
+    }
+}

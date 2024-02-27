@@ -20,6 +20,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -31,6 +32,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -38,6 +40,7 @@ import com.wheelmonkeys.rotrafic.app.domain.AppRoutes
 import com.wheelmonkeys.rotrafic.app.presentation.AppIntent
 import com.wheelmonkeys.rotrafic.app.presentation.model.SnackbarUiModel
 import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
+import com.wheelmonkeys.rotrafic.core.presentation.theme.montserratFontFamily
 import com.wheelmonkeys.rotrafic.core.presentation.util.FillSpaceWithMinSize
 import com.wheelmonkeys.rotrafic.login.data.LoginStrings
 import com.wheelmonkeys.rotrafic.login.presentation.LoginEffect
@@ -118,16 +121,19 @@ fun Header(modifier: Modifier = Modifier) {
     Column(modifier = modifier) {
         Text(
             text = LoginStrings.LOGIN_TITLE.localize(),
-            style = RoTraficTheme.typography.header1,
+            style = MaterialTheme.typography.headlineMedium,
+            fontFamily = montserratFontFamily,
+            fontWeight = FontWeight.Bold
         )
 
         Spacer(modifier = Modifier.height(RoTraficTheme.dimensions.size05))
 
         Text(
             text = LoginStrings.LOGIN_SUBTITLE.localize(),
-            style = RoTraficTheme.typography.header2,
-
-            )
+            style = MaterialTheme.typography.headlineSmall,
+            fontFamily = montserratFontFamily,
+            fontWeight = FontWeight.Medium
+        )
     }
 }
 
@@ -217,11 +223,12 @@ fun LoginButton(
         modifier = modifier.fillMaxWidth()
             .height(RoTraficTheme.dimensions.size09),
         onClick = { onIntent(LoginIntent.Login(username = username, password = password)) },
-        shape = RoTraficTheme.shapes.roundedCornerShape04,
+        shape = MaterialTheme.shapes.large,
     ) {
         Text(
             text = LoginStrings.LOGIN_BUTTON_SIGN_IN.localize(),
-            style = RoTraficTheme.typography.button2,
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.Bold
         )
     }
 }

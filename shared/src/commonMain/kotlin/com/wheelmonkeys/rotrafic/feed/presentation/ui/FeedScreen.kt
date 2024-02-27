@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.Divider
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -101,14 +102,14 @@ private fun PostActions(post: Post, modifier: Modifier = Modifier) {
     ) {
         Text(
             text = "Like",
-            style = RoTraficTheme.typography.small1
+            style = MaterialTheme.typography.bodySmall
         )
 
         Spacer(modifier = Modifier.weight(1f))
 
         Text(
             text = "Comment",
-            style = RoTraficTheme.typography.small1
+            style = MaterialTheme.typography.bodySmall
         )
     }
 }
@@ -120,7 +121,7 @@ private fun PostDescription(post: Post, modifier: Modifier = Modifier) {
         Text(
             modifier = modifier,
             text = post.description,
-            style = RoTraficTheme.typography.body1
+            style = MaterialTheme.typography.bodyMedium
         )
     }
 }
@@ -134,7 +135,7 @@ private fun PostItemHeader(post: Post, modifier: Modifier = Modifier) {
         post.name?.let {
             Text(
                 text = it,
-                style = RoTraficTheme.typography.header4,
+                style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Normal
             )
         }
@@ -147,7 +148,7 @@ private fun PostItemHeader(post: Post, modifier: Modifier = Modifier) {
                     Clock.System.now().toEpochMilliseconds(),
                     it
                 ),
-                style = RoTraficTheme.typography.small1
+                style = MaterialTheme.typography.bodySmall
             )
         }
     }

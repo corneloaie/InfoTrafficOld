@@ -2,12 +2,16 @@ package com.wheelmonkeys.rotrafic.core.presentation.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
+import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.sp
 
 
 object RoTraficTheme {
@@ -15,26 +19,6 @@ object RoTraficTheme {
         @Composable
         @ReadOnlyComposable
         get() = LocalDimensions.current
-
-    val shapes
-        @Composable
-        @ReadOnlyComposable
-        get() = LocalShapes.current
-
-    val typography
-        @Composable
-        @ReadOnlyComposable
-        get() = LocalTypography.current
-
-    val colors
-        @Composable
-        @ReadOnlyComposable
-        get() = LocalColors.current
-//
-//    val elevation
-//        @Composable
-//        @ReadOnlyComposable
-//        get() = LocalElevation.current
 }
 
 @Composable
@@ -45,26 +29,26 @@ fun RoTraficTheme(
 
     val colorScheme = if (isSystemInDarkTheme) DarkColors else LightColors
 
+
     CompositionLocalProvider(
         LocalDimensions provides Dimensions(),
         // LocalElevation provides Elevation(),
-          LocalShapes provides Shapes(),
-        LocalTypography provides Typography(),
-        LocalColors provides Colors()
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
             content = content,
+            typography = Typography(
+                titleMedium = TextStyle(
+                    fontSize = 18.sp
+                ),
+            ),
+            shapes = Shapes()
         )
     }
 }
 
 private val LocalDimensions = staticCompositionLocalOf { Dimensions() }
-
 //private val LocalElevation = staticCompositionLocalOf { Elevation() }
-private val LocalShapes = staticCompositionLocalOf { Shapes() }
-private val LocalTypography = staticCompositionLocalOf { Typography() }
-private val LocalColors = staticCompositionLocalOf { Colors() }
 
 
 private val LightColors = lightColorScheme(

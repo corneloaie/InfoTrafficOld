@@ -59,6 +59,7 @@ kotlin {
                 implementation(libs.logging)
                 implementation(libs.bundles.precompose)
                 implementation(libs.datetime)
+                implementation(libs.bundles.coil)
             }
         }
         val commonTest by getting {

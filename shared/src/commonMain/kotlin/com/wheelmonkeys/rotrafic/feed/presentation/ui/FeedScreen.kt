@@ -18,6 +18,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import coil3.ImageLoader
+import coil3.compose.AsyncImage
+import coil3.compose.LocalPlatformContext
+import coil3.memory.MemoryCache
+import coil3.request.crossfade
 import com.wheelmonkeys.rotrafic.app.presentation.AppIntent
 import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
 import com.wheelmonkeys.rotrafic.core.presentation.util.computeTimeElapsed
@@ -68,7 +73,19 @@ fun PostItem(post: Post) {
 @Composable
 fun PostImage(post: Post) {
     post.pictureLinks?.let {
-        //TODO baga imagine aici
+        val context = LocalPlatformContext.current
+        AsyncImage(
+            model = it.firstOrNull(),
+            imageLoader = ImageLoader.Builder(context)
+                .memoryCache {
+                    MemoryCache.Builder()
+                        .maxSizePercent(context)
+                        .build()
+                }
+                .crossfade(true)
+                .build(),
+            contentDescription = null //TODO baga content description
+        )
     }
 }
 
@@ -98,7 +115,6 @@ private fun PostDescription(post: Post) {
             style = RoTraficTheme.typography.body1
         )
     }
-
 }
 
 @Composable

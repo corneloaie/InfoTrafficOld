@@ -120,7 +120,7 @@ fun App() {
             ) {
                 NavHost(
                     navigator = navigator,
-                    initialRoute = AppRoutes.Feed.value,
+                    initialRoute = AppRoutes.Login.value,
                     modifier = Modifier.padding(it),
                     navTransition = NavTransition(
                         createTransition = EnterTransition.None,

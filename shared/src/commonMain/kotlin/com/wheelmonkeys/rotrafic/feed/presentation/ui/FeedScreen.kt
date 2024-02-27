@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -18,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import coil3.ImageLoader
 import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
@@ -59,8 +61,10 @@ fun FeedScreen(feedScreenModel: FeedViewModel, onAcceptIntent: (AppIntent) -> Un
 }
 
 @Composable
-fun PostItem(post: Post) {
-    Column {
+fun PostItem(post: Post, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier
+    ) {
         PostItemHeader(post)
         Spacer(modifier = Modifier.padding(RoTraficTheme.dimensions.size03))
         PostDescription(post)
@@ -71,12 +75,13 @@ fun PostItem(post: Post) {
 }
 
 @Composable
-fun PostImage(post: Post) {
-    post.pictureLinks?.let {
+fun PostImage(post: Post, modifier: Modifier = Modifier) {
+    if (!post.pictureLinks.isNullOrEmpty()) {
         val context = LocalPlatformContext.current
         AsyncImage(
-            model = it.firstOrNull(),
-            imageLoader = ImageLoader.Builder(context)
+            modifier = modifier.height(200.dp),
+            model = post.pictureLinks.firstOrNull(),
+            imageLoader = ImageLoader.Builder(context) //TODO extract to koin?
                 .memoryCache {
                     MemoryCache.Builder()
                         .maxSizePercent(context)
@@ -84,14 +89,16 @@ fun PostImage(post: Post) {
                 }
                 .crossfade(true)
                 .build(),
-            contentDescription = null //TODO baga content description
+            contentDescription = null //TODO content description
         )
     }
 }
 
 @Composable
-private fun PostActions(post: Post) {
-    Row {
+private fun PostActions(post: Post, modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier,
+    ) {
         Text(
             text = "Like",
             style = RoTraficTheme.typography.small1
@@ -108,9 +115,10 @@ private fun PostActions(post: Post) {
 
 
 @Composable
-private fun PostDescription(post: Post) {
+private fun PostDescription(post: Post, modifier: Modifier = Modifier) {
     post.description?.let {
         Text(
+            modifier = modifier,
             text = post.description,
             style = RoTraficTheme.typography.body1
         )
@@ -118,11 +126,11 @@ private fun PostDescription(post: Post) {
 }
 
 @Composable
-private fun PostItemHeader(post: Post) {
+private fun PostItemHeader(post: Post, modifier: Modifier = Modifier) {
     Row(
+        modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-
-        ) {
+    ) {
         post.name?.let {
             Text(
                 text = it,

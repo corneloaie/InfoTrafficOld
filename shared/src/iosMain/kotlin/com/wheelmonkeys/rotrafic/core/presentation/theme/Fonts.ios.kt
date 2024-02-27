@@ -6,12 +6,12 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.platform.Font
 import kotlinx.coroutines.runBlocking
-import org.jetbrains.compose.resources.ExperimentalResourceApi
-import org.jetbrains.compose.resources.resource
+import org.jetbrains.compose.resources.InternalResourceApi
+import org.jetbrains.compose.resources.readResourceBytes
 
 private val cache: MutableMap<String, Font> = mutableMapOf()
 
-@OptIn(ExperimentalResourceApi::class)
+@OptIn(InternalResourceApi::class)
 fun font(
     resId: String,
     weight: FontWeight,
@@ -19,7 +19,7 @@ fun font(
 ): Font {
     return cache.getOrPut(resId) {
         val byteArray = runBlocking {
-            resource("font/$resId.ttf").readBytes()
+            readResourceBytes("font/$resId.ttf")
         }
         Font(resId, byteArray, weight, style)
     }

@@ -3,16 +3,13 @@ package com.wheelmonkeys.rotrafic.core.base
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flatMapConcat
-import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.scan
@@ -38,7 +35,6 @@ abstract class BaseViewModel<UI_STATE, PARTIAL_UI_STATE, INTENT, EFFECT>(
     val effect = effectChannel.receiveAsFlow()
 
     private val intentFlowListenerStarted = CompletableDeferred<Unit>()
-    private val continuousFlowPartialStateListenerStarted = CompletableDeferred<Unit>()
 
     private val intentFlow = MutableSharedFlow<INTENT>()
     private val continuousPartialStateFlow = MutableSharedFlow<PARTIAL_UI_STATE>()
@@ -49,10 +45,7 @@ abstract class BaseViewModel<UI_STATE, PARTIAL_UI_STATE, INTENT, EFFECT>(
         }
 
         viewModelScope.launch {
-            merge(
-                userIntents(),
-                continuousFlows()
-            )
+            userIntents()
                 .scan(initial = mutableState.value, operation = ::reduceUiState)
                 .catch { cause -> Napier.e(cause.message ?: "", cause) }
                 .collect {
@@ -67,22 +60,12 @@ abstract class BaseViewModel<UI_STATE, PARTIAL_UI_STATE, INTENT, EFFECT>(
             .onStart { intentFlowListenerStarted.complete(Unit) }
             .flatMapConcat(transform = ::mapIntents)
 
-    private fun continuousFlows(): Flow<PARTIAL_UI_STATE> =
-        continuousPartialStateFlow
-            .onStart { continuousFlowPartialStateListenerStarted.complete(Unit) }
-
     fun acceptIntent(intent: INTENT) {
         viewModelScope.launch {
             intentFlowListenerStarted.await()
             intentFlow.emit(intent)
         }
     }
-
-    protected fun observeContinuousChanges(changesFlow: Flow<PARTIAL_UI_STATE>): Job =
-        viewModelScope.launch {
-            continuousFlowPartialStateListenerStarted.await()
-            continuousPartialStateFlow.emitAll(changesFlow)
-        }
 
     protected abstract fun mapIntents(intent: INTENT): Flow<PARTIAL_UI_STATE>
 

@@ -96,5 +96,4 @@ abstract class BaseViewModel<UI_STATE, PARTIAL_UI_STATE, INTENT, EFFECT>(
             effectChannel.send(event)
         }
     }
-
 }

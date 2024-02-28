@@ -35,21 +35,26 @@ class SplashViewModel(
         partialState: PartialState
     ): SplashState =
         when (partialState) {
-            is PartialState.Loading -> previousState.copy(isLoading = partialState.isLoading)
-            is PartialState.Token -> previousState.copy(token = partialState.token)
+            PartialState.Loading -> previousState.copy(isLoading = true)
+            PartialState.Loaded -> previousState.copy(isLoading = false)
         }
 
 
     private fun getToken(): Flow<PartialState> = flow {
+        emit(PartialState.Loading)
         val result = splashRepository.getToken()
         result.onSuccess {
-            val jwt = it?.extractJWT()
-            Napier.d { "JWT: $jwt" }
-            emit(PartialState.Token(it))
-            sendEffect(SplashEffect.NavigateToFeed)
+            it?.let { token ->
+                val jwt = token.extractJWT()
+                Napier.d { "JWT: $jwt" }
+                sendEffect(SplashEffect.NavigateToFeed)
+            } ?: run {
+                sendEffect(SplashEffect.NavigateToLogin)
+            }
+            emit(PartialState.Loaded)
         }.onError {
-            emit(PartialState.Token(null))
             sendEffect(SplashEffect.NavigateToLogin)
+            emit(PartialState.Loaded)
         }
     }
 

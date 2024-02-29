@@ -34,7 +34,7 @@ steps:
 - task: InstallAppleProvisioningProfile@1
   inputs:
     provisioningProfileLocation: 'secureFiles'
-    provProfileSecureFile: 'RoTrafic_Distribution.mobileprovision'
+    provProfileSecureFile: 'RoTrafic_development.mobileprovision'
 
 - task: CocoaPods@0
   inputs:

@@ -27,14 +27,14 @@ steps:
 
 - task: InstallAppleCertificate@2
   inputs:
-    certSecureFile: 'Developer Certificate.p12'
+    certSecureFile: 'iOS Certificate.p12'
     certPwd: '$(pwd)'
     keychain: 'temp'
 
 - task: InstallAppleProvisioningProfile@1
   inputs:
     provisioningProfileLocation: 'secureFiles'
-    provProfileSecureFile: 'RoTrafic_development.mobileprovision'
+    provProfileSecureFile: 'iOS_Distribution.mobileprovision'
 
 - task: CocoaPods@0
   inputs:
@@ -43,16 +43,18 @@ steps:
 
 - task: Xcode@5
   inputs:
-    actions: 'build'
+    actions: 'clean'
     scheme: iosApp
     packageApp: true
-    configuration: 'Debug'  # Specify debug configuration
-    signingOption: 'manual'
+    configuration: 'AdHoc'  # Specify debug configuration
+    signingOption: 'default'
     teamId: '8WKK5ZM6J9'
     xcWorkspacePath: '**/*.xcworkspace'
     sdk: 'iphoneos'
+    exportOptions: auto
     signingIdentity: '$(APPLE_CERTIFICATE_SIGNING_IDENTITY)'
     provisioningProfileUuid: '$(APPLE_PROV_PROFILE_UUID)'
+
 
 - task: CopyFiles@2
   inputs:

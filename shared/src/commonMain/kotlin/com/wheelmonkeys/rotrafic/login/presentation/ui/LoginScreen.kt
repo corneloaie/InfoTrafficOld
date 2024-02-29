@@ -71,7 +71,6 @@ fun LoginScreen(loginViewModel: LoginViewModel, onAcceptIntent: (AppIntent) -> U
         }
     }
 
-
     val state by loginViewModel.uiState.collectAsStateWithLifecycle()
 
     Column(

@@ -23,7 +23,7 @@ steps:
     gradleOptions: '-Xmx6g'
     publishJUnitResults: true
     testResultsFiles: '**/TEST-*.xml'
-    tasks: 'clean podspec generateDummyFramework'
+    tasks: 'podspec generateDummyFramework'
 
 - task: InstallAppleCertificate@2
   inputs:

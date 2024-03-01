@@ -6,7 +6,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.Font
-import rotrafic.shared.generated.resources.Res
+import rotrafic.shared.generated.resources.*
 
 @OptIn(ExperimentalResourceApi::class)
 val montserratFontFamily: FontFamily

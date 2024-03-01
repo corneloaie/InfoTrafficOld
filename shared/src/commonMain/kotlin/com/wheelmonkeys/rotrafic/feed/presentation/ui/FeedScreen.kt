@@ -11,10 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Divider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -44,7 +41,7 @@ fun FeedScreen(feedScreenModel: FeedViewModel, onAcceptIntent: (AppIntent) -> Un
         itemsIndexed(state.feed) { index, post ->
             PostItem(post = post)
             if (index < state.feed.lastIndex) {
-                Divider(modifier = Modifier.padding(vertical = RoTraficTheme.dimensions.size03))
+                HorizontalDivider(modifier = Modifier.padding(vertical = RoTraficTheme.dimensions.size03))
             }
 
         }

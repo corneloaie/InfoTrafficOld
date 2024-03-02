@@ -1,3 +1,4 @@
-TEAM_ID=
-BUNDLE_ID=com.wheelmonkeys.rotrafic.Rotrafic
-APP_NAME=Rotrafic
+TEAM_ID=38438288V4
+BUNDLE_ID=com.wheelmonkeys.RoTrafic
+APP_NAME=RoTrafic
+BUILD_ID=$(BUILD_BUILDID)

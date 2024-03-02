@@ -16,15 +16,6 @@ steps:
     jdkArchitectureOption: 'x64'
     jdkSourceOption: 'PreInstalled'
 
-- task: Gradle@3
-  inputs:
-    workingDirectory: 'shared'
-    gradleWrapperFile: 'gradlew'
-    gradleOptions: '-Xmx6g'
-    publishJUnitResults: true
-    testResultsFiles: '**/TEST-*.xml'
-    tasks: 'podspec generateDummyFramework'
-
 - task: InstallAppleCertificate@2
   inputs:
     certSecureFile: 'iOS Certificate.p12'
@@ -36,43 +27,55 @@ steps:
     provisioningProfileLocation: 'secureFiles'
     provProfileSecureFile: 'iOS_Distribution.mobileprovision'
 
-- task: CocoaPods@0
-  inputs:
-    workingDirectory: '$(Build.SourcesDirectory)/iosApp'
-    forceRepoUpdate: false
+- script: |
+    # Create a new workspace
+    xcodebuild -project "iosApp/iosApp.xcodeproj" -scheme "iosApp" archive -destination 'generic/platform=iOS' -configuration Debug CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="$(APPLE_CERTIFICATE_SIGNING_IDENTITY)" PROVISIONING_PROFILE="$(APPLE_PROV_PROFILE_UUID)" -archivePath "$(Agent.TempDirectory)/archive/RoTrafic.xcarchive"
+  displayName: 'Archive iOS App'
 
-- task: Xcode@5
-  inputs:
-    actions: 'clean'
-    scheme: iosApp
-    packageApp: true
-    configuration: 'AdHoc'  # Specify debug configuration
-    signingOption: 'default'
-    teamId: '8WKK5ZM6J9'
-    xcWorkspacePath: '**/*.xcworkspace'
-    sdk: 'iphoneos'
-    exportOptions: auto
-    signingIdentity: '$(APPLE_CERTIFICATE_SIGNING_IDENTITY)'
-    provisioningProfileUuid: '$(APPLE_PROV_PROFILE_UUID)'
+- script: |
+    # Generate export options plist content dynamically
+    cat << EOF > ExportOptions.plist
+    <?xml version="1.0" encoding="UTF-8"?>
+    <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+    <plist version="1.0">
+    <dict>
+        <key>method</key>
+        <string>ad-hoc</string>
+        <key>signingCertificate</key>
+        <string>$(APPLE_CERTIFICATE_SIGNING_IDENTITY)</string>
+        <key>provisioningProfiles</key>
+        <dict>
+            <key>com.wheelmonkeys.RoTrafic</key>
+            <string>$(APPLE_PROV_PROFILE_UUID)</string>
+        </dict>
+    </dict>
+    </plist>
+    EOF
+  displayName: 'Generate Export Options Plist'
+
+- script: |
+    xcodebuild -exportArchive -archivePath "$(Agent.TempDirectory)/archive/RoTrafic.xcarchive" -exportPath "RoTrafic.ipa" -exportOptionsPlist "ExportOptions.plist" CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="$(APPLE_CERTIFICATE_SIGNING_IDENTITY)" PROVISIONING_PROFILE="$(APPLE_PROV_PROFILE_UUID)"
+  displayName: 'Export IPA'
 
 
 - task: CopyFiles@2
   inputs:
-    sourceFolder: '$(System.DefaultWorkingDirectory)'
-    contents: '**/*.ipa'
+    contents: '*/RoTrafic.ipa'
     targetFolder: '$(Build.ArtifactStagingDirectory)'
+    flattenFolders: true
+
 
 - task: PublishBuildArtifacts@1
   inputs:
     targetPath: '$(Pipeline.Workspace)'
-    pathToPublish: '$(Build.ArtifactStagingDirectory)'
+    pathToPublish: '$(Build.ArtifactStagingDirectory)/RoTrafic.ipa'
     artifactName: 'drop'
 
 - task: AppCenterDistribute@3
   inputs:
     serverEndpoint: 'App Center'
     appSlug: 'TraficRo/RoTrafic-iOS'
-    appFile: '$(Build.ArtifactStagingDirectory)/**/*.ipa'
+    appFile: '$(Build.ArtifactStagingDirectory)/RoTrafic.ipa'
     symbolsOption: 'Apple'
     releaseNotesOption: 'input'
     releaseNotesInput: '- **Build Number**  : $(build.BuildId)'

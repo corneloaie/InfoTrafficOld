@@ -8,7 +8,7 @@ kotlin {
     androidTarget {
         compilations.all {
             kotlinOptions {
-                jvmTarget = "11"
+                jvmTarget = "17"
             }
         }
     }
@@ -35,8 +35,20 @@ kotlin {
             implementation(compose.foundation)
             implementation(compose.material)
             implementation(compose.ui)
+            implementation(compose.animation)
             implementation(compose.components.resources)
             implementation(compose.components.uiToolingPreview)
+            implementation(compose.material3)
+            implementation(compose.materialIconsExtended)
+            implementation(libs.bundles.ktor)
+            implementation(libs.kotlinx.coroutines.core)
+            implementation(libs.apiresult)
+            implementation(libs.koin.core)
+            implementation(libs.androidx.data.store.core)
+            implementation(libs.logging)
+            implementation(libs.bundles.precompose)
+            implementation(libs.datetime)
+            implementation(libs.bundles.coil)
         }
     }
 }
@@ -67,8 +79,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     dependencies {
         debugImplementation(libs.compose.ui.tooling)

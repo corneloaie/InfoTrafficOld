@@ -1,4 +1,4 @@
-package com.wheelmonkeys.rotrafic.core.presentation.theme
+package core.presentation.theme
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.unit.Dp

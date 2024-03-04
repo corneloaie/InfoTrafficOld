@@ -1,6 +1,6 @@
 package login.data
 
-import com.wheelmonkeys.rotrafic.core.network.HttpRoutes
+import core.network.HttpRoutes
 import login.domain.LoginService
 import login.domain.model.AuthResponse
 import login.domain.model.UserCredentials
@@ -11,7 +11,6 @@ import io.ktor.client.request.setBody
 import io.ktor.client.request.url
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
-import login.data.LoginStrings
 import pro.respawn.apiresult.ApiResult
 
 class LoginServiceImpl(private val client: HttpClient) : LoginService {

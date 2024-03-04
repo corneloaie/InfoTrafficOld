@@ -1,10 +1,8 @@
 package app.presentation
 
-import app.presentation.AppEffect
-import app.presentation.AppIntent
 import app.presentation.AppEffect.NavigateToScreen
 import app.presentation.AppEffect.ShowSnackbar
-import com.wheelmonkeys.rotrafic.app.presentation.AppState.PartialState
+import app.presentation.AppState.PartialState
 import core.base.BaseViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow

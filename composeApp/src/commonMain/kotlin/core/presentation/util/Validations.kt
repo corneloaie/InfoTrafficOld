@@ -1,8 +1,8 @@
-package com.wheelmonkeys.rotrafic.core.presentation.util
+package core.presentation.util
 
 import core.base.BaseStrings
-import com.wheelmonkeys.rotrafic.core.presentation.util.ValidationResult.InputError
-import com.wheelmonkeys.rotrafic.core.presentation.util.ValidationResult.InputSuccess
+import core.presentation.util.ValidationResult.InputError
+import core.presentation.util.ValidationResult.InputSuccess
 import login.data.LoginStrings
 
 const val REGEX_PASSWORD = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[A-Za-z\\d\$@\$!%*?&]{8,}"

@@ -1,4 +1,4 @@
-package com.wheelmonkeys.rotrafic.notifications
+package notifications
 
 //object NotificationsTab : Tab {
 //    @Composable

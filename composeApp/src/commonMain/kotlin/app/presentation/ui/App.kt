@@ -11,9 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import com.wheelmonkeys.rotrafic.app.presentation.AppViewModel
-import app.presentation.ui.AppNavHost
-import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
+import app.presentation.AppViewModel
+import core.presentation.theme.RoTraficTheme
 import moe.tlaster.precompose.PreComposeApp
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 import moe.tlaster.precompose.koin.koinViewModel

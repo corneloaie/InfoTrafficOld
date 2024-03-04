@@ -39,9 +39,9 @@ import androidx.compose.ui.text.input.VisualTransformation
 import app.domain.AppRoutes
 import app.presentation.AppIntent
 import app.presentation.model.SnackbarUiModel
-import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
-import com.wheelmonkeys.rotrafic.core.presentation.theme.montserratFontFamily
-import com.wheelmonkeys.rotrafic.core.presentation.util.FillSpaceWithMinSize
+import core.presentation.theme.RoTraficTheme
+import core.presentation.theme.montserratFontFamily
+import core.presentation.util.FillSpaceWithMinSize
 import login.data.LoginStrings
 import login.presentation.LoginEffect
 import login.presentation.LoginIntent

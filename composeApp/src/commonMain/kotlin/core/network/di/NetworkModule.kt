@@ -1,4 +1,4 @@
-package com.wheelmonkeys.rotrafic.core.network.di
+package core.network.di
 
 import io.github.aakira.napier.Napier
 import io.ktor.client.HttpClient

@@ -1,4 +1,4 @@
-package com.wheelmonkeys.rotrafic.core.presentation.util
+package core.presentation.util
 
 import core.base.BaseStrings
 

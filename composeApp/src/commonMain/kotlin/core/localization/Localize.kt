@@ -1,6 +1,7 @@
 package core.localization
 
-import core.currentDeviceLanguage
+import currentDeviceLanguage
+
 
 interface Localize {
     val supportedLanguages: SupportedLanguages

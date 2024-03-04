@@ -24,8 +24,8 @@ import coil3.compose.LocalPlatformContext
 import coil3.memory.MemoryCache
 import coil3.request.crossfade
 import app.presentation.AppIntent
-import com.wheelmonkeys.rotrafic.core.presentation.theme.RoTraficTheme
-import com.wheelmonkeys.rotrafic.core.presentation.util.computeTimeElapsed
+import core.presentation.theme.RoTraficTheme
+import core.presentation.util.computeTimeElapsed
 import feed.domain.model.Post
 import feed.presentation.FeedViewModel
 import kotlinx.datetime.Clock

@@ -9,7 +9,7 @@ import okio.Path.Companion.toPath
 import org.koin.core.module.Module
 
 
-expect val dataStorePath: String
+expect val dataStorePathModule: Module
 
 
 internal const val RO_TRAFFIC_PREFERENCES = "ro_traffic_preferences.preferences_pb"
@@ -20,7 +20,8 @@ interface DataStorePreferencesProvider {
 
 class DataStorePreferencesProviderImpl(
     private val corruptionHandler: ReplaceFileCorruptionHandler<Preferences>? = null,
-    private val migrations: List<DataMigration<Preferences>> = emptyList()
+    private val migrations: List<DataMigration<Preferences>> = emptyList(),
+    private val path: String
 ) : DataStorePreferencesProvider {
     override fun provideDataStore(): DataStore<Preferences> =
         PreferenceDataStoreFactory
@@ -28,7 +29,7 @@ class DataStorePreferencesProviderImpl(
                 corruptionHandler = corruptionHandler,
                 migrations = migrations,
                 produceFile = {
-                    dataStorePath.toPath()
+                    path.toPath()
                 }
             )
 }

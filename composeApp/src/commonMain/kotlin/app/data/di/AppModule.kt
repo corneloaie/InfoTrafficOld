@@ -1,9 +1,9 @@
 package app.data.di
 
-import com.wheelmonkeys.rotrafic.app.presentation.AppState
-import com.wheelmonkeys.rotrafic.app.presentation.AppViewModel
+import app.presentation.AppState
+import app.presentation.AppViewModel
 import core.database.di.dataStoreModule
-import com.wheelmonkeys.rotrafic.core.network.di.networkModule
+import core.network.di.networkModule
 import feed.data.di.feedModule
 import login.data.di.loginModule
 import splash.data.di.splashModule

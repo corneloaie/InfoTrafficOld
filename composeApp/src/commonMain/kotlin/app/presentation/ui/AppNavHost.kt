@@ -9,7 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import app.domain.AppRoutes
 import app.presentation.AppIntent
-import com.wheelmonkeys.rotrafic.app.presentation.AppViewModel
+import app.presentation.AppViewModel
 import feed.data.di.provideFeedScene
 import login.data.di.provideLoginScene
 import splash.data.di.provideSplashScene

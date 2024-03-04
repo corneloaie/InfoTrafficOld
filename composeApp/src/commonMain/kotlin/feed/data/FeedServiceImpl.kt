@@ -4,7 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import core.database.USER_TOKEN
 import core.database.extractJWT
-import com.wheelmonkeys.rotrafic.core.network.HttpRoutes
+import core.network.HttpRoutes
 import feed.domain.FeedService
 import feed.domain.model.Post
 import io.ktor.client.HttpClient

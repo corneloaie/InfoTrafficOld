@@ -11,7 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import app.domain.AppRoutes
 import app.presentation.AppIntent
-import com.wheelmonkeys.rotrafic.core.presentation.theme.montserratFontFamily
+import core.presentation.theme.montserratFontFamily
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 import splash.presentation.SplashEffect
 import splash.presentation.SplashViewModel

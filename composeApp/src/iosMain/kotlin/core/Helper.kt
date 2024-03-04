@@ -1,0 +1,16 @@
+package core
+
+import app.data.di.appModule
+import io.github.aakira.napier.DebugAntilog
+import io.github.aakira.napier.Napier
+import org.koin.core.context.startKoin
+
+fun initKoin() {
+    startKoin {
+        modules(appModule)
+    }
+}
+
+fun debugBuild() {
+    Napier.base(DebugAntilog())
+}

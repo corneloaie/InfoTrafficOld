@@ -1,6 +1,5 @@
 package login.presentation
 
-import core.base.BaseStrings
 import core.base.BaseViewModel
 import login.domain.LoginRepository
 import login.domain.model.UserCredentials
@@ -10,8 +9,12 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import login.presentation.LoginState.PartialState
 import moe.tlaster.precompose.stateholder.SavedStateHolder
+import org.jetbrains.compose.resources.ExperimentalResourceApi
+import org.jetbrains.compose.resources.getString
 import pro.respawn.apiresult.onError
 import pro.respawn.apiresult.onSuccess
+import rotrafic.composeapp.generated.resources.Res
+import rotrafic.composeapp.generated.resources.general_error
 
 class LoginViewModel(
     initialState: LoginState,
@@ -61,6 +64,7 @@ class LoginViewModel(
     }
 
 
+    @OptIn(ExperimentalResourceApi::class)
     private fun login(username: String, password: String): Flow<PartialState> =
         flow {
             emit(PartialState.Loading)
@@ -73,7 +77,7 @@ class LoginViewModel(
                 .onError {
                     sendEffect(
                         LoginEffect.LoginError(
-                            it.message ?: BaseStrings.GENERAL_ERROR.localize()
+                            it.message ?: getString(Res.string.general_error)
                         )
                     )
                     emit(PartialState.Error)

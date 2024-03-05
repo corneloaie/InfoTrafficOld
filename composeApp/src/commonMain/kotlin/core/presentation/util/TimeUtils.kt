@@ -1,8 +1,15 @@
 package core.presentation.util
 
-import core.base.BaseStrings
+import org.jetbrains.compose.resources.ExperimentalResourceApi
+import org.jetbrains.compose.resources.getString
+import rotrafic.composeapp.generated.resources.*
+import rotrafic.composeapp.generated.resources.Res
+import rotrafic.composeapp.generated.resources.day
+import rotrafic.composeapp.generated.resources.days
+import rotrafic.composeapp.generated.resources.hour
 
-fun computeTimeElapsed(currentTimeUnix: Long, createdAtUnix: Long): String {
+@OptIn(ExperimentalResourceApi::class)
+suspend fun computeTimeElapsed(currentTimeUnix: Long, createdAtUnix: Long): String {
     val elapsedMillis = currentTimeUnix - createdAtUnix
 
     val seconds = elapsedMillis / 1000
@@ -11,12 +18,12 @@ fun computeTimeElapsed(currentTimeUnix: Long, createdAtUnix: Long): String {
     val days = hours / 24
 
     return when {
-        days == 1L -> "$days ${BaseStrings.DAY.localize()}"
-        days > 0 -> "$days ${BaseStrings.DAYS.localize()}"
-        hours == 1L -> "$hours ${BaseStrings.HOUR.localize()}"
-        hours > 0 -> "$hours ${BaseStrings.HOURS.localize()}"
-        minutes == 1L -> "$minutes ${BaseStrings.MINUTE.localize()}"
-        minutes > 0 -> "$minutes ${BaseStrings.MINUTES.localize()}"
-        else -> BaseStrings.JUST_NOW.localize()
+        days == 1L -> "$days ${getString(Res.string.day)}}"
+        days > 0 -> "$days ${getString(Res.string.days)}"
+        hours == 1L -> "$hours ${getString(Res.string.hour)}"
+        hours > 0 -> "$hours ${getString(Res.string.hours)}"
+        minutes == 1L -> "$minutes ${getString(Res.string.minute)}}"
+        minutes > 0 -> "$minutes ${getString(Res.string.minutes)}}"
+        else -> getString(Res.string.just_now)
     }
 }

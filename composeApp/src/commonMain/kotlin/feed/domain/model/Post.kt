@@ -33,4 +33,6 @@ data class Post(
     val verified: Boolean? = null,
     @Transient
     var isLiked: Boolean? = null,
+    @Transient
+    var createAtDisplay: String? = null
 )

@@ -1,0 +1,31 @@
+<resources>
+
+    <!-- Base Strings -->
+    <string name="empty_mandatory_field">This field is mandatory</string>
+    <string name="general_error_field">Invalid value for the current field.</string>
+    <string name="general_error">An error occurred</string>
+    <string name="day">day</string>
+    <string name="days">days</string>
+    <string name="hour">hour</string>
+    <string name="hours">hours</string>
+    <string name="minute">minute</string>
+    <string name="minutes">minutes</string>
+    <string name="just_now">Just now</string>
+
+    <!-- Login Strings -->
+    <string name="login_title">Let's sign you in.</string>
+    <string name="login_subtitle">Welcome back.\nYou've been missed!</string>
+    <string name="login_button_sign_in">Sign in</string>
+    <string name="login_register">Register</string>
+    <string name="login_no_account">Forgot your password?</string>
+    <string name="login_username_hint">Email</string>
+    <string name="login_password_hint">Password</string>
+    <string name="login_hide_password">Hide password</string>
+    <string name="login_show_password">Show password</string>
+    <string name="login_error">Invalid username or password</string>
+    <string name="password_error">Password must contain at least 8 characters, one uppercase letter, one lowercase letter and one number.</string>
+    <string name="email_error">Invalid email address</string>
+
+    <!-- Feed Strings -->
+    <string name="feed_error">Error loading feed</string>
+</resources>

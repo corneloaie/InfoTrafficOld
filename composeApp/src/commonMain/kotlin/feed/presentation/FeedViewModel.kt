@@ -1,14 +1,17 @@
 package feed.presentation
 
 import core.base.BaseViewModel
-import feed.data.FeedStrings
 import feed.domain.FeedRepository
 import feed.presentation.FeedState.PartialState
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import moe.tlaster.precompose.stateholder.SavedStateHolder
+import org.jetbrains.compose.resources.ExperimentalResourceApi
+import org.jetbrains.compose.resources.getString
 import pro.respawn.apiresult.onError
 import pro.respawn.apiresult.onSuccess
+import rotrafic.composeapp.generated.resources.Res
+import rotrafic.composeapp.generated.resources.feed_error
 
 class FeedViewModel(
     initialState: FeedState,
@@ -42,6 +45,7 @@ class FeedViewModel(
         }
 
 
+    @OptIn(ExperimentalResourceApi::class)
     private fun getFeed(): Flow<PartialState> = flow {
         emit(PartialState.Loading)
         feedRepository.getFeed()
@@ -49,7 +53,7 @@ class FeedViewModel(
                 emit(PartialState.FeedLoaded(it))
             }
             .onError {
-                sendEffect(FeedEffect.Error(it.message ?: FeedStrings.FEED_ERROR.localize()))
+                sendEffect(FeedEffect.Error(it.message ?: getString(Res.string.feed_error)))
                 emit(PartialState.Error)
             }
     }

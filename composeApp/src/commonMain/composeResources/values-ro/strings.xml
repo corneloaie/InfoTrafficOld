@@ -1,0 +1,30 @@
+<resources>
+    <!-- Base Strings -->
+    <string name="empty_mandatory_field">Acest câmp este obligatoriu</string>
+    <string name="general_error_field">Valoare invalidă pentru câmpul curent.</string>
+    <string name="general_error">A apărut o eroare</string>
+    <string name="day">zi</string>
+    <string name="days">zile</string>
+    <string name="hour">oră</string>
+    <string name="hours">ore</string>
+    <string name="minute">minut</string>
+    <string name="minutes">minute</string>
+    <string name="just_now">Chiar acum</string>
+
+    <!-- Login Strings -->
+    <string name="login_title">Să te conectăm.</string>
+    <string name="login_subtitle">Bine ai revenit.\nȚi-am simțit lipsa!</string>
+    <string name="login_button_sign_in">Conectează-te</string>
+    <string name="login_register">Înregistrează-te</string>
+    <string name="login_no_account">Ți-ai uitat parola?</string>
+    <string name="login_username_hint">Email</string>
+    <string name="login_password_hint">Parolă</string>
+    <string name="login_hide_password">Ascunde parola</string>
+    <string name="login_show_password">Arată parola</string>
+    <string name="login_error">Nume de utilizator sau parolă incorecte</string>
+    <string name="password_error">Parola trebuie să conțină cel puțin 8 caractere, o literă mare, o literă mică și un număr.</string>
+    <string name="email_error">Adresă de email invalidă</string>
+
+    <!-- Feed Strings -->
+    <string name="feed_error">Eroare la încărcarea feed-ului</string>
+</resources>

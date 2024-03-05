@@ -139,12 +139,9 @@ private fun PostItemHeader(post: Post, modifier: Modifier = Modifier) {
 
         Spacer(modifier = Modifier.weight(1f))
 
-        post.createdAt?.let {
+        post.createAtDisplay?.let { it ->
             Text(
-                text = computeTimeElapsed(
-                    Clock.System.now().toEpochMilliseconds(),
-                    it
-                ),
+                text = it,
                 style = MaterialTheme.typography.bodySmall
             )
         }

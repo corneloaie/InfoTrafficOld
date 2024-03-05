@@ -42,11 +42,17 @@ import app.presentation.model.SnackbarUiModel
 import core.presentation.theme.RoTraficTheme
 import core.presentation.theme.montserratFontFamily
 import core.presentation.util.FillSpaceWithMinSize
-import login.data.LoginStrings
 import login.presentation.LoginEffect
 import login.presentation.LoginIntent
 import login.presentation.LoginViewModel
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
+import org.jetbrains.compose.resources.ExperimentalResourceApi
+import org.jetbrains.compose.resources.stringResource
+import rotrafic.composeapp.generated.resources.*
+import rotrafic.composeapp.generated.resources.Res
+import rotrafic.composeapp.generated.resources.login_subtitle
+import rotrafic.composeapp.generated.resources.login_title
+import rotrafic.composeapp.generated.resources.login_username_hint
 
 @Composable
 fun LoginScreen(loginViewModel: LoginViewModel, onAcceptIntent: (AppIntent) -> Unit) {
@@ -115,11 +121,12 @@ fun LoginScreen(loginViewModel: LoginViewModel, onAcceptIntent: (AppIntent) -> U
     }
 }
 
+@OptIn(ExperimentalResourceApi::class)
 @Composable
 fun Header(modifier: Modifier = Modifier) {
     Column(modifier = modifier) {
         Text(
-            text = LoginStrings.LOGIN_TITLE.localize(),
+            text = stringResource(Res.string.login_title),
             style = MaterialTheme.typography.headlineMedium,
             fontFamily = montserratFontFamily,
             fontWeight = FontWeight.Bold
@@ -128,7 +135,7 @@ fun Header(modifier: Modifier = Modifier) {
         Spacer(modifier = Modifier.height(RoTraficTheme.dimensions.size05))
 
         Text(
-            text = LoginStrings.LOGIN_SUBTITLE.localize(),
+            text = stringResource(Res.string.login_subtitle),
             style = MaterialTheme.typography.headlineSmall,
             fontFamily = montserratFontFamily,
             fontWeight = FontWeight.Medium
@@ -137,6 +144,7 @@ fun Header(modifier: Modifier = Modifier) {
 }
 
 
+@OptIn(ExperimentalResourceApi::class)
 @Composable
 fun Credentials(
     modifier: Modifier = Modifier,
@@ -153,9 +161,9 @@ fun Credentials(
             modifier = Modifier.fillMaxWidth(),
             value = username,
             onValueChange = { onIntent(LoginIntent.UsernameChanged(it)) },
-            placeholder = { Text(text = LoginStrings.LOGIN_USERNAME_HINT.localize()) },
+            placeholder = { Text(text = stringResource(Res.string.login_username_hint)) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-            label = { Text(text = LoginStrings.LOGIN_USERNAME_HINT.localize()) },
+            label = { Text(text = stringResource(Res.string.login_username_hint)) },
             singleLine = true,
             isError = isError
 
@@ -166,7 +174,7 @@ fun Credentials(
             modifier = Modifier.fillMaxWidth(),
             value = password,
             onValueChange = { onIntent(LoginIntent.PasswordChanged(it)) },
-            label = { Text(text = LoginStrings.LOGIN_PASSWORD_HINT.localize()) },
+            label = { Text(text = stringResource(Res.string.login_password_hint)) },
             visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
             trailingIcon = {
                 val image = if (passwordVisible)
@@ -174,7 +182,7 @@ fun Credentials(
                 else Icons.Filled.VisibilityOff
 
                 val description =
-                    if (passwordVisible) LoginStrings.LOGIN_HIDE_PASSWORD.localize() else LoginStrings.LOGIN_SHOW_PASSWORD.localize()
+                    stringResource(if (passwordVisible) Res.string.login_hide_password else Res.string.login_show_password)
 
                 IconButton(onClick = { passwordVisible = !passwordVisible }) {
                     Icon(imageVector = image, description)
@@ -188,6 +196,7 @@ fun Credentials(
 
 }
 
+@OptIn(ExperimentalResourceApi::class)
 @Composable
 fun AccountControls(modifier: Modifier = Modifier, onIntent: (LoginIntent) -> Unit) {
     Row(
@@ -198,19 +207,20 @@ fun AccountControls(modifier: Modifier = Modifier, onIntent: (LoginIntent) -> Un
             onClick = { onIntent(LoginIntent.ForgotPassword) },
         ) {
             Text(
-                text = LoginStrings.LOGIN_NO_ACCOUNT.localize(),
+                text = stringResource(Res.string.login_no_account),
             )
         }
         TextButton(
             onClick = { onIntent(LoginIntent.Register) },
         ) {
             Text(
-                text = LoginStrings.LOGIN_REGISTER.localize(),
+                text = stringResource(Res.string.login_register),
             )
         }
     }
 }
 
+@OptIn(ExperimentalResourceApi::class)
 @Composable
 fun LoginButton(
     modifier: Modifier = Modifier,
@@ -225,7 +235,7 @@ fun LoginButton(
         shape = MaterialTheme.shapes.large,
     ) {
         Text(
-            text = LoginStrings.LOGIN_BUTTON_SIGN_IN.localize(),
+            text = stringResource(Res.string.login_button_sign_in),
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = FontWeight.Bold
         )

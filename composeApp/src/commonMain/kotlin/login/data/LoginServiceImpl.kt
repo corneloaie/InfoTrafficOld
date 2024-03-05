@@ -11,9 +11,14 @@ import io.ktor.client.request.setBody
 import io.ktor.client.request.url
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
+import org.jetbrains.compose.resources.ExperimentalResourceApi
+import org.jetbrains.compose.resources.getString
 import pro.respawn.apiresult.ApiResult
+import rotrafic.composeapp.generated.resources.Res
+import rotrafic.composeapp.generated.resources.login_error
 
 class LoginServiceImpl(private val client: HttpClient) : LoginService {
+    @OptIn(ExperimentalResourceApi::class)
     override suspend fun loginUser(userCredentials: UserCredentials): ApiResult<AuthResponse> =
         ApiResult {
             val response = client.post {
@@ -23,7 +28,7 @@ class LoginServiceImpl(private val client: HttpClient) : LoginService {
             }
             when (response.status.value) {
                 200 -> response.body<AuthResponse>()
-                else -> throw Exception(LoginStrings.LOGIN_ERROR.localize())
+                else -> throw Exception(getString(Res.string.login_error))
             }
         }
 }

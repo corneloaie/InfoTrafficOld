@@ -3,12 +3,12 @@
     <string name="empty_mandatory_field">Acest câmp este obligatoriu</string>
     <string name="general_error_field">Valoare invalidă pentru câmpul curent.</string>
     <string name="general_error">A apărut o eroare</string>
-    <string name="day">zi</string>
-    <string name="days">zile</string>
-    <string name="hour">oră</string>
-    <string name="hours">ore</string>
-    <string name="minute">minut</string>
-    <string name="minutes">minute</string>
+    <string name="day">%1$d zi</string>
+    <string name="days">%1$d zile</string>
+    <string name="hour">%1$d oră</string>
+    <string name="hours">%1$d ore</string>
+    <string name="minute">%1$d minut</string>
+    <string name="minutes">%1$d minute</string>
     <string name="just_now">Chiar acum</string>
 
     <!-- Login Strings -->

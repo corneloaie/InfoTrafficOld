@@ -17,7 +17,12 @@ import moe.tlaster.precompose.PreComposeApp
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 import moe.tlaster.precompose.koin.koinViewModel
 import moe.tlaster.precompose.navigation.rememberNavigator
+import org.jetbrains.compose.resources.ExperimentalResourceApi
+import org.jetbrains.compose.resources.stringResource
+import rotrafic.composeapp.generated.resources.Res
+import rotrafic.composeapp.generated.resources.add_post
 
+@OptIn(ExperimentalResourceApi::class)
 @Composable
 fun App() {
     PreComposeApp {
@@ -44,7 +49,7 @@ fun App() {
                         FloatingActionButton(onClick = { /*TODO*/ }) {
                             Icon(
                                 imageVector = Icons.Rounded.Add,
-                                contentDescription = "Add Post"
+                                contentDescription = stringResource(Res.string.add_post)
                             )
                         }
                     }

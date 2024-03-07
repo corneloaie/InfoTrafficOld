@@ -11,5 +11,6 @@ data class FeedState(
         data class FeedLoaded(val posts: List<Post>) : PartialState
         data object Loading : PartialState
         data object Error : PartialState
+        data class PostLiked(val post: Post) : PartialState
     }
 }

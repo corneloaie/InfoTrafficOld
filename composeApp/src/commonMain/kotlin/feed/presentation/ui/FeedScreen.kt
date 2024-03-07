@@ -1,34 +1,19 @@
 package feed.presentation.ui
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.*
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import coil3.ImageLoader
-import coil3.compose.AsyncImage
-import coil3.compose.LocalPlatformContext
-import coil3.memory.MemoryCache
-import coil3.request.crossfade
 import app.presentation.AppIntent
 import core.presentation.theme.RoTraficTheme
-import core.presentation.util.computeTimeElapsed
 import feed.domain.model.Post
+import feed.presentation.FeedIntent
 import feed.presentation.FeedViewModel
-import kotlinx.datetime.Clock
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
 @Composable
@@ -39,7 +24,7 @@ fun FeedScreen(feedScreenModel: FeedViewModel, onAcceptIntent: (AppIntent) -> Un
         contentPadding = PaddingValues(RoTraficTheme.dimensions.size05)
     ) {
         itemsIndexed(state.feed) { index, post ->
-            PostItem(post = post)
+            PostItem(post = post, onIntent = feedScreenModel::acceptIntent)
             if (index < state.feed.lastIndex) {
                 HorizontalDivider(modifier = Modifier.padding(vertical = RoTraficTheme.dimensions.size03))
             }
@@ -59,91 +44,15 @@ fun FeedScreen(feedScreenModel: FeedViewModel, onAcceptIntent: (AppIntent) -> Un
 }
 
 @Composable
-fun PostItem(post: Post, modifier: Modifier = Modifier) {
+fun PostItem(post: Post, modifier: Modifier = Modifier, onIntent: (FeedIntent) -> Unit) {
     Column(
         modifier = modifier
     ) {
-        PostItemHeader(post)
+        PostItemHeader(post = post)
         Spacer(modifier = Modifier.padding(RoTraficTheme.dimensions.size03))
         PostDescription(post)
         PostImage(post)
         Spacer(modifier = Modifier.padding(RoTraficTheme.dimensions.size02))
-        PostActions(post)
-    }
-}
-
-@Composable
-fun PostImage(post: Post, modifier: Modifier = Modifier) {
-    if (!post.pictureLinks.isNullOrEmpty()) {
-        val context = LocalPlatformContext.current
-        AsyncImage(
-            modifier = modifier.height(200.dp),
-            model = post.pictureLinks.firstOrNull(),
-            imageLoader = ImageLoader.Builder(context) //TODO extract to koin?
-                .memoryCache {
-                    MemoryCache.Builder()
-                        .maxSizePercent(context)
-                        .build()
-                }
-                .crossfade(true)
-                .build(),
-            contentDescription = null //TODO content description
-        )
-    }
-}
-
-@Composable
-private fun PostActions(post: Post, modifier: Modifier = Modifier) {
-    Row(
-        modifier = modifier,
-    ) {
-        Text(
-            text = "Like",
-            style = MaterialTheme.typography.bodySmall
-        )
-
-        Spacer(modifier = Modifier.weight(1f))
-
-        Text(
-            text = "Comment",
-            style = MaterialTheme.typography.bodySmall
-        )
-    }
-}
-
-
-@Composable
-private fun PostDescription(post: Post, modifier: Modifier = Modifier) {
-    post.description?.let {
-        Text(
-            modifier = modifier,
-            text = post.description,
-            style = MaterialTheme.typography.bodyMedium
-        )
-    }
-}
-
-@Composable
-private fun PostItemHeader(post: Post, modifier: Modifier = Modifier) {
-    Row(
-        modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        post.name?.let {
-            Text(
-                text = it,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Normal
-            )
-        }
-
-        Spacer(modifier = Modifier.weight(1f))
-
-        post.createAtDisplay?.let { it ->
-            Text(
-                text = it,
-                style = MaterialTheme.typography.bodySmall
-            )
-        }
+        PostActions(post = post, onIntent = onIntent)
     }
 }

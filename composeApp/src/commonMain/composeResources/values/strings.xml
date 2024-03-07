@@ -4,13 +4,16 @@
     <string name="empty_mandatory_field">This field is mandatory</string>
     <string name="general_error_field">Invalid value for the current field.</string>
     <string name="general_error">An error occurred</string>
-    <string name="day">day</string>
-    <string name="days">days</string>
-    <string name="hour">hour</string>
-    <string name="hours">hours</string>
-    <string name="minute">minute</string>
-    <string name="minutes">minutes</string>
+    <string name="day">%1$d day</string>
+    <string name="days">%1$d days</string>
+    <string name="hour">%1$d hour</string>
+    <string name="hours">%1$d hours</string>
+    <string name="minute">%1$d minute</string>
+    <string name="minutes">%1$d minutes</string>
     <string name="just_now">Just now</string>
+
+    <!-- App A11y Strings -->
+    <string name="add_post">Add post</string>
 
     <!-- Login Strings -->
     <string name="login_title">Let's sign you in.</string>
@@ -28,4 +31,16 @@
 
     <!-- Feed Strings -->
     <string name="feed_error">Error loading feed</string>
+    <string name="feed_like">%1$d Like</string>
+    <string name="feed_likes">%1$d Likes</string>
+    <string name="feed_report">Report</string>
+    <string name="feed_comments">%1d Comments</string>
+
+    <!-- Feed A11y Strings -->
+    <string name="feed_likes_post">%1$d Likes</string>
+    <string name="feed_like_post">Like post</string>
+    <string name="feed_dislike_post">Dislike post</string>
+    <string name="feed_post_image">Post image</string>
+    <string name="feed_comment_post">%1$d Comments</string>
+    <string name="feed_share_post">Share</string>
 </resources>

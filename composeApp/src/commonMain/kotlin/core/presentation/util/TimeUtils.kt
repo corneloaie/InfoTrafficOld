@@ -18,12 +18,12 @@ suspend fun computeTimeElapsed(currentTimeUnix: Long, createdAtUnix: Long): Stri
     val days = hours / 24
 
     return when {
-        days == 1L -> "$days ${getString(Res.string.day)}}"
-        days > 0 -> "$days ${getString(Res.string.days)}"
-        hours == 1L -> "$hours ${getString(Res.string.hour)}"
-        hours > 0 -> "$hours ${getString(Res.string.hours)}"
-        minutes == 1L -> "$minutes ${getString(Res.string.minute)}}"
-        minutes > 0 -> "$minutes ${getString(Res.string.minutes)}}"
+        days == 1L -> getString(Res.string.day, days)
+        days > 0 -> getString(Res.string.days, days)
+        hours == 1L -> getString(Res.string.hour, hours)
+        hours > 0 -> getString(Res.string.hours, hours)
+        minutes == 1L -> getString(Res.string.minute, minutes)
+        minutes > 0 -> getString(Res.string.minutes, minutes)
         else -> getString(Res.string.just_now)
     }
 }

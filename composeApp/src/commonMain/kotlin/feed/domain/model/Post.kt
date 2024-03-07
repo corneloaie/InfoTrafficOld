@@ -16,7 +16,7 @@ data class Post(
     @SerialName(value = "description")
     val description: String? = null,
     @SerialName(value = "id")
-    val id: String? = null,
+    val id: String,
     @SerialName(value = "lastUpdated")
     val lastUpdated: String? = null,
     @SerialName(value = "likes")

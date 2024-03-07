@@ -2,6 +2,7 @@ package feed.presentation
 
 import core.base.BaseViewModel
 import feed.domain.FeedRepository
+import feed.domain.model.Post
 import feed.presentation.FeedState.PartialState
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -26,6 +27,7 @@ class FeedViewModel(
     override fun mapIntents(intent: FeedIntent): Flow<PartialState> =
         when (intent) {
             FeedIntent.GetFeed -> getFeed()
+            is FeedIntent.LikePost -> likePost(post = intent.post)
         }
 
     override fun reduceUiState(previousState: FeedState, partialState: PartialState): FeedState =
@@ -42,8 +44,30 @@ class FeedViewModel(
             )
 
             PartialState.Loading -> previousState.copy(isLoading = true)
+            is PartialState.PostLiked -> previousState.copy(
+                feed = previousState.feed.map {
+                    if (it.id == partialState.post.id) {
+                        partialState.post.copy(
+                            isLiked = partialState.post.isLiked?.not(),
+                            likes = if (partialState.post.isLiked == true) partialState.post.likes?.minus(1)
+                            else partialState.post.likes?.plus(1)
+                        )
+                    } else {
+                        it
+                    }
+                }
+            )
         }
 
+    private fun likePost(post: Post): Flow<PartialState> = flow {
+        emit(PartialState.PostLiked(post))
+        feedRepository.like(post.id)
+            .onSuccess {
+
+            }.onError {
+
+            }
+    }
 
     @OptIn(ExperimentalResourceApi::class)
     private fun getFeed(): Flow<PartialState> = flow {

@@ -67,7 +67,7 @@ steps:
 - task: PublishBuildArtifacts@1
   inputs:
     targetPath: '$(Pipeline.Workspace)'
-    pathToPublish: '**/*.ipa'
+    pathToPublish: '$(Build.ArtifactStagingDirectory)/RoTrafic.ipa'
     artifactName: 'drop'
 
 - task: AppCenterDistribute@3

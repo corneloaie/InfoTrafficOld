@@ -54,13 +54,12 @@ steps:
   displayName: 'Generate Export Options Plist'
 
 - script: |
-    xcodebuild -exportArchive -archivePath "$(Agent.TempDirectory)/archive/InfoTraffic.xcarchive" -exportPath "InfoTraffic.ipa" -exportOptionsPlist "ExportOptions.plist" CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="$(APPLE_CERTIFICATE_SIGNING_IDENTITY)" PROVISIONING_PROFILE="$(APPLE_PROV_PROFILE_UUID)"
+    xcodebuild -exportArchive -archivePath "$(Agent.TempDirectory)/archive/InfoTraffic.xcarchive" -exportPath "InfoTraffic" -exportOptionsPlist "ExportOptions.plist" CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="$(APPLE_CERTIFICATE_SIGNING_IDENTITY)" PROVISIONING_PROFILE="$(APPLE_PROV_PROFILE_UUID)"
   displayName: 'Export IPA'
-
 
 - task: CopyFiles@2
   inputs:
-    contents: '**/InfoTraffic.ipa'
+    contents: '**/*.ipa'
     targetFolder: '$(Build.ArtifactStagingDirectory)'
     flattenFolders: true
 

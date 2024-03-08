@@ -67,14 +67,14 @@ steps:
 - task: PublishBuildArtifacts@1
   inputs:
     targetPath: '$(Pipeline.Workspace)'
-    pathToPublish: '$(Build.ArtifactStagingDirectory)/InfoTraffic.ipa'
+    pathToPublish: '**/*.ipa'
     artifactName: 'drop'
 
 - task: AppCenterDistribute@3
   inputs:
     serverEndpoint: 'App Center'
     appSlug: 'TraficRo/RoTrafic-iOS'
-    appFile: '$(Build.ArtifactStagingDirectory)/InfoTraffic.ipa'
+    appFile: '**/*.ipa'
     symbolsOption: 'Apple'
     releaseNotesOption: 'input'
     releaseNotesInput: '- **Build Number**  : $(build.BuildId)'

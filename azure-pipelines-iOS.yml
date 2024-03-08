@@ -60,7 +60,7 @@ steps:
 
 - task: CopyFiles@2
   inputs:
-    contents: '*/InfoTraffic.ipa'
+    contents: '**/InfoTraffic.ipa'
     targetFolder: '$(Build.ArtifactStagingDirectory)'
     flattenFolders: true
 

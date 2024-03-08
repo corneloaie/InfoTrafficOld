@@ -14,8 +14,8 @@ import io.ktor.http.contentType
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.getString
 import pro.respawn.apiresult.ApiResult
-import rotrafic.composeapp.generated.resources.Res
-import rotrafic.composeapp.generated.resources.login_error
+import infotraffic.composeapp.generated.resources.Res
+import infotraffic.composeapp.generated.resources.login_error
 
 class LoginServiceImpl(private val client: HttpClient) : LoginService {
     @OptIn(ExperimentalResourceApi::class)

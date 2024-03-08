@@ -2,11 +2,11 @@ package core.presentation.util
 
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.getString
-import rotrafic.composeapp.generated.resources.*
-import rotrafic.composeapp.generated.resources.Res
-import rotrafic.composeapp.generated.resources.day
-import rotrafic.composeapp.generated.resources.days
-import rotrafic.composeapp.generated.resources.hour
+import infotraffic.composeapp.generated.resources.*
+import infotraffic.composeapp.generated.resources.Res
+import infotraffic.composeapp.generated.resources.day
+import infotraffic.composeapp.generated.resources.days
+import infotraffic.composeapp.generated.resources.hour
 
 @OptIn(ExperimentalResourceApi::class)
 suspend fun computeTimeElapsed(currentTimeUnix: Long, createdAtUnix: Long): String {

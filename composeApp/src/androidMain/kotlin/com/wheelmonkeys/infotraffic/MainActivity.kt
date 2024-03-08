@@ -1,4 +1,4 @@
-package com.wheelmonkeys.rotrafic
+package com.wheelmonkeys.infotraffic
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity

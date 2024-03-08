@@ -1,4 +1,4 @@
-package com.wheelmonkeys.rotrafic
+package com.wheelmonkeys.infotraffic
 
 import android.app.Application
 import app.data.di.appModule

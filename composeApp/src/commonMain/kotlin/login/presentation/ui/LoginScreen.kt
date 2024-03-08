@@ -39,7 +39,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import app.domain.AppRoutes
 import app.presentation.AppIntent
 import app.presentation.model.SnackbarUiModel
-import core.presentation.theme.RoTraficTheme
+import core.presentation.theme.InfoTrafficTheme
 import core.presentation.theme.montserratFontFamily
 import core.presentation.util.FillSpaceWithMinSize
 import login.presentation.LoginEffect
@@ -48,11 +48,11 @@ import login.presentation.LoginViewModel
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.stringResource
-import rotrafic.composeapp.generated.resources.*
-import rotrafic.composeapp.generated.resources.Res
-import rotrafic.composeapp.generated.resources.login_subtitle
-import rotrafic.composeapp.generated.resources.login_title
-import rotrafic.composeapp.generated.resources.login_username_hint
+import infotraffic.composeapp.generated.resources.*
+import infotraffic.composeapp.generated.resources.Res
+import infotraffic.composeapp.generated.resources.login_subtitle
+import infotraffic.composeapp.generated.resources.login_title
+import infotraffic.composeapp.generated.resources.login_username_hint
 
 @Composable
 fun LoginScreen(loginViewModel: LoginViewModel, onAcceptIntent: (AppIntent) -> Unit) {
@@ -82,11 +82,11 @@ fun LoginScreen(loginViewModel: LoginViewModel, onAcceptIntent: (AppIntent) -> U
     Column(
         modifier = Modifier.fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(RoTraficTheme.dimensions.size05)
+            .padding(InfoTrafficTheme.dimensions.size05)
     ) {
         Header()
 
-        Spacer(modifier = Modifier.height(RoTraficTheme.dimensions.size10))
+        Spacer(modifier = Modifier.height(InfoTrafficTheme.dimensions.size10))
 
         Credentials(
             username = state.username,
@@ -95,11 +95,11 @@ fun LoginScreen(loginViewModel: LoginViewModel, onAcceptIntent: (AppIntent) -> U
             onIntent = loginViewModel::acceptIntent
         )
 
-        Spacer(modifier = Modifier.height(RoTraficTheme.dimensions.size04))
+        Spacer(modifier = Modifier.height(InfoTrafficTheme.dimensions.size04))
 
         AccountControls(onIntent = loginViewModel::acceptIntent)
 
-        FillSpaceWithMinSize(RoTraficTheme.dimensions.size10)
+        FillSpaceWithMinSize(InfoTrafficTheme.dimensions.size10)
 
         LoginButton(
             onIntent = loginViewModel::acceptIntent,
@@ -107,15 +107,15 @@ fun LoginScreen(loginViewModel: LoginViewModel, onAcceptIntent: (AppIntent) -> U
             password = state.password,
         )
 
-        Spacer(modifier = Modifier.height(RoTraficTheme.dimensions.size04))
+        Spacer(modifier = Modifier.height(InfoTrafficTheme.dimensions.size04))
     }
 
     if (state.isLoading) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
             CircularProgressIndicator(
                 modifier = Modifier
-                    .padding(top = RoTraficTheme.dimensions.size06)
-                    .width(RoTraficTheme.dimensions.size08)
+                    .padding(top = InfoTrafficTheme.dimensions.size06)
+                    .width(InfoTrafficTheme.dimensions.size08)
             )
         }
     }
@@ -132,7 +132,7 @@ fun Header(modifier: Modifier = Modifier) {
             fontWeight = FontWeight.Bold
         )
 
-        Spacer(modifier = Modifier.height(RoTraficTheme.dimensions.size05))
+        Spacer(modifier = Modifier.height(InfoTrafficTheme.dimensions.size05))
 
         Text(
             text = stringResource(Res.string.login_subtitle),
@@ -155,7 +155,7 @@ fun Credentials(
 ) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(RoTraficTheme.dimensions.size05)
+        verticalArrangement = Arrangement.spacedBy(InfoTrafficTheme.dimensions.size05)
     ) {
         OutlinedTextField(
             modifier = Modifier.fillMaxWidth(),
@@ -230,7 +230,7 @@ fun LoginButton(
 ) {
     Button(
         modifier = modifier.fillMaxWidth()
-            .height(RoTraficTheme.dimensions.size09),
+            .height(InfoTrafficTheme.dimensions.size09),
         onClick = { onIntent(LoginIntent.Login(username = username, password = password)) },
         shape = MaterialTheme.shapes.large,
     ) {

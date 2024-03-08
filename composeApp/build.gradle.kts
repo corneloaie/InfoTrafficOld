@@ -61,7 +61,7 @@ kotlin {
 }
 
 android {
-    namespace = "com.wheelmonkeys.rotrafic"
+    namespace = "com.wheelmonkeys.InfoTraffic"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
@@ -69,7 +69,7 @@ android {
     sourceSets["main"].resources.srcDirs("src/commonMain/resources")
 
     defaultConfig {
-        applicationId = "com.wheelmonkeys.rotrafic"
+        applicationId = "com.wheelmonkeys.InfoTraffic"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = System.getenv("BUILD_BUILDID")?.toIntOrNull() ?: 1

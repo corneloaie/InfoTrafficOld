@@ -1,6 +1,12 @@
 package feed.presentation.ui
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.CircularProgressIndicator
@@ -10,7 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import app.presentation.AppIntent
-import core.presentation.theme.RoTraficTheme
+import core.presentation.theme.InfoTrafficTheme
 import feed.domain.model.Post
 import feed.presentation.FeedIntent
 import feed.presentation.FeedViewModel
@@ -21,12 +27,12 @@ fun FeedScreen(feedScreenModel: FeedViewModel, onAcceptIntent: (AppIntent) -> Un
     val state by feedScreenModel.uiState.collectAsStateWithLifecycle()
 
     LazyColumn(
-        contentPadding = PaddingValues(RoTraficTheme.dimensions.size05)
+        contentPadding = PaddingValues(InfoTrafficTheme.dimensions.size05)
     ) {
         itemsIndexed(state.feed) { index, post ->
             PostItem(post = post, onIntent = feedScreenModel::acceptIntent)
             if (index < state.feed.lastIndex) {
-                HorizontalDivider(modifier = Modifier.padding(vertical = RoTraficTheme.dimensions.size03))
+                HorizontalDivider(modifier = Modifier.padding(vertical = InfoTrafficTheme.dimensions.size03))
             }
 
         }
@@ -36,8 +42,8 @@ fun FeedScreen(feedScreenModel: FeedViewModel, onAcceptIntent: (AppIntent) -> Un
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
             CircularProgressIndicator(
                 modifier = Modifier
-                    .padding(top = RoTraficTheme.dimensions.size06)
-                    .width(RoTraficTheme.dimensions.size08)
+                    .padding(top = InfoTrafficTheme.dimensions.size06)
+                    .width(InfoTrafficTheme.dimensions.size08)
             )
         }
     }
@@ -49,10 +55,10 @@ fun PostItem(post: Post, modifier: Modifier = Modifier, onIntent: (FeedIntent) -
         modifier = modifier
     ) {
         PostItemHeader(post = post)
-        Spacer(modifier = Modifier.padding(RoTraficTheme.dimensions.size03))
+        Spacer(modifier = Modifier.padding(InfoTrafficTheme.dimensions.size03))
         PostDescription(post)
         PostImage(post)
-        Spacer(modifier = Modifier.padding(RoTraficTheme.dimensions.size02))
+        Spacer(modifier = Modifier.padding(InfoTrafficTheme.dimensions.size02))
         PostActions(post = post, onIntent = onIntent)
     }
 }

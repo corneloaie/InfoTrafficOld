@@ -1,4 +1,4 @@
-rootProject.name = "Rotrafic"
+rootProject.name = "InfoTraffic"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {

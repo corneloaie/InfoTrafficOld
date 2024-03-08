@@ -15,22 +15,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import core.presentation.theme.RoTraficTheme
+import core.presentation.theme.InfoTrafficTheme
 import feed.domain.model.Post
 import feed.presentation.FeedIntent
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.stringResource
-import rotrafic.composeapp.generated.resources.Res
-import rotrafic.composeapp.generated.resources.feed_comment_post
-import rotrafic.composeapp.generated.resources.feed_likes_post
-import rotrafic.composeapp.generated.resources.feed_share_post
+import infotraffic.composeapp.generated.resources.Res
+import infotraffic.composeapp.generated.resources.feed_comment_post
+import infotraffic.composeapp.generated.resources.feed_likes_post
+import infotraffic.composeapp.generated.resources.feed_share_post
 
 @Composable
 internal fun PostActions(post: Post, onIntent: (FeedIntent) -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(RoTraficTheme.dimensions.size02)
+        horizontalArrangement = Arrangement.spacedBy(InfoTrafficTheme.dimensions.size02)
     ) {
         LikeAction(post = post, onIntent = onIntent, modifier = Modifier.weight(1f))
         CommentAction(post = post, onIntent = onIntent, modifier = Modifier.weight(1f))
@@ -45,7 +45,7 @@ internal fun ShareAction(post: Post, onIntent: (FeedIntent) -> Unit, modifier: M
         modifier = modifier
             .clip(MaterialTheme.shapes.extraLarge)
             .background(color = MaterialTheme.colorScheme.surfaceVariant)
-            .height(RoTraficTheme.dimensions.size07),
+            .height(InfoTrafficTheme.dimensions.size07),
         onClick = {
             //TODO implement share
         }
@@ -65,7 +65,7 @@ internal fun CommentAction(post: Post, onIntent: (FeedIntent) -> Unit, modifier:
         modifier = modifier
             .clip(MaterialTheme.shapes.extraLarge)
             .background(color = MaterialTheme.colorScheme.surfaceVariant)
-            .height(RoTraficTheme.dimensions.size07),
+            .height(InfoTrafficTheme.dimensions.size07),
         onClick = {
             //TODO implement comments
         }
@@ -79,7 +79,7 @@ internal fun CommentAction(post: Post, onIntent: (FeedIntent) -> Unit, modifier:
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            Spacer(modifier = Modifier.padding(start = RoTraficTheme.dimensions.size01))
+            Spacer(modifier = Modifier.padding(start = InfoTrafficTheme.dimensions.size01))
 
             post.comments?.let {
                 Text(
@@ -99,7 +99,7 @@ internal fun LikeAction(post: Post, onIntent: (FeedIntent) -> Unit, modifier: Mo
         modifier = modifier
             .clip(MaterialTheme.shapes.extraLarge)
             .background(color = MaterialTheme.colorScheme.surfaceVariant)
-            .height(RoTraficTheme.dimensions.size07),
+            .height(InfoTrafficTheme.dimensions.size07),
         onClick = {
             onIntent(FeedIntent.LikePost(post))
         }
@@ -113,7 +113,7 @@ internal fun LikeAction(post: Post, onIntent: (FeedIntent) -> Unit, modifier: Mo
                 tint = if (post.isLiked == true) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            Spacer(modifier = Modifier.padding(start = RoTraficTheme.dimensions.size01))
+            Spacer(modifier = Modifier.padding(start = InfoTrafficTheme.dimensions.size01))
 
             post.likes?.let {
                 Text(

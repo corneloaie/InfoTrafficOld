@@ -12,8 +12,8 @@ import coil3.request.crossfade
 import feed.domain.model.Post
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.stringResource
-import rotrafic.composeapp.generated.resources.Res
-import rotrafic.composeapp.generated.resources.feed_post_image
+import infotraffic.composeapp.generated.resources.Res
+import infotraffic.composeapp.generated.resources.feed_post_image
 
 @OptIn(ExperimentalResourceApi::class)
 @Composable

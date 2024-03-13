@@ -6,7 +6,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.Settings
-import androidx.core.app.ActivityCompat
+import androidx.activity.result.ActivityResultLauncher
 import core.permissions.data.model.Permission
 import core.permissions.data.model.PermissionState
 
@@ -50,14 +50,12 @@ internal fun checkPermissions(
     else PermissionState.DENIED
 }
 
-internal fun Activity.providePermissions(
+internal fun ActivityResultLauncher<Array<String>>.providePermissions(
     permissions: List<String>,
     onError: (Throwable) -> Unit,
 ) {
     try {
-        ActivityCompat.requestPermissions(
-            this, permissions.toTypedArray(), 100
-        )
+        this.launch(permissions.toTypedArray())
     } catch (t: Throwable) {
         onError(t)
     }

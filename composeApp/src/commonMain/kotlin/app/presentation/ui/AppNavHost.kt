@@ -12,10 +12,11 @@ import app.presentation.AppIntent
 import app.presentation.AppViewModel
 import feed.data.di.provideFeedScene
 import login.data.di.provideLoginScene
-import splash.data.di.provideSplashScene
 import moe.tlaster.precompose.navigation.NavHost
 import moe.tlaster.precompose.navigation.Navigator
 import moe.tlaster.precompose.navigation.transition.NavTransition
+import onboarding.data.di.provideOnboardingScene
+import splash.data.di.provideSplashScene
 
 @Composable
 fun AppNavHost(
@@ -25,7 +26,7 @@ fun AppNavHost(
 ) {
     NavHost(
         navigator = navigator,
-        initialRoute = AppRoutes.Splash.value,
+        initialRoute = AppRoutes.Onboarding.value,
         modifier = Modifier.padding(it),
         navTransition = NavTransition(
             createTransition = EnterTransition.None,
@@ -44,6 +45,15 @@ fun AppNavHost(
         }
         provideFeedScene {
             appViewModel.acceptIntent(it)
+        }
+
+        group(
+            route = AppRoutes.Onboarding.value,
+            initialRoute = AppRoutes.OnboardingLocation.value
+        ) {
+            provideOnboardingScene {
+                appViewModel.acceptIntent(it)
+            }
         }
 
         scene(AppRoutes.Chat.value) {

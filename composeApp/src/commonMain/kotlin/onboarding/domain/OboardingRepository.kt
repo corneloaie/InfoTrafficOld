@@ -1,5 +1,10 @@
 package onboarding.domain
 
-interface OnboardingRepository {
+import core.permissions.data.model.PermissionState
+import kotlinx.coroutines.flow.Flow
+import pro.respawn.apiresult.ApiResult
 
+interface OnboardingRepository {
+    suspend fun requestLocationPermission(): ApiResult<Unit>
+    suspend fun checkLocationPermission(): ApiResult<PermissionState>
 }

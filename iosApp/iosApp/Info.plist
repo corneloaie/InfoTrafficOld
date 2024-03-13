@@ -46,7 +46,7 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-    <string>We use location data in RoTrafic to keep you informed about traffic conditions and make your commute smoother. </string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+    <string>We need your location to provide you with the best experience.</string>
 </dict>
 </plist>

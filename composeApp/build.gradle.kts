@@ -3,6 +3,8 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.jetbrainsCompose)
     alias(libs.plugins.serialization)
+    alias(libs.plugins.googleServices)
+    alias(libs.plugins.firebase.crashlytics.plugin)
 }
 
 kotlin {
@@ -45,6 +47,8 @@ kotlin {
             implementation(libs.bundles.precompose)
             implementation(libs.datetime)
             implementation(libs.bundles.coil)
+            implementation(libs.kmpnotifier)
+            implementation(libs.bundles.stately)
         }
 
         androidMain.dependencies {
@@ -52,6 +56,8 @@ kotlin {
             implementation(libs.compose.ui.tooling.preview)
             implementation(libs.androidx.activity.compose)
             implementation(libs.koin.android)
+            implementation(libs.firebase.crashlytics)
+            implementation(libs.firebase.analytics)
         }
 
         iosMain.dependencies {

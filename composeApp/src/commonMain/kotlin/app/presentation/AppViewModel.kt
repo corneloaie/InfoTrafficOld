@@ -3,7 +3,9 @@ package app.presentation
 import app.presentation.AppEffect.NavigateToScreen
 import app.presentation.AppEffect.ShowSnackbar
 import app.presentation.AppState.PartialState
+import com.mmk.kmpnotifier.notification.NotifierManager
 import core.base.BaseViewModel
+import io.github.aakira.napier.Napier
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
@@ -11,6 +13,16 @@ import moe.tlaster.precompose.stateholder.SavedStateHolder
 
 class AppViewModel(initialState: AppState, savedStateHolder: SavedStateHolder) :
     BaseViewModel<AppState, PartialState, AppIntent, AppEffect>(initialState, savedStateHolder) {
+
+
+    init {
+        NotifierManager.addListener(object : NotifierManager.Listener {
+            override fun onNewToken(token: String) {
+                Napier.d("onNewToken: $token") //Update user token in the server if needed
+            }
+        })
+    }
+
     override fun mapIntents(intent: AppIntent): Flow<PartialState> =
         when (intent) {
             is AppIntent.ShowSnackbar -> flow {

@@ -19,4 +19,11 @@ enum class Permission {
      * App location background permission.
      */
     LOCATION_BACKGROUND,
+
+
+    /**
+     * Push notifications permission.
+     * This permission is required for the application to receive and display push notifications.
+     */
+    PUSH_NOTIFICATIONS,
 }

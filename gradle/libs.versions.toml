@@ -8,7 +8,7 @@ androidx-core-ktx = "1.12.0"
 androidx-espresso-core = "3.5.1"
 androidx-test-junit = "1.1.5"
 compose = "1.6.3"
-compose-plugin = "1.6.1"
+compose-plugin = "1.6.0"
 junit = "4.13.2"
 kotlin = "1.9.22"
 kotlinxCoroutinesCore = "1.8.0"
@@ -20,6 +20,12 @@ logging = "2.7.1"
 precompose = "1.5.11"
 datetime = "0.5.0"
 coil = "3.0.0-alpha06"
+google-services = "4.4.1"
+kmpnotifier = "0.4.0"
+stately = "2.0.6"
+firebaseCrashlyticsPlugin = "2.9.9"
+firebaseCrashlytics = "18.6.2"
+firebaseAnalytics = "21.5.1"
 
 [libraries]
 androidx-data-store-core = { module = "androidx.datastore:datastore-preferences-core", version.ref = "androidx-data-store" }
@@ -44,6 +50,11 @@ coil-network = { module = "io.coil-kt.coil3:coil-network-ktor", version.ref = "c
 apiresult = { module = "pro.respawn.apiresult:core", version.ref = "apiresult" }
 koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
 koin-android = { module = "io.insert-koin:koin-android", version.ref = "koin" }
+kmpnotifier = { module = "io.github.mirzemehdi:kmpnotifier", version.ref = "kmpnotifier" }
+stately-common = { module = "co.touchlab:stately-common", version.ref = "stately" }
+stately-concurrent-collections = { module = "co.touchlab:stately-concurrent-collections", version.ref = "stately" }
+firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics", version.ref = "firebaseCrashlytics" }
+firebase-analytics = { module = "com.google.firebase:firebase-analytics", version.ref = "firebaseAnalytics" }
 
 # Testing libraries
 koin-test = { module = "io.insert-koin:koin-test", version.ref = "koin" }
@@ -60,8 +71,11 @@ androidLibrary = { id = "com.android.library", version.ref = "agp" }
 jetbrainsCompose = { id = "org.jetbrains.compose", version.ref = "compose-plugin" }
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+googleServices = { id = "com.google.gms.google-services", version.ref = "google-services" }
+firebase-crashlytics-plugin = { id = "com.google.firebase.crashlytics", version.ref = "firebaseCrashlyticsPlugin" }
 
 [bundles]
 ktor = ["ktor-client-core", "ktor-negotiation", "ktor-serialization", "ktor-logging"]
 precompose = ["precompose-core", "precompose_viewmodel", "precompose-koin"]
 coil = ["coil-core", "coil-compose", "coil-network"]
+stately = ["stately-common", "stately-concurrent-collections"]

@@ -7,7 +7,7 @@ import onboarding.presentation.OnboardingViewModel
 import org.koin.dsl.module
 
 val onboardingModule = module {
-    single<OnboardingRepository> { OnboardingRepositoryImpl(get()) }
+    factory <OnboardingRepository> { OnboardingRepositoryImpl(get()) }
     factory { OnboardingViewModel(get(), get(), get()) }
     factory { OnboardingState() }
 }

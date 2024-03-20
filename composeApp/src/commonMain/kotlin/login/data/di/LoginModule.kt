@@ -9,8 +9,8 @@ import login.presentation.LoginViewModel
 import org.koin.dsl.module
 
 val loginModule = module {
-    single<LoginService> { LoginServiceImpl(get()) }
-    single<LoginRepository> { LoginRepositoryImpl(get(), get()) }
+    factory<LoginService> { LoginServiceImpl(get()) }
+    factory<LoginRepository> { LoginRepositoryImpl(get(), get()) }
     factory { LoginViewModel(get(), get(), get()) }
     factory { LoginState() }
 }

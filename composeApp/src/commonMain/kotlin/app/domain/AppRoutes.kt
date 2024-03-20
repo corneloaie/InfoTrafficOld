@@ -17,6 +17,7 @@ enum class AppRoutes(val value: String) {
     Chat("/chat"),
     Onboarding("/onboarding"),
     OnboardingLocation("/onboarding/location"),
+    OnboardingPushNotifications("/onboarding/push-notifications"),
     Splash("/splash"),
 }
 

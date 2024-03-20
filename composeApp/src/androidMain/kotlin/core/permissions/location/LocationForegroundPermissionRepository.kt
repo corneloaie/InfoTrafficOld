@@ -11,7 +11,12 @@ import core.permissions.domain.PermissionsService
 import core.permissions.util.checkPermissions
 import core.permissions.util.openAppSettingsPage
 import core.permissions.util.providePermissions
-import io.github.aakira.napier.Napier
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.channels.trySendBlocking
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
+import pro.respawn.apiresult.ApiResult
+import pro.respawn.apiresult.ApiResult.Loading
 
 internal val fineLocationPermissions: List<String> =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -31,22 +36,26 @@ internal class LocationForegroundPermissionService(
         checkPermissions(context, activity, fineLocationPermissions)
 
 
-    override suspend fun providePermission() {
+    override suspend fun providePermission(): Flow<ApiResult<Unit>> = callbackFlow {
+        send(Loading)
         val activityResultLauncher = activity.value.activityResultRegistry.register(
             REGISTRY_KEY,
             ActivityResultContracts.RequestMultiplePermissions()
         ) { permissions ->
-            permissions.entries.forEach {
-                Napier.d("Permission: ${it.key}, granted: ${it.value}")
+            if (permissions.values.all { it }) {
+                trySendBlocking(ApiResult.Success(Unit))
+            } else {
+                trySendBlocking(ApiResult.Error(Exception("Permission denied")))
             }
         }
 
         activityResultLauncher.providePermissions(fineLocationPermissions) {
-            throw Exception(
-                it.localizedMessage ?: "Failed to request foreground location permission"
-            )
+            trySendBlocking(ApiResult.Error(Exception(it)))
         }
+
+        awaitClose { activityResultLauncher.unregister() }
     }
+
 
     override fun openSettingPage() {
         context.openAppSettingsPage(Permission.LOCATION_FOREGROUND)

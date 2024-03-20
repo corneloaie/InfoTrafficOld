@@ -7,6 +7,9 @@ import core.permissions.data.model.Permission
 import core.permissions.data.model.PermissionState
 import core.permissions.domain.PermissionsService
 import core.permissions.util.openPage
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import pro.respawn.apiresult.ApiResult
 
 internal class LocationServicePermissionService(
     private val context: Context,
@@ -19,7 +22,7 @@ internal class LocationServicePermissionService(
             PermissionState.GRANTED else PermissionState.DENIED
     }
 
-    override suspend fun providePermission() {
+    override suspend fun providePermission(): Flow<ApiResult<Unit>> = flow {
         openSettingPage()
     }
 

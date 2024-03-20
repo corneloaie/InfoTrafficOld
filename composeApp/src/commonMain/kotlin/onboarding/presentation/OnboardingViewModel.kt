@@ -5,9 +5,13 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import moe.tlaster.precompose.stateholder.SavedStateHolder
 import onboarding.domain.OnboardingRepository
+import onboarding.presentation.OnboardingEffect.NavigateToLocationOnboardingStep
 import onboarding.presentation.OnboardingIntent.DenyLocationPermission
+import onboarding.presentation.OnboardingIntent.DenyPushNotificationsPermission
 import onboarding.presentation.OnboardingIntent.RequestLocationPermission
+import onboarding.presentation.OnboardingIntent.RequestPushNotificationsPermission
 import onboarding.presentation.OnboardingState.PartialState
+import pro.respawn.apiresult.ApiResult
 
 class OnboardingViewModel(
     initialState: OnboardingState,
@@ -21,8 +25,10 @@ class OnboardingViewModel(
 
     override fun mapIntents(intent: OnboardingIntent): Flow<PartialState> =
         when (intent) {
-            DenyLocationPermission -> TODO()
+            DenyLocationPermission -> exitOnboarding()
             RequestLocationPermission -> requestLocationPermission()
+            DenyPushNotificationsPermission -> navigateToLocationOnboardingStep()
+            RequestPushNotificationsPermission -> navigateToLocationOnboardingStep()
         }
 
 
@@ -34,8 +40,22 @@ class OnboardingViewModel(
     }
 
 
-    private fun requestLocationPermission(): Flow<PartialState> = flow {
-        onboardingRepository.requestLocationPermission()
+    private fun exitOnboarding(): Flow<PartialState> = flow {
+        sendEffect(OnboardingEffect.ExitOnboarding)
     }
 
+    private fun navigateToLocationOnboardingStep(): Flow<PartialState> = flow {
+        sendEffect(NavigateToLocationOnboardingStep)
+    }
+
+    private fun requestLocationPermission(): Flow<PartialState> = flow {
+        onboardingRepository.requestLocationPermission()
+            .collect {
+                when (it) {
+                    is ApiResult.Success -> sendEffect(OnboardingEffect.ExitOnboarding)
+                    is ApiResult.Error -> sendEffect(OnboardingEffect.ExitOnboarding)
+                    is ApiResult.Loading -> {}
+                }
+            }
+    }
 }

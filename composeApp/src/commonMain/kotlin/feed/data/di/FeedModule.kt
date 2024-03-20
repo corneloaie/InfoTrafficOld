@@ -9,8 +9,8 @@ import feed.presentation.FeedViewModel
 import org.koin.dsl.module
 
 val feedModule = module {
-    single<FeedService> { FeedServiceImpl(get(), get()) }
-    single<FeedRepository> { FeedRepositoryImpl(get()) }
+    factory<FeedService> { FeedServiceImpl(get(), get()) }
+    factory<FeedRepository> { FeedRepositoryImpl(get()) }
     factory { FeedViewModel(get(), get(), get()) }
     factory { FeedState() }
 }

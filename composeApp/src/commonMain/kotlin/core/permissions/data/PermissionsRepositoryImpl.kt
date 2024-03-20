@@ -4,6 +4,7 @@ import core.permissions.data.di.getPermissionService
 import core.permissions.data.model.Permission
 import core.permissions.data.model.PermissionState
 import core.permissions.domain.PermissionsRepository
+import kotlinx.coroutines.flow.Flow
 import org.koin.core.component.KoinComponent
 import pro.respawn.apiresult.ApiResult
 
@@ -31,9 +32,8 @@ internal class PermissionsRepositoryImpl : PermissionsRepository, KoinComponent 
      * @param permission The permission to request.
      * @return An ApiResult indicating whether the permission was successfully requested.
      */
-    override suspend fun providePermission(permission: Permission): ApiResult<Unit> = ApiResult {
+    override suspend fun providePermission(permission: Permission): Flow<ApiResult<Unit>> =
         getPermissionService(permission).providePermission()
-    }
 
     /**
      * Opens the settings page for a specific permission.

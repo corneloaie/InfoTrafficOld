@@ -2,6 +2,7 @@ package core.permissions.domain
 
 import core.permissions.data.model.Permission
 import core.permissions.data.model.PermissionState
+import kotlinx.coroutines.flow.Flow
 import pro.respawn.apiresult.ApiResult
 
 /**
@@ -24,7 +25,7 @@ interface PermissionsRepository {
      * @param permission The permission to request.
      * @return An ApiResult indicating whether the permission was successfully requested.
      */
-    suspend fun providePermission(permission: Permission): ApiResult<Unit>
+    suspend fun providePermission(permission: Permission): Flow<ApiResult<Unit>>
 
     /**
      * Opens the settings page for a specific permission.

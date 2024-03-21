@@ -4,13 +4,8 @@ android-compileSdk = "34"
 android-minSdk = "24"
 android-targetSdk = "34"
 androidx-activityCompose = "1.8.2"
-androidx-core-ktx = "1.12.0"
-androidx-espresso-core = "3.5.1"
-androidx-test-junit = "1.1.5"
-compose = "1.6.3"
-compose-plugin = "1.6.0"
-junit = "4.13.2"
-kotlin = "1.9.22"
+compose-plugin = "1.6.1"
+kotlin = "1.9.23"
 kotlinxCoroutinesCore = "1.8.0"
 ktorVersion = "2.3.8"
 apiresult = "1.0.1"
@@ -37,8 +32,6 @@ ktor-client-ios = { group = "io.ktor", name = "ktor-client-darwin", version.ref 
 ktor-negotiation = { group = "io.ktor", name = "ktor-client-content-negotiation", version.ref = "ktorVersion" }
 ktor-serialization = { group = "io.ktor", name = "ktor-serialization-kotlinx-json", version.ref = "ktorVersion" }
 ktor-logging = { group = "io.ktor", name = "ktor-client-logging", version.ref = "ktorVersion" }
-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling", version.ref = "compose" }
-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview", version.ref = "compose" }
 logging = { module = "io.github.aakira:napier", version.ref = "logging" }
 precompose-core = { module = "moe.tlaster:precompose", version.ref = "precompose" }
 precompose_viewmodel = { module = "moe.tlaster:precompose-viewmodel", version.ref = "precompose" }
@@ -57,13 +50,6 @@ firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics", ve
 firebase-analytics = { module = "com.google.firebase:firebase-analytics", version.ref = "firebaseAnalytics" }
 
 # Testing libraries
-koin-test = { module = "io.insert-koin:koin-test", version.ref = "koin" }
-kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
-kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
-junit = { group = "junit", name = "junit", version.ref = "junit" }
-androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "androidx-core-ktx" }
-androidx-test-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidx-test-junit" }
-androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "androidx-espresso-core" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

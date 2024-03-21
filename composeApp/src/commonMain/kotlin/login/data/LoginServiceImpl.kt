@@ -2,7 +2,7 @@ package login.data
 
 import core.network.HttpRoutes
 import login.domain.LoginService
-import login.domain.model.AuthResponse
+import login.data.model.AuthResponse
 import login.domain.model.UserCredentials
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body

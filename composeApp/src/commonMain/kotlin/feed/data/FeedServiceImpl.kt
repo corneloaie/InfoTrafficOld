@@ -7,6 +7,9 @@ import core.database.extractJWT
 import core.network.HttpRoutes
 import feed.domain.FeedService
 import feed.domain.model.Post
+import infotraffic.composeapp.generated.resources.Res
+import infotraffic.composeapp.generated.resources.error_fetching_likes
+import infotraffic.composeapp.generated.resources.user_not_logged_in
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.bearerAuth
@@ -17,6 +20,8 @@ import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import org.jetbrains.compose.resources.ExperimentalResourceApi
+import org.jetbrains.compose.resources.getString
 import pro.respawn.apiresult.ApiResult
 
 class FeedServiceImpl(
@@ -57,6 +62,7 @@ class FeedServiceImpl(
             }
         }
 
+    @OptIn(ExperimentalResourceApi::class)
     override suspend fun getLikes(): ApiResult<List<String>> =
         ApiResult {
             val token = dataStore.data.map { preferences ->
@@ -71,8 +77,8 @@ class FeedServiceImpl(
                 }
                 when (response.status.value) {
                     200 -> response.body<List<String>>()
-                    else -> throw Exception("Error fetching likes")
+                    else -> throw Exception(getString(Res.string.error_fetching_likes))
                 }
-            } ?: throw Exception("User not logged in")
+            } ?: throw Exception(getString(Res.string.user_not_logged_in))
         }
 }

@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import app.presentation.AppIntent
 import app.presentation.AppViewModel
 import core.presentation.theme.InfoTrafficTheme
 import infotraffic.composeapp.generated.resources.Res
@@ -46,7 +47,9 @@ fun App() {
                 },
                 floatingActionButton = {
                     if (state.showFloatingActionButton) {
-                        FloatingActionButton(onClick = { /*TODO*/ }) {
+                        FloatingActionButton(onClick = {
+                            appViewModel.acceptIntent(AppIntent.ShowAddEventBottomSheet)
+                        }) {
                             Icon(
                                 imageVector = Icons.Rounded.Add,
                                 contentDescription = stringResource(Res.string.add_post)

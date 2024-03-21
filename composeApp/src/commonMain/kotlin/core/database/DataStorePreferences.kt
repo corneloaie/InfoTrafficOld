@@ -14,15 +14,15 @@ expect val dataStorePathModule: Module
 
 internal const val RO_TRAFFIC_PREFERENCES = "ro_traffic_preferences.preferences_pb"
 
-interface DataStorePreferencesProvider {
+interface DataStorePreferences {
     fun provideDataStore(): DataStore<Preferences>
 }
 
-class DataStorePreferencesProviderImpl(
+class DataStorePreferencesImpl(
     private val corruptionHandler: ReplaceFileCorruptionHandler<Preferences>? = null,
     private val migrations: List<DataMigration<Preferences>> = emptyList(),
     private val path: String
-) : DataStorePreferencesProvider {
+) : DataStorePreferences {
     override fun provideDataStore(): DataStore<Preferences> =
         PreferenceDataStoreFactory
             .createWithPath(

@@ -90,6 +90,13 @@ abstract class BaseViewModel<UI_STATE, PARTIAL_UI_STATE, INTENT, EFFECT>(
             .onStart { intentFlowListenerStarted.complete(Unit) }
             .flatMapConcat(transform = ::mapIntents)
 
+    /**
+     * The `acceptIntent` function accepts an intent and emits it to intentFlow if the `userIntents` flow has started.
+     * This function is encapsulated in a coroutine launched inside the ViewModel scope.
+     *
+     * @param intent: The intent of type `INTENT` that will be passed to `intentFlow`.
+     */
+
     fun acceptIntent(intent: INTENT) {
         viewModelScope.launch {
             intentFlowListenerStarted.await()
@@ -97,6 +104,15 @@ abstract class BaseViewModel<UI_STATE, PARTIAL_UI_STATE, INTENT, EFFECT>(
         }
     }
 
+    /**
+     * `mapIntents()` is an abstract function in the BaseViewModel abstract class,
+     * responsible for transforming a flow of user's `INTENT` into a flow of `PARTIAL_UI_STATE`.
+     * Implementations of this method define the transformation from user interactions into state updates.
+     *
+     * @param intent represents the user's `INTENT` that needs to be converted to a partial state update.
+     *
+     * @return This function returns a `Flow<PARTIAL_UI_STATE>`, which represents the partial state updates resulting from the user's intent.
+     */
     protected abstract fun mapIntents(intent: INTENT): Flow<PARTIAL_UI_STATE>
 
     /**
@@ -108,7 +124,6 @@ abstract class BaseViewModel<UI_STATE, PARTIAL_UI_STATE, INTENT, EFFECT>(
      *
      * @return This function returns an instance of `UI_STATE` which is the new state created after applying intended reductions to the previous state.
      **/
-
     protected abstract fun reduceUiState(
         previousState: UI_STATE,
         partialState: PARTIAL_UI_STATE
@@ -123,7 +138,6 @@ abstract class BaseViewModel<UI_STATE, PARTIAL_UI_STATE, INTENT, EFFECT>(
      * This function launches a coroutine inside the ViewModel scope, and sends the `EFFECT` object inside this coroutine.
      * This transmission to the conflated channel is asynchronous and state-independent, used to send UI updates to the view layer.
      */
-
     protected fun sendEffect(event: EFFECT) {
         viewModelScope.launch {
             effectChannel.send(event)

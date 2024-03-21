@@ -50,17 +50,14 @@ fun OnboardingLocationScreen(
     LaunchedEffect(onboardingViewModel) {
         onboardingViewModel.effect.collect { effect ->
             when (effect) {
-                is OnboardingEffect.LocationPermissionAccepted -> onAcceptIntent(
+                is OnboardingEffect.ExitOnboarding -> onAcceptIntent(
                     AppIntent.NavigateToScreen(
                         AppRoutes.Login
                     )
                 )
 
-                is OnboardingEffect.LocationPermissionDenied -> onAcceptIntent(
-                    AppIntent.NavigateToScreen(
-                        AppRoutes.Login
-                    )
-                )
+                else -> { /*Do nothing */
+                }
             }
         }
     }

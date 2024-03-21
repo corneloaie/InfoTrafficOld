@@ -49,6 +49,8 @@
     <string name="onboarding_later_button">Maybe Later</string>
     <string name="onboarding_location_title">Enable location</string>
     <string name="onboarding_location_description">We need your location to provide you with the best experience.</string>
+    <string name="onboarding_push_notifications_title">Enable push notifications</string>
+    <string name="onboarding_push_notifications_description">We need to send you notifications to keep you updated.</string>
     <!-- Onboarding A11y Strings -->
     <string name="onboarding_location_image">Location image</string>
 </resources>

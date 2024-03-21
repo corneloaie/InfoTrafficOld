@@ -15,9 +15,12 @@ import login.data.di.provideLoginScene
 import moe.tlaster.precompose.navigation.NavHost
 import moe.tlaster.precompose.navigation.Navigator
 import moe.tlaster.precompose.navigation.transition.NavTransition
-import onboarding.data.di.provideOnboardingScene
+import onboarding.data.di.provideOnboardingLocationScene
+import onboarding.data.di.provideOnboardingPushNotificationsScene
+import org.koin.core.annotation.KoinExperimentalAPI
 import splash.data.di.provideSplashScene
 
+@OptIn(KoinExperimentalAPI::class)
 @Composable
 fun AppNavHost(
     navigator: Navigator,
@@ -46,12 +49,14 @@ fun AppNavHost(
         provideFeedScene {
             appViewModel.acceptIntent(it)
         }
-
         group(
             route = AppRoutes.Onboarding.value,
-            initialRoute = AppRoutes.OnboardingLocation.value
+            initialRoute = AppRoutes.OnboardingPushNotifications.value
         ) {
-            provideOnboardingScene {
+            provideOnboardingLocationScene {
+                appViewModel.acceptIntent(it)
+            }
+            provideOnboardingPushNotificationsScene {
                 appViewModel.acceptIntent(it)
             }
         }

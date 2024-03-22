@@ -23,6 +23,24 @@ import moe.tlaster.precompose.navigation.rememberNavigator
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.stringResource
 
+/**
+ * The `App` function is the main composable within the application.
+ * It is annotated with `OptIn` and `Composable` indicating that experimental APIs are used and that it is a piece of UI.
+ *
+ * Functionality:
+ *     - It initializes the application within `PreComposeApp`.
+ *     - It includes functionality of the InfoTraffic Theme, which is defined within `InfoTrafficTheme`.
+ *     - It initializes various application elements like SnackbarHostState, Navigator and AppViewModel.
+ *     - Utilizes the `AppEffect` function which takes AppViewModel, SnackbarHostState, and Navigator as parameters,
+ *       and facilitates side effects within the app.
+ *     - Determines the current route for the navigation flow.
+ *     - Defines the visual design and behavior of major sections of the application,
+ *       such as the bottom navigation, Snackbar, and FloatingActionButton via `Scaffold`.
+ *     - Defines the navigation host for the application via `AppNavHost`, responsible for switching destinations.
+ *
+ * Note: Optimization features such as 'remember' and 'collectAsStateWithLifecycle' are used throughout,
+ * significantly improving performance for the application.
+ */
 @OptIn(ExperimentalResourceApi::class)
 @Composable
 fun App() {

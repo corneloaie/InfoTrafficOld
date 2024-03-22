@@ -17,10 +17,17 @@ import moe.tlaster.precompose.navigation.Navigator
 import moe.tlaster.precompose.navigation.transition.NavTransition
 import onboarding.data.di.provideOnboardingLocationScene
 import onboarding.data.di.provideOnboardingPushNotificationsScene
-import org.koin.core.annotation.KoinExperimentalAPI
 import splash.data.di.provideSplashScene
 
-@OptIn(KoinExperimentalAPI::class)
+/**
+ * This Kotlin function 'AppNavHost' is a composable function that sets up the navigation host for a mobile application.
+ * It configures the initial navigation stack, and applies navigation transitions to navigation actions.
+ *
+ * @param navigator        The Navigator object drives navigation by keeping a back stack of Composables.
+ * @param it               PaddingValues to be applied for the navigation host.
+ * @param appViewModel     The AppViewModel dictates the behaviour of the application based on the user's interaction.
+ */
+
 @Composable
 fun AppNavHost(
     navigator: Navigator,

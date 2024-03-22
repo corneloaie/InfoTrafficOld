@@ -1,5 +1,6 @@
 package app.data.di
 
+import addPost.data.di.addPostModule
 import app.presentation.AppState
 import app.presentation.AppViewModel
 import core.database.di.dataStoreModule
@@ -13,20 +14,18 @@ import org.koin.dsl.module
 import splash.data.di.splashModule
 
 /**
- * A list of Koin modules, each representing a specific feature layer or a core functionality layer in the application.
+ * A list that holds all features modules to be included in the main application module (appModule). It includes:
+ *  - dataStoreModule: Module responsible for data storage-related tasks
+ *  - networkModule: Module responsible for network-related tasks
+ *  - permissionsModule: Module responsible for permissions handling
+ *  - onboardingModule: Module responsible for onboarding-related tasks
+ *  - loginModule: Module responsible for login-related tasks
+ *  - feedModule: Module responsible for feed-related tasks
+ *  - splashModule: Module responsible for splash-related tasks
+ *  - addPostModule: Module responsible for adding post-related tasks
  *
- * This list includes the following modules:
- * - dataStoreModule: Handles data persistence operations in the application.
- * - networkModule: Provides necessary dependencies for network communication.
- * - permissionsModule: Manages the permissions required by the application.
- * - onboardingModule: Provides dependencies used during the onboarding process of the application.
- * - loginModule: Is responsible for dependencies needed for user login functionality.
- * - feedModule: Provides dependencies for maintaining and managing user feeds.
- * - splashModule: Manages dependencies required for the splash screen of the application.
- *
- * This list of modules is included in the main application module to provide these features to the entire application.
+ * These modules are used to organise the app's functionalities into manageable and related sets of tasks.
  */
-
 val featuresModules = listOf(
     dataStoreModule,
     networkModule,
@@ -34,7 +33,8 @@ val featuresModules = listOf(
     onboardingModule,
     loginModule,
     feedModule,
-    splashModule
+    splashModule,
+    addPostModule
 )
 
 /**

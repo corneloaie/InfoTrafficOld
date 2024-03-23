@@ -1,5 +1,6 @@
 package app.presentation.ui
 
+import addPost.data.di.provideAddPostScene
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material3.FloatingActionButton
@@ -10,6 +11,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import app.presentation.AppIntent
 import app.presentation.AppViewModel
@@ -47,11 +49,12 @@ fun App() {
     PreComposeApp {
         InfoTrafficTheme {
             val snackbarHostState = remember { SnackbarHostState() }
+            val bottomSheetState = remember { mutableStateOf(false) }
             val navigator = rememberNavigator()
             val appViewModel = koinViewModel(vmClass = AppViewModel::class)
             val state by appViewModel.uiState.collectAsStateWithLifecycle()
 
-            AppEffect(appViewModel, snackbarHostState, navigator)
+            AppEffect(appViewModel, snackbarHostState, bottomSheetState, navigator)
 
             val currentEntry = navigator.currentEntry.collectAsState(null)
             val currentRoute = currentEntry.value?.route?.route ?: ""
@@ -66,7 +69,7 @@ fun App() {
                 floatingActionButton = {
                     if (state.showFloatingActionButton) {
                         FloatingActionButton(onClick = {
-                            appViewModel.acceptIntent(AppIntent.ShowAddEventBottomSheet)
+                            appViewModel.acceptIntent(AppIntent.ShowAddEventBottomSheet(true))
                         }) {
                             Icon(
                                 imageVector = Icons.Rounded.Add,
@@ -77,6 +80,12 @@ fun App() {
                 }
             ) {
                 AppNavHost(navigator, it, appViewModel)
+
+                if (bottomSheetState.value) {
+                    provideAddPostScene { appIntent ->
+                        appViewModel.acceptIntent(appIntent)
+                    }
+                }
             }
         }
     }

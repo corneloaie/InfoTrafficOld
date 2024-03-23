@@ -9,8 +9,8 @@ import kotlinx.serialization.Serializable
 
 /**
  * An enumeration class that defines various routes in the application. Each enumeration is associated with a specific string value
- * that represents the corresponding route. The routes include Login, Feed, Profile, Main, Notifications, Chat, Onboarding,
- * OnboardingLocation, OnboardingPushNotifications, and Splash. This class is tagged with @Serializable, which means its instances
+ * that represents the corresponding route. The routes include Login, Feed, Profile, Notifications, Chat, Onboarding,
+ * OnboardingLocation, OnboardingPushNotifications, AddPost and Splash. This class is tagged with @Serializable, which means its instances
  * can be serialized to a string using Kotlin's built-in serialization mechanism.
  */
 @Serializable
@@ -18,7 +18,6 @@ enum class AppRoutes(val value: String) {
     Login("/login"),
     Feed("/feed"),
     Profile("/profile"),
-    Main("/main"),
     Notifications("/notifications"),
     Chat("/chat"),
     Onboarding("/onboarding"),

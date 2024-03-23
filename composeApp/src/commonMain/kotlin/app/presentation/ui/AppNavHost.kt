@@ -1,5 +1,6 @@
 package app.presentation.ui
 
+import addPost.data.di.provideAddPostScene
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.foundation.layout.PaddingValues
@@ -36,7 +37,7 @@ fun AppNavHost(
 ) {
     NavHost(
         navigator = navigator,
-        initialRoute = AppRoutes.Onboarding.value,
+        initialRoute = AppRoutes.Splash.value,
         modifier = Modifier.padding(it),
         navTransition = NavTransition(
             createTransition = EnterTransition.None,

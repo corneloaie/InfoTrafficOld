@@ -1,10 +1,27 @@
 package feed.domain.model
 
-import feed.domain.model.Comment
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 
+/**
+ * A data class representing a Post object.
+ *
+ * @param authorId The unique identifier of the author. This value is nullable, defaulting to null if not provided.
+ * @param comments The list of associated comments. This value is nullable, defaulting to a null if not provided.
+ * @param createdAt The timestamp of when the post is created. This value is nullable, defaulting to null if not provided.
+ * @param description The description of the post. This value is nullable, defaulting to null if not provided.
+ * @param id The unique identifier of the post. This is a required property and cannot be null.
+ * @param lastUpdated The last updated timestamp of the post. This value is nullable, defaulting to null if not provided.
+ * @param likes The counter of likes. This value is nullable, defaulting to null if not provided.
+ * @param name The name of the post. This value is nullable, defaulting to null if not provided.
+ * @param pictureLinks A list of URLs to pictures associated with the post. This value is nullable, defaulting to null if not provided.
+ * @param reports The number of reports for the post. This value is nullable, defaulting to null if not provided.
+ * @param verifications The number of verifications of the post. This value is nullable, defaulting to null if not provided.
+ * @param verified Flag indicating whether the post is verified. This value is nullable, defaulting to null if not provided.
+ * @param isLiked A transient property to check if the post is liked by the current user or not. This value is mutable and nullable, defaulting to null.
+ * @param createAtDisplay A transient property for the display format of the creation date. This value is mutable and nullable, defaulting to null.
+ */
 @Serializable
 data class Post(
     @SerialName(value = "authorId")

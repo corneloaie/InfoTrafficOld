@@ -68,7 +68,7 @@ class LoginViewModel(
     private fun login(username: String, password: String): Flow<PartialState> =
         flow {
             emit(PartialState.Loading)
-            loginRepository.loginUser(UserCredentials(username.trim(), password.trim()))
+            loginRepository.loginUser(UserCredentials(email = username.trim(), password = password.trim()))
                 .onSuccess {
                     emit(PartialState.Success)
                     sendEffect(LoginEffect.LoginSuccess)

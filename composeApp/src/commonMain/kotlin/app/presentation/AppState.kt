@@ -1,5 +1,17 @@
 package app.presentation
 
+/**
+ * `AppState` is a data class in Kotlin, primarily used to denote the state of the application at any given time.
+ *
+ * @property loggedIn represents the login status of the user. By default, it is set to `false`.
+ * @property showBottomNavigation controls the visibility of the bottom navigation. By default, it is set to `false`.
+ * @property showFloatingActionButton indicates the visibility of the floating action button. It is also set to `false` by default.
+ *
+ * This class also contains a sealed interface `PartialState` which contains different states for
+ * login status, bottom navigation visibility, and floating action button visibility.
+ * The sealed interface makes it possible to have a limited and known number of `PartialState` instances .
+ * The types of PartialState are defined within the interface.
+ */
 data class AppState(
     val loggedIn: Boolean = false,
     val showBottomNavigation: Boolean = false,

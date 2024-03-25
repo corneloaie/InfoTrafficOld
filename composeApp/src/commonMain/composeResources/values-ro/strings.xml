@@ -2,6 +2,7 @@
     <!-- Base Strings -->
     <string name="empty_mandatory_field">Acest câmp este obligatoriu</string>
     <string name="general_error_field">Valoare invalidă pentru câmpul curent.</string>
+    <string name="user_not_logged_in">Utilizatorul nu este conectat</string>
     <string name="general_error">A apărut o eroare</string>
     <string name="day">%1$d zi</string>
     <string name="days">%1$d zile</string>
@@ -27,6 +28,7 @@
 
     <!-- Feed Strings -->
     <string name="feed_error">Eroare la încărcarea feed-ului</string>
+    <string name="error_fetching_likes">Eroare la aducerea aprecierilor</string>
     <string name="feed_like">%1$d Apreciere</string>
     <string name="feed_likes">%1$d Aprecieri</string>
     <string name="feed_report">Raportează</string>
@@ -48,4 +50,7 @@
 
     <!-- Onboarding A11y Strings -->
     <string name="onboarding_location_image">Pictogramă locație</string>
+
+    <!-- Add Post Strngs -->
+    <string name="error_posting">Eroare la postare</string>
 </resources>

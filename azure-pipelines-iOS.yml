@@ -29,7 +29,7 @@ steps:
 
 - script: |
     # Archive iOS app
-    xcodebuild -project "iosApp/iosApp.xcodeproj" -scheme "iosApp" archive -destination 'generic/platform=iOS' -configuration Debug CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="$(APPLE_CERTIFICATE_SIGNING_IDENTITY)" PROVISIONING_PROFILE="$(APPLE_PROV_PROFILE_UUID)" -archivePath "$(Agent.TempDirectory)/archive/RoTrafic.xcarchive"
+    xcodebuild -project "iosApp/iosApp.xcodeproj" -scheme "iosApp" archive -destination 'generic/platform=iOS' -configuration Debug CODE_SIGN_STYLE=Manual CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="$(APPLE_CERTIFICATE_SIGNING_IDENTITY)" PROVISIONING_PROFILE="$(APPLE_PROV_PROFILE_UUID)" -archivePath "$(Agent.TempDirectory)/archive/RoTrafic.xcarchive"
   displayName: 'Archive iOS App'
 
 - script: |

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "963931797925",
+    "project_id": "infotraffic-29f12",
+    "storage_bucket": "infotraffic-29f12.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:963931797925:android:799ee59bb181c43e39504c",
+        "android_client_info": {
+          "package_name": "com.wheelmonkeys.InfoTraffic"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCAxuDq2PFXr6Xjb14Pq8vZ_MkZvMQKibQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

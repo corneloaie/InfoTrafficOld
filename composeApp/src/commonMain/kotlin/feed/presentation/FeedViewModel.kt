@@ -11,8 +11,8 @@ import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.getString
 import pro.respawn.apiresult.onError
 import pro.respawn.apiresult.onSuccess
-import rotrafic.composeapp.generated.resources.Res
-import rotrafic.composeapp.generated.resources.feed_error
+import infotraffic.composeapp.generated.resources.Res
+import infotraffic.composeapp.generated.resources.feed_error
 
 class FeedViewModel(
     initialState: FeedState,

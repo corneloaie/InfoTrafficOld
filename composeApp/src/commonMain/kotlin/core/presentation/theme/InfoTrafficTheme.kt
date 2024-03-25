@@ -14,7 +14,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.sp
 
 
-object RoTraficTheme {
+object InfoTrafficTheme {
     val dimensions
         @Composable
         @ReadOnlyComposable
@@ -22,7 +22,7 @@ object RoTraficTheme {
 }
 
 @Composable
-fun RoTraficTheme(
+fun InfoTrafficTheme(
     isSystemInDarkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {

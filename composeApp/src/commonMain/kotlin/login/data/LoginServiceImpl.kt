@@ -2,7 +2,7 @@ package login.data
 
 import core.network.HttpRoutes
 import login.domain.LoginService
-import login.domain.model.AuthResponse
+import login.data.model.AuthResponse
 import login.domain.model.UserCredentials
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -14,8 +14,8 @@ import io.ktor.http.contentType
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.getString
 import pro.respawn.apiresult.ApiResult
-import rotrafic.composeapp.generated.resources.Res
-import rotrafic.composeapp.generated.resources.login_error
+import infotraffic.composeapp.generated.resources.Res
+import infotraffic.composeapp.generated.resources.login_error
 
 class LoginServiceImpl(private val client: HttpClient) : LoginService {
     @OptIn(ExperimentalResourceApi::class)

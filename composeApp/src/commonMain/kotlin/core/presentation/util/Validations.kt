@@ -4,11 +4,11 @@ import core.presentation.util.ValidationResult.InputError
 import core.presentation.util.ValidationResult.InputSuccess
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.getString
-import rotrafic.composeapp.generated.resources.*
-import rotrafic.composeapp.generated.resources.Res
-import rotrafic.composeapp.generated.resources.empty_mandatory_field
-import rotrafic.composeapp.generated.resources.general_error_field
-import rotrafic.composeapp.generated.resources.password_error
+import infotraffic.composeapp.generated.resources.*
+import infotraffic.composeapp.generated.resources.Res
+import infotraffic.composeapp.generated.resources.empty_mandatory_field
+import infotraffic.composeapp.generated.resources.general_error_field
+import infotraffic.composeapp.generated.resources.password_error
 
 const val REGEX_PASSWORD = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[A-Za-z\\d$@!%*?&]{8,}"
 const val REGEX_EMAIL = "^[A-Za-z](.*)(@)(.+)(\\.)(.+)"

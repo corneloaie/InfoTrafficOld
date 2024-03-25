@@ -13,8 +13,8 @@ import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.getString
 import pro.respawn.apiresult.onError
 import pro.respawn.apiresult.onSuccess
-import rotrafic.composeapp.generated.resources.Res
-import rotrafic.composeapp.generated.resources.general_error
+import infotraffic.composeapp.generated.resources.Res
+import infotraffic.composeapp.generated.resources.general_error
 
 class LoginViewModel(
     initialState: LoginState,
@@ -68,7 +68,7 @@ class LoginViewModel(
     private fun login(username: String, password: String): Flow<PartialState> =
         flow {
             emit(PartialState.Loading)
-            loginRepository.loginUser(UserCredentials(username.trim(), password.trim()))
+            loginRepository.loginUser(UserCredentials(email = username.trim(), password = password.trim()))
                 .onSuccess {
                     emit(PartialState.Success)
                     sendEffect(LoginEffect.LoginSuccess)

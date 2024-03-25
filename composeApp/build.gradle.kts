@@ -3,6 +3,8 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.jetbrainsCompose)
     alias(libs.plugins.serialization)
+    alias(libs.plugins.googleServices)
+    alias(libs.plugins.firebase.crashlytics.plugin)
 }
 
 kotlin {
@@ -45,13 +47,16 @@ kotlin {
             implementation(libs.bundles.precompose)
             implementation(libs.datetime)
             implementation(libs.bundles.coil)
+            implementation(libs.kmpnotifier)
+            implementation(libs.bundles.stately)
         }
 
         androidMain.dependencies {
             implementation(libs.ktor.client.android)
-            implementation(libs.compose.ui.tooling.preview)
             implementation(libs.androidx.activity.compose)
             implementation(libs.koin.android)
+            implementation(libs.firebase.crashlytics)
+            implementation(libs.firebase.analytics)
         }
 
         iosMain.dependencies {
@@ -61,7 +66,7 @@ kotlin {
 }
 
 android {
-    namespace = "com.wheelmonkeys.rotrafic"
+    namespace = "com.wheelmonkeys.infoTraffic"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
@@ -69,7 +74,7 @@ android {
     sourceSets["main"].resources.srcDirs("src/commonMain/resources")
 
     defaultConfig {
-        applicationId = "com.wheelmonkeys.rotrafic"
+        applicationId = "com.wheelmonkeys.InfoTraffic"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = System.getenv("BUILD_BUILDID")?.toIntOrNull() ?: 1
@@ -90,7 +95,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     dependencies {
-        debugImplementation(libs.compose.ui.tooling)
+
     }
 }
 

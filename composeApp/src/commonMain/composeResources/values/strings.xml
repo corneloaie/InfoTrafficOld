@@ -3,6 +3,7 @@
     <!-- Base Strings -->
     <string name="empty_mandatory_field">This field is mandatory</string>
     <string name="general_error_field">Invalid value for the current field.</string>
+    <string name="user_not_logged_in">User not logged in</string>
     <string name="general_error">An error occurred</string>
     <string name="day">%1$d day</string>
     <string name="days">%1$d days</string>
@@ -31,6 +32,7 @@
 
     <!-- Feed Strings -->
     <string name="feed_error">Error loading feed</string>
+    <string name="error_fetching_likes">Error fetching likes</string>
     <string name="feed_like">%1$d Like</string>
     <string name="feed_likes">%1$d Likes</string>
     <string name="feed_report">Report</string>
@@ -43,4 +45,17 @@
     <string name="feed_post_image">Post image</string>
     <string name="feed_comment_post">%1$d Comments</string>
     <string name="feed_share_post">Share</string>
+
+    <!-- Onboarding Strings -->
+    <string name="onboarding_allow_button">Allow</string>
+    <string name="onboarding_later_button">Maybe Later</string>
+    <string name="onboarding_location_title">Enable location</string>
+    <string name="onboarding_location_description">We need your location to provide you with the best experience.</string>
+    <string name="onboarding_push_notifications_title">Enable push notifications</string>
+    <string name="onboarding_push_notifications_description">We need to send you notifications to keep you updated.</string>
+    <!-- Onboarding A11y Strings -->
+    <string name="onboarding_location_image">Location image</string>
+
+    <!-- Add Post Strngs -->
+    <string name="error_posting">Error posting</string>
 </resources>

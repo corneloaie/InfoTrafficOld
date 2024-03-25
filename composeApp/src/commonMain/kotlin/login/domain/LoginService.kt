@@ -1,6 +1,6 @@
 package login.domain
 
-import login.domain.model.AuthResponse
+import login.data.model.AuthResponse
 import login.domain.model.UserCredentials
 import pro.respawn.apiresult.ApiResult
 

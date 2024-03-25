@@ -1,4 +1,4 @@
-package login.domain.model
+package login.data.model
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

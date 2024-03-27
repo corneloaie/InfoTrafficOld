@@ -1,3 +1,3 @@
 #!/bin/sh
 
-brew install openjdk@17
+brew install openjdk

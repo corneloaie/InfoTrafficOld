@@ -57,10 +57,16 @@ fun AppEffect(
                     )
                 }
 
-                AppEffect.ShowAddPostBottomSheet -> {
-                    navigator.navigate(
-                        route = AppRoutes.AddPost.value,
-                    )
+                is AppEffect.ShowAddPostBottomSheet -> {
+                    if (it.value) {
+                        navigator.navigate(
+                            route = AppRoutes.AddPost.value,
+                        )
+                    } else {
+                        navigator.popBackStack()
+                    }
+
+
                 }
             }
         }

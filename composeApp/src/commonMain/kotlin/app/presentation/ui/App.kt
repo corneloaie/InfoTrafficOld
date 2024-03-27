@@ -68,7 +68,7 @@ fun App() {
                 floatingActionButton = {
                     if (state.showFloatingActionButton) {
                         FloatingActionButton(onClick = {
-                            appViewModel.acceptIntent(AppIntent.ShowAddEventBottomSheet)
+                            appViewModel.acceptIntent(AppIntent.ShowAddEventBottomSheet(true))
                         }) {
                             Icon(
                                 imageVector = Icons.Rounded.Add,

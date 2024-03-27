@@ -64,7 +64,9 @@ fun AddPostScreen(
             }
         }
         Button(
-            onClick = {},
+            onClick = {
+                onAcceptIntent(AppIntent.ShowAddEventBottomSheet(false))
+            },
             modifier = Modifier.imePadding()
         ) {
             Text(text = "123")

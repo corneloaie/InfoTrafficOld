@@ -73,8 +73,8 @@ class AppViewModel(initialState: AppState, savedStateHolder: SavedStateHolder) :
                 )
             )
 
-            AppIntent.ShowAddEventBottomSheet -> flow {
-                sendEffect(ShowAddPostBottomSheet)
+            is AppIntent.ShowAddEventBottomSheet -> flow {
+                sendEffect(ShowAddPostBottomSheet(intent.value))
             }
         }
 

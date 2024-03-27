@@ -1,3 +1,5 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
-brew install openjdk
+curl -s "https://get.sdkman.io" | bash
+source "$HOME/.sdkman/bin/sdkman-init.sh"
+sdk install java 19.0.1-tem

@@ -1,8 +1,7 @@
 package app.presentation
 
 import app.domain.AppRoutes
-import app.presentation.AppEffect.NavigateToScreen
-import app.presentation.AppEffect.ShowSnackbar
+import app.presentation.AppEffect.*
 import app.presentation.AppState.PartialState
 import com.mmk.kmpnotifier.notification.NotifierManager
 import core.base.BaseViewModel
@@ -74,8 +73,8 @@ class AppViewModel(initialState: AppState, savedStateHolder: SavedStateHolder) :
                 )
             )
 
-            is AppIntent.ShowAddEventBottomSheet -> flow {
-                sendEffect(AppEffect.ShowBottomSheet(intent.value))
+            AppIntent.ShowAddEventBottomSheet -> flow {
+                sendEffect(ShowAddPostBottomSheet)
             }
         }
 

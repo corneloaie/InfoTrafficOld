@@ -1,17 +1,11 @@
 package app.presentation.ui
 
-import addPost.data.di.provideAddPostScene
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import app.presentation.AppIntent
 import app.presentation.AppViewModel
@@ -43,18 +37,23 @@ import org.jetbrains.compose.resources.stringResource
  * Note: Optimization features such as 'remember' and 'collectAsStateWithLifecycle' are used throughout,
  * significantly improving performance for the application.
  */
-@OptIn(ExperimentalResourceApi::class)
+@OptIn(ExperimentalResourceApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun App() {
     PreComposeApp {
         InfoTrafficTheme {
             val snackbarHostState = remember { SnackbarHostState() }
-            val bottomSheetState = remember { mutableStateOf(false) }
+            val bottomSheetState = rememberModalBottomSheetState()
             val navigator = rememberNavigator()
             val appViewModel = koinViewModel(vmClass = AppViewModel::class)
             val state by appViewModel.uiState.collectAsStateWithLifecycle()
 
-            AppEffect(appViewModel, snackbarHostState, bottomSheetState, navigator)
+            AppEffect(
+                appViewModel = appViewModel,
+                snackbarHostState = snackbarHostState,
+                bottomSheetState = bottomSheetState,
+                navigator = navigator
+            )
 
             val currentEntry = navigator.currentEntry.collectAsState(null)
             val currentRoute = currentEntry.value?.route?.route ?: ""
@@ -69,7 +68,7 @@ fun App() {
                 floatingActionButton = {
                     if (state.showFloatingActionButton) {
                         FloatingActionButton(onClick = {
-                            appViewModel.acceptIntent(AppIntent.ShowAddEventBottomSheet(true))
+                            appViewModel.acceptIntent(AppIntent.ShowAddEventBottomSheet)
                         }) {
                             Icon(
                                 imageVector = Icons.Rounded.Add,
@@ -80,12 +79,6 @@ fun App() {
                 }
             ) {
                 AppNavHost(navigator, it, appViewModel)
-
-                if (bottomSheetState.value) {
-                    provideAddPostScene { appIntent ->
-                        appViewModel.acceptIntent(appIntent)
-                    }
-                }
             }
         }
     }

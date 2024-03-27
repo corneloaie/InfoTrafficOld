@@ -57,6 +57,10 @@ fun AppNavHost(
         provideFeedScene {
             appViewModel.acceptIntent(it)
         }
+
+        provideAddPostScene {
+            appViewModel.acceptIntent(it)
+        }
         group(
             route = AppRoutes.Onboarding.value,
             initialRoute = AppRoutes.OnboardingPushNotifications.value

@@ -27,9 +27,20 @@ class AddPostViewModel(
 
     override fun reduceUiState(previousState: AddPostState, partialState: PartialState): AddPostState =
         when (partialState) {
-            SendingPost -> TODO()
-            is BodyChanged -> previousState.copy(body = partialState.body)
-            is TitleChanged -> previousState.copy(title = partialState.title)
+            SendingPost -> previousState.copy(isLoading = true)
+            is BodyChanged -> previousState.copy(
+                body = partialState.body,
+                isPostButtonEnabled = partialState.body.isNotEmpty() && previousState.title.isNotEmpty()
+            )
+
+            is TitleChanged -> previousState.copy(
+                title = partialState.title,
+                isPostButtonEnabled =
+                previousState.body.isNotEmpty() && partialState.title.isNotEmpty()
+            )
+
+            SuccessSendingPost -> previousState.copy(isLoading = false)
+            ErrorSendingPost -> previousState.copy(isLoading = false)
         }
 
     private fun onTitleTextChanged(title: String): Flow<PartialState> = flowOf(TitleChanged(title = title))
@@ -39,8 +50,14 @@ class AddPostViewModel(
     private fun sendPost(title: String, body: String?): Flow<PartialState> = flow {
         emit(SendingPost)
         addPostRepository.addPost(AddPost(title = title, body = body))
-            .onSuccess { }
-            .onError { }
+            .onSuccess {
+                emit(SuccessSendingPost)
+                sendEffect(AddPostEffect.Success)
+            }
+            .onError {
+                //TODO remove hardcoded string
+                emit(ErrorSendingPost)
+                sendEffect(AddPostEffect.Error(it.message ?: "Error adding post"))
+            }
     }
-
 }

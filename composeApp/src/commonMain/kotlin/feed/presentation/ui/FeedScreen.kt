@@ -17,14 +17,16 @@ import feed.presentation.FeedViewModel
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
 @Composable
-fun FeedScreen(feedScreenModel: FeedViewModel, onAcceptIntent: (AppIntent) -> Unit) {
-    val state by feedScreenModel.uiState.collectAsStateWithLifecycle()
+fun FeedScreen(feedViewModel: FeedViewModel, onAcceptIntent: (AppIntent) -> Unit) {
+    val state by feedViewModel.uiState.collectAsStateWithLifecycle()
+
+    FeedEffectComposable(feedViewModel = feedViewModel, onAcceptIntent = onAcceptIntent)
 
     LazyColumn(
         contentPadding = PaddingValues(InfoTrafficTheme.dimensions.size05)
     ) {
         itemsIndexed(state.feed) { index, post ->
-            PostItem(post = post, onIntent = feedScreenModel::acceptIntent)
+            PostItem(post = post, onIntent = feedViewModel::acceptIntent)
             if (index < state.feed.lastIndex) {
                 HorizontalDivider(modifier = Modifier.padding(vertical = InfoTrafficTheme.dimensions.size03))
             }

@@ -40,6 +40,8 @@ fun AddPostScreen(
     val state by addPostViewModel.uiState.collectAsStateWithLifecycle()
     val focusRequester = remember { FocusRequester() }
 
+    AddPostEffectComposable(addPostViewModel = addPostViewModel, onAcceptIntent = onAcceptIntent)
+
     Column(
         modifier = Modifier.fillMaxSize(),
     ) {
@@ -70,6 +72,16 @@ fun AddPostScreen(
     LaunchedEffect(Unit) {
         delay(100)
         focusRequester.requestFocus()
+    }
+
+    if (state.isLoading) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+            CircularProgressIndicator(
+                modifier = Modifier
+                    .padding(top = InfoTrafficTheme.dimensions.size06)
+                    .width(InfoTrafficTheme.dimensions.size08)
+            )
+        }
     }
 }
 
@@ -123,6 +135,7 @@ private fun TopBar(
             onClick = {
                 onAcceptIntent(AddPostIntent.SendPost(title = state.title, body = state.body))
             },
+            enabled = state.isPostButtonEnabled
         ) {
             Text(
                 text = stringResource(Res.string.add_post_button),
@@ -142,7 +155,8 @@ private fun Body(
         modifier = modifier,
         value = state.body,
         onValueChange = { onAcceptIntent(AddPostIntent.BodyChanged(it)) },
-        placeholder = { Text(text = "body text(optional)") },
+        //TODO extract to string file
+        placeholder = { Text(text = "body text (optional)") },
         colors = TextFieldDefaults.colors(
             focusedContainerColor = Color.Transparent,
             unfocusedContainerColor = Color.Transparent,

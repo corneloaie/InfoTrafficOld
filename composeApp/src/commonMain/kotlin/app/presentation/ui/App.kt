@@ -43,7 +43,6 @@ fun App() {
     PreComposeApp {
         InfoTrafficTheme {
             val snackbarHostState = remember { SnackbarHostState() }
-            val bottomSheetState = rememberModalBottomSheetState()
             val navigator = rememberNavigator()
             val appViewModel = koinViewModel(vmClass = AppViewModel::class)
             val state by appViewModel.uiState.collectAsStateWithLifecycle()
@@ -51,7 +50,6 @@ fun App() {
             AppEffect(
                 appViewModel = appViewModel,
                 snackbarHostState = snackbarHostState,
-                bottomSheetState = bottomSheetState,
                 navigator = navigator
             )
 

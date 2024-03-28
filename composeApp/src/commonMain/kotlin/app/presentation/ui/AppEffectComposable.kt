@@ -23,12 +23,10 @@ import moe.tlaster.precompose.navigation.PopUpTo
  * @param navigator        Used for carrying out navigation in the application.
  */
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppEffect(
     appViewModel: AppViewModel,
     snackbarHostState: SnackbarHostState,
-    bottomSheetState: SheetState,
     navigator: Navigator
 ) {
     LaunchedEffect(Unit) {

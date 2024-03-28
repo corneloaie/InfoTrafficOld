@@ -79,7 +79,7 @@ internal fun CommentAction(post: Post, onIntent: (FeedIntent) -> Unit, modifier:
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            Spacer(modifier = Modifier.padding(start = InfoTrafficTheme.dimensions.size01))
+            Spacer(modifier = Modifier.width(InfoTrafficTheme.dimensions.size01))
 
             post.comments?.let {
                 Text(
@@ -113,7 +113,7 @@ internal fun LikeAction(post: Post, onIntent: (FeedIntent) -> Unit, modifier: Mo
                 tint = if (post.isLiked == true) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            Spacer(modifier = Modifier.padding(start = InfoTrafficTheme.dimensions.size01))
+            Spacer(modifier = Modifier.width(InfoTrafficTheme.dimensions.size01))
 
             post.likes?.let {
                 Text(

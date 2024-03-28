@@ -75,7 +75,7 @@ fun OnboardingLocationScreen(
             painter = painterResource(Res.drawable.ic_location_permission),
             contentDescription = stringResource(Res.string.onboarding_location_image)
         )
-        Spacer(modifier = Modifier.padding(InfoTrafficTheme.dimensions.size02))
+        Spacer(modifier = Modifier.height(InfoTrafficTheme.dimensions.size02))
 
         Text(
             text = stringResource(Res.string.onboarding_location_title),
@@ -84,7 +84,7 @@ fun OnboardingLocationScreen(
             fontFamily = montserratFontFamily
         )
 
-        Spacer(modifier = Modifier.padding(InfoTrafficTheme.dimensions.size02))
+        Spacer(modifier = Modifier.height(InfoTrafficTheme.dimensions.size02))
 
         Text(
             text = stringResource(Res.string.onboarding_location_description),

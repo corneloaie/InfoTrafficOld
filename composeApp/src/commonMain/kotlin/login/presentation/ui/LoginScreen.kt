@@ -8,22 +8,22 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import app.domain.AppRoutes
 import app.presentation.AppIntent
-import app.presentation.model.SnackbarUiModel
 import core.presentation.theme.InfoTrafficTheme
 import core.presentation.theme.montserratFontFamily
 import core.presentation.util.FillSpaceWithMinSize
 import infotraffic.composeapp.generated.resources.*
-import login.presentation.LoginEffect
 import login.presentation.LoginIntent
 import login.presentation.LoginViewModel
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
@@ -33,25 +33,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun LoginScreen(loginViewModel: LoginViewModel, onAcceptIntent: (AppIntent) -> Unit) {
 
-    LaunchedEffect(loginViewModel) {
-        loginViewModel.effect.collect {
-            when (it) {
-                is LoginEffect.LoginSuccess -> {
-                    onAcceptIntent(AppIntent.NavigateToScreen(AppRoutes.Feed))
-                }
-
-                is LoginEffect.LoginError -> {
-                    onAcceptIntent(
-                        AppIntent.ShowSnackbar(
-                            SnackbarUiModel(
-                                message = it.message,
-                            )
-                        )
-                    )
-                }
-            }
-        }
-    }
+    LoginEffectComposable(loginViewModel, onAcceptIntent)
 
     val state by loginViewModel.uiState.collectAsStateWithLifecycle()
 

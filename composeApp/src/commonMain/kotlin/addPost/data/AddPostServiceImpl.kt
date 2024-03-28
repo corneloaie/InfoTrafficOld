@@ -7,10 +7,11 @@ import androidx.datastore.preferences.core.Preferences
 import core.database.USER_TOKEN
 import core.network.HttpRoutes
 import infotraffic.composeapp.generated.resources.Res
-import infotraffic.composeapp.generated.resources.error_posting
+import infotraffic.composeapp.generated.resources.add_post_error_posting
 import infotraffic.composeapp.generated.resources.user_not_logged_in
 import io.ktor.client.*
 import io.ktor.client.request.*
+import io.ktor.client.request.forms.*
 import io.ktor.http.*
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -32,13 +33,18 @@ class AddPostServiceImpl(
             token?.let {
                 val response = client.post {
                     url(HttpRoutes.ADD_POST)
-                    contentType(ContentType.Application.Json)
+                    contentType(ContentType.MultiPart.FormData)
                     bearerAuth(it)
-                    setBody(post)
+                    setBody(MultiPartFormDataContent(
+                        formData {
+                            append("name", post.title)
+                            append("description", post.body ?: "")
+                        }
+                    ))
                 }
                 when (response.status.value) {
-                    200 -> Unit
-                    else -> throw Exception(getString(Res.string.error_posting))
+                    200, 201 -> Unit
+                    else -> throw Exception(getString(Res.string.add_post_error_posting))
                 }
             } ?: throw Exception(getString(Res.string.user_not_logged_in))
 

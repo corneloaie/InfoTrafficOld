@@ -8,5 +8,5 @@ data class AddPost(
     @SerialName(value = "name")
     val title: String,
     @SerialName(value = "description")
-    val description: String?
+    val body: String?
 )

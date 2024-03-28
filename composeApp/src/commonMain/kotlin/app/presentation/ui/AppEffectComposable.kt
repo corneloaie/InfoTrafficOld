@@ -1,10 +1,13 @@
 package app.presentation.ui
 
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.SheetState
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import app.domain.AppRoutes
 import app.presentation.AppEffect
 import app.presentation.AppViewModel
 import moe.tlaster.precompose.navigation.NavOptions
@@ -24,7 +27,6 @@ import moe.tlaster.precompose.navigation.PopUpTo
 fun AppEffect(
     appViewModel: AppViewModel,
     snackbarHostState: SnackbarHostState,
-    bottomSheetState: MutableState<Boolean>,
     navigator: Navigator
 ) {
     LaunchedEffect(Unit) {
@@ -46,15 +48,23 @@ fun AppEffect(
 
                 is AppEffect.NavigateToScreen -> {
                     navigator.navigate(
-                        it.route.value, options = NavOptions(
+                        route = it.route.value, options = NavOptions(
                             popUpTo = PopUpTo.First(),
                             launchSingleTop = true,
                         )
                     )
                 }
 
-                is AppEffect.ShowBottomSheet -> {
-                    bottomSheetState.value = it.value
+                is AppEffect.ShowAddPostBottomSheet -> {
+                    if (it.value) {
+                        navigator.navigate(
+                            route = AppRoutes.AddPost.value,
+                        )
+                    } else {
+                        navigator.popBackStack()
+                    }
+
+
                 }
             }
         }

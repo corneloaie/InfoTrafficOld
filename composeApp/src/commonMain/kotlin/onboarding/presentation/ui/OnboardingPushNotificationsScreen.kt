@@ -75,7 +75,7 @@ fun OnboardingPushNotificationsScreen(
             painter = painterResource(Res.drawable.ic_push_notifications_permission),
             contentDescription = stringResource(Res.string.onboarding_location_image)
         )
-        Spacer(modifier = Modifier.padding(InfoTrafficTheme.dimensions.size02))
+        Spacer(modifier = Modifier.height(InfoTrafficTheme.dimensions.size02))
 
         Text(
             text = stringResource(Res.string.onboarding_push_notifications_title),
@@ -84,7 +84,7 @@ fun OnboardingPushNotificationsScreen(
             fontFamily = montserratFontFamily
         )
 
-        Spacer(modifier = Modifier.padding(InfoTrafficTheme.dimensions.size02))
+        Spacer(modifier = Modifier.height(InfoTrafficTheme.dimensions.size02))
 
         Text(
             text = stringResource(Res.string.onboarding_push_notifications_description),

@@ -24,5 +24,5 @@ sealed interface AppEffect {
     //TODO change to accept String + resources in order for one feature to not know about the other
     data class NavigateToScreen(val route: AppRoutes) : AppEffect
 
-    data class ShowBottomSheet(val value: Boolean): AppEffect
+    data class ShowAddPostBottomSheet(val value: Boolean) : AppEffect
 }

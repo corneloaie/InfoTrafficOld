@@ -51,6 +51,10 @@
     <!-- Onboarding A11y Strings -->
     <string name="onboarding_location_image">Pictogramă locație</string>
 
-    <!-- Add Post Strngs -->
-    <string name="error_posting">Eroare la postare</string>
+    <!-- Add Post Strings -->
+    <string name="add_post_error_posting">Eroare la postare</string>
+    <string name="add_post_button">Postează</string>
+
+    <!-- Add Post A11y Strings -->
+    <string name="add_post_exit_screen_icon">Ieșire din ecranul de adăugare postare</string>
 </resources>

@@ -1,12 +1,6 @@
 package feed.presentation.ui
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.CircularProgressIndicator
@@ -55,10 +49,10 @@ fun PostItem(post: Post, modifier: Modifier = Modifier, onIntent: (FeedIntent) -
         modifier = modifier
     ) {
         PostItemHeader(post = post)
-        Spacer(modifier = Modifier.padding(InfoTrafficTheme.dimensions.size03))
+        Spacer(modifier = Modifier.height(InfoTrafficTheme.dimensions.size03))
         PostDescription(post)
         PostImage(post)
-        Spacer(modifier = Modifier.padding(InfoTrafficTheme.dimensions.size02))
+        Spacer(modifier = Modifier.height(InfoTrafficTheme.dimensions.size02))
         PostActions(post = post, onIntent = onIntent)
     }
 }

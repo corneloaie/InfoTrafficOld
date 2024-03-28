@@ -2,13 +2,9 @@ package addPost.data.di
 
 import addPost.presentation.AddPostViewModel
 import addPost.presentation.ui.AddPostScreen
-import androidx.compose.animation.core.*
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.unit.IntOffset
 import app.domain.AppRoutes
 import app.presentation.AppIntent
 import moe.tlaster.precompose.koin.koinViewModel
@@ -35,8 +31,6 @@ fun RouteBuilder.provideAddPostScene(onAcceptIntent: (AppIntent) -> Unit) {
             )
         )
         val addPostViewModel = koinViewModel(vmClass = AddPostViewModel::class)
-        AddPostScreen(addPostViewModel) { appIntent ->
-            onAcceptIntent(appIntent)
-        }
+        AddPostScreen(addPostViewModel = addPostViewModel, onAcceptIntent = onAcceptIntent)
     }
 }

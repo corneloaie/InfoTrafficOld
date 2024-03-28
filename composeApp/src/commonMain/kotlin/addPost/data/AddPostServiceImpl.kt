@@ -7,7 +7,7 @@ import androidx.datastore.preferences.core.Preferences
 import core.database.USER_TOKEN
 import core.network.HttpRoutes
 import infotraffic.composeapp.generated.resources.Res
-import infotraffic.composeapp.generated.resources.error_posting
+import infotraffic.composeapp.generated.resources.add_post_error_posting
 import infotraffic.composeapp.generated.resources.user_not_logged_in
 import io.ktor.client.*
 import io.ktor.client.request.*
@@ -38,7 +38,7 @@ class AddPostServiceImpl(
                 }
                 when (response.status.value) {
                     200 -> Unit
-                    else -> throw Exception(getString(Res.string.error_posting))
+                    else -> throw Exception(getString(Res.string.add_post_error_posting))
                 }
             } ?: throw Exception(getString(Res.string.user_not_logged_in))
 

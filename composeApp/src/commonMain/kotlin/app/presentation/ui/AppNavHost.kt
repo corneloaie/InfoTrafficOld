@@ -47,30 +47,16 @@ fun AppNavHost(
         )
     ) {
 
-        provideSplashScene {
-            appViewModel.acceptIntent(it)
-        }
-
-        provideLoginScene {
-            appViewModel.acceptIntent(it)
-        }
-        provideFeedScene {
-            appViewModel.acceptIntent(it)
-        }
-
-        provideAddPostScene {
-            appViewModel.acceptIntent(it)
-        }
+        provideSplashScene(onAcceptIntent = appViewModel::acceptIntent)
+        provideLoginScene(onAcceptIntent = appViewModel::acceptIntent)
+        provideFeedScene(onAcceptIntent = appViewModel::acceptIntent)
+        provideAddPostScene(onAcceptIntent = appViewModel::acceptIntent)
         group(
             route = AppRoutes.Onboarding.value,
             initialRoute = AppRoutes.OnboardingPushNotifications.value
         ) {
-            provideOnboardingLocationScene {
-                appViewModel.acceptIntent(it)
-            }
-            provideOnboardingPushNotificationsScene {
-                appViewModel.acceptIntent(it)
-            }
+            provideOnboardingLocationScene(onAcceptIntent = appViewModel::acceptIntent)
+            provideOnboardingPushNotificationsScene(onAcceptIntent = appViewModel::acceptIntent)
         }
 
         scene(AppRoutes.Chat.value) {

@@ -20,7 +20,7 @@ class AddPostViewModel(
     BaseViewModel<AddPostState, PartialState, AddPostIntent, AddPostEffect>(initialState, savedStateHolder) {
     override fun mapIntents(intent: AddPostIntent): Flow<PartialState> = when (intent) {
 
-        is AddPostIntent.SendPost -> sendPost(title = intent.title, description = intent.description)
+        is AddPostIntent.SendPost -> sendPost(title = intent.title, body = intent.body)
         is AddPostIntent.BodyChanged -> onBodyTextChanged(intent.body)
         is AddPostIntent.TitleChanged -> onTitleTextChanged(intent.title)
     }
@@ -36,9 +36,9 @@ class AddPostViewModel(
 
     private fun onBodyTextChanged(body: String): Flow<PartialState> = flowOf(BodyChanged(body = body))
 
-    private fun sendPost(title: String, description: String?): Flow<PartialState> = flow {
+    private fun sendPost(title: String, body: String?): Flow<PartialState> = flow {
         emit(SendingPost)
-        addPostRepository.addPost(AddPost(title = title, description = description))
+        addPostRepository.addPost(AddPost(title = title, body = body))
             .onSuccess { }
             .onError { }
     }

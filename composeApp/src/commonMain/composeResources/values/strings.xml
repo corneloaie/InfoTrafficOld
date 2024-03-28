@@ -56,6 +56,10 @@
     <!-- Onboarding A11y Strings -->
     <string name="onboarding_location_image">Location image</string>
 
-    <!-- Add Post Strngs -->
-    <string name="error_posting">Error posting</string>
+    <!-- Add Post Strings -->
+    <string name="add_post_error_posting">Error posting</string>
+    <string name="add_post_button">Post</string>
+
+    <!-- Add Post A11y Strings -->
+    <string name="add_post_exit_screen_icon">Exit add post screen</string>
 </resources>

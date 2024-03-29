@@ -3,8 +3,7 @@ package app.presentation.ui
 import addPost.data.di.provideAddPostScene
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -25,20 +24,18 @@ import splash.data.di.provideSplashScene
  * It configures the initial navigation stack, and applies navigation transitions to navigation actions.
  *
  * @param navigator        The Navigator object drives navigation by keeping a back stack of Composables.
- * @param it               PaddingValues to be applied for the navigation host.
  * @param appViewModel     The AppViewModel dictates the behaviour of the application based on the user's interaction.
  */
 
 @Composable
 fun AppNavHost(
     navigator: Navigator,
-    it: PaddingValues,
     appViewModel: AppViewModel
 ) {
     NavHost(
         navigator = navigator,
         initialRoute = AppRoutes.Splash.value,
-        modifier = Modifier.padding(it),
+        modifier = Modifier.statusBarsPadding(),
         navTransition = NavTransition(
             createTransition = EnterTransition.None,
             destroyTransition = ExitTransition.None,
@@ -46,7 +43,6 @@ fun AppNavHost(
             resumeTransition = EnterTransition.None,
         )
     ) {
-
         provideSplashScene(onAcceptIntent = appViewModel::acceptIntent)
         provideLoginScene(onAcceptIntent = appViewModel::acceptIntent)
         provideFeedScene(onAcceptIntent = appViewModel::acceptIntent)

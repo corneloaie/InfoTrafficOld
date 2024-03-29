@@ -25,6 +25,6 @@ fun dataStorePath() : String {
         create = false,
         error = null,
     )
-    return (requireNotNull(documentDirectory).path + "/$RO_TRAFFIC_PREFERENCES")
+    return (requireNotNull(documentDirectory).path + "/$INFO_TRAFFIC_PREFERENCES")
 }
 

@@ -1,5 +1,6 @@
 package feed.presentation.ui
 
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -12,12 +13,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import app.presentation.AppIntent
 import core.presentation.theme.InfoTrafficTheme
 import feed.domain.model.Post
 import feed.presentation.FeedIntent
-import feed.presentation.FeedIntent.*
+import feed.presentation.FeedIntent.GetFeed
 import feed.presentation.FeedViewModel
 import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
@@ -42,9 +44,12 @@ fun FeedScreen(feedViewModel: FeedViewModel, onAcceptIntent: (AppIntent) -> Unit
                 }
             }
         }
+        val scaleFraction = if (pullToRefreshState.isRefreshing) 1f else
+            LinearOutSlowInEasing.transform(pullToRefreshState.progress).coerceIn(0f, 1f)
 
         PullToRefreshContainer(
-            modifier = Modifier.align(Alignment.TopCenter),
+            modifier = Modifier.padding(InfoTrafficTheme.dimensions.size11).align(Alignment.TopCenter)
+                .graphicsLayer(scaleFraction),
             state = pullToRefreshState
         )
     }

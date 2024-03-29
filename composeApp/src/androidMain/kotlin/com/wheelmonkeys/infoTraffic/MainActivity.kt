@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import app.data.di.appModule
 import app.presentation.ui.App
 import com.mmk.kmpnotifier.extensions.onCreateOrOnNewIntent
@@ -28,6 +29,8 @@ class MainActivity : ComponentActivity() {
                 single<ComponentActivity> { this@MainActivity }
             }, appModule))
         }
+
+        enableEdgeToEdge()
 
         setContent {
             App()

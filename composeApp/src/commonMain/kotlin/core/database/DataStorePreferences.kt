@@ -20,10 +20,10 @@ expect val dataStorePathModule: Module
 
 
 /**
- * Constant `RO_TRAFFIC_PREFERENCES` represents the raw preferences file name of the traffic controller in DataStore.
+ * Constant `INFO_TRAFFIC_PREFERENCES` represents the raw preferences file name of the traffic controller in DataStore.
  * It carries the performance preferences to control the traffic load.
  */
-internal const val RO_TRAFFIC_PREFERENCES = "ro_traffic_preferences.preferences_pb"
+internal const val INFO_TRAFFIC_PREFERENCES = "info_traffic_preferences.preferences_pb"
 
 /**
  * This is an interface for DataStorePreferences.

@@ -30,7 +30,7 @@ jobs:
         uses: timheuer/base64-to-file@v1
         with:
           fileName: 'keystore/release.jks'
-          encodedString: ${{ secrets.KEYSTORE }}
+          encodedString: ${{ secrets.STORE_FILE }}
 
       - name: Set signing info
         run: |

@@ -10,7 +10,7 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -25,10 +25,12 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Decode Store
-        run: |
-          echo "${{ secrets.STORE_FILE }}" > release.jks.asc
-          gpg -d --passphrase "${{ secrets.STORE_PASSPHRASE }}" --batch release.jks.asc › release.jks
+      - name: Decode Keystore
+        id: decode_keystore
+        uses: timheuer/base64-to-file@v1
+        with:
+          fileName: 'keystore/release.jks'
+          encodedString: ${{ secrets.KEYSTORE }}
 
       - name: Set signing info
         run: |

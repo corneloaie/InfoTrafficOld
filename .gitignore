@@ -19,3 +19,5 @@ captures
 /iosApp/iosApp.xcodeproj/project.xcworkspace/contents.xcworkspacedata
 
 keystore
+
+composeApp/debug/

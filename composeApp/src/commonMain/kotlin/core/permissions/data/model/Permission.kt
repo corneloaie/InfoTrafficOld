@@ -26,4 +26,15 @@ enum class Permission {
      * This permission is required for the application to receive and display push notifications.
      */
     PUSH_NOTIFICATIONS,
+
+
+    /**
+     * Permission required for the application to use the device camera.
+     */
+    CAMERA,
+
+    /**
+     * Permission required for the application to access and operate on the device's picture gallery.
+     */
+    GALLERY
 }

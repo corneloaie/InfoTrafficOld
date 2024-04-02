@@ -22,7 +22,7 @@ internal class LocationServicePermissionService(
             PermissionState.GRANTED else PermissionState.DENIED
     }
 
-    override suspend fun providePermission(): Flow<ApiResult<Unit>> = flow {
+    override suspend fun askPermission(): Flow<ApiResult<Unit>> = flow {
         openSettingPage()
     }
 

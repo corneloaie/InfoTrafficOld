@@ -5,6 +5,6 @@ import kotlinx.coroutines.flow.Flow
 import pro.respawn.apiresult.ApiResult
 
 interface OnboardingRepository {
-    suspend fun requestLocationPermission(): Flow<ApiResult<Unit>>
+    suspend fun askLocationPermission(): Flow<ApiResult<Unit>>
     suspend fun checkLocationPermission(): ApiResult<PermissionState>
 }

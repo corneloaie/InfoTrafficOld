@@ -49,7 +49,7 @@ class OnboardingViewModel(
     }
 
     private fun requestLocationPermission(): Flow<PartialState> = flow {
-        onboardingRepository.requestLocationPermission()
+        onboardingRepository.askLocationPermission()
             .collect {
                 when (it) {
                     is ApiResult.Success -> sendEffect(OnboardingEffect.ExitOnboarding)

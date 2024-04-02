@@ -23,3 +23,5 @@ keystore
 composeApp/debug/
 
 *.jks
+
+*.asc

@@ -41,16 +41,13 @@ jobs:
 
       - name: Build Debug AAB
         run: ./gradlew bundleRelease
-      
+
       - name: Upload
         uses: actions/upload-artifact@v2
         with:
           name: Build Artifacts
           path: composeApp/build/outputs/release/
 
-  publish:
-    runs-on: ubuntu-latest
-    steps:
       - name: Upload Debug AAB to Google Play Store (Internal Track)
         uses: r0adkll/upload-google-play@v1.1.3
         with:
@@ -59,4 +56,3 @@ jobs:
           releaseFiles: 'composeApp/build/outputs/release/composeApp-release.aab'
           track: internal
           status: completed
- 

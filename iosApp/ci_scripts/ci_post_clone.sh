@@ -1,3 +1,5 @@
 #!/bin/sh
 
-brew install openjdk@17
+curl -s "https://get.sdkman.io" | bash
+source "$HOME/.sdkman/bin/sdkman-init.sh"
+sdk install java

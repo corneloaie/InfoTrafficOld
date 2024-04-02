@@ -27,7 +27,7 @@ jobs:
       - name: Decode Store
         run: |
           echo "${{ secrets.STORE_FILE }}" > release.keystore.asc
-          gpg-d --passphrase "${{ secrets.STORE_PASSPHRASE }}" --batch release.keystore.asc › release.keystore
+          gpg -d --passphrase "${{ secrets.STORE_PASSPHRASE }}" --batch release.keystore.asc › release.keystore
 
       - name: Set signing info
         run: |

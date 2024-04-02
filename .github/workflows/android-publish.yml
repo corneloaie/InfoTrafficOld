@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+      - development
+  workflow_dispatch: 
 
 jobs:
   publish:
@@ -21,7 +23,21 @@ jobs:
           cache: gradle 
 
       - name: Grant execute permission for gradlew
-        run: chmod +x gradlew    
+        run: chmod +x gradlew
+
+      - name: Decode Store
+        run: |
+          echo "${{ secrets.STORE_FILE }}" > release.keystore.asc
+          gpg -d --passphrase "${{ secrets.STORE_PASSPHRASE }}" --batch release.keystore.asc › release.keystore
+
+      - name: Set signing info
+        run: |
+          echo "export KEY_ALIAS=${{ secrets.KEY_ALIAS }}" >> $GITHUB_ENV
+          echo "export KEY_PASSWORD=${{ secrets.KEY_PASSWORD }}" >> $GITHUB_ENV
+          echo "export STORE_PASSWORD=${{ secrets.STORE_PASSWORD }}" >> $GITHUB_ENV
+
+      - name: Set Version Code
+        run: echo "GITHUB_RUN_NUMBER=${GITHUB_RUN_NUMBER}" >> $GITHUB_ENV
 
       - name: Build Debug AAB
         run: ./gradlew bundleDebug
@@ -32,7 +48,7 @@ jobs:
         with:
           serviceAccountJson: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: com.wheelmonkeys.infoTraffic
-          releaseFile: '**/*.apk'
+          releaseFiles: '**/*.aab'
           track: internal
           status: completed
  

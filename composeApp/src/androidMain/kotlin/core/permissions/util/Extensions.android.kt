@@ -50,12 +50,23 @@ internal fun checkPermissions(
     else PermissionState.DENIED
 }
 
-internal fun ActivityResultLauncher<Array<String>>.providePermissions(
+internal fun ActivityResultLauncher<Array<String>>.askPermissions(
     permissions: List<String>,
     onError: (Throwable) -> Unit,
 ) {
     try {
         this.launch(permissions.toTypedArray())
+    } catch (t: Throwable) {
+        onError(t)
+    }
+}
+
+internal fun ActivityResultLauncher<String>.askPermission(
+    permission: String,
+    onError: (Throwable) -> Unit,
+) {
+    try {
+        this.launch(permission)
     } catch (t: Throwable) {
         onError(t)
     }

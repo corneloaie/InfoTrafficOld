@@ -4,6 +4,7 @@
     <string name="general_error_field">Valoare invalidă pentru câmpul curent.</string>
     <string name="user_not_logged_in">Utilizatorul nu este conectat</string>
     <string name="general_error">A apărut o eroare</string>
+    <string name="permission_denied_error">Permisiune refuzată</string>
     <string name="day">%1$d zi</string>
     <string name="days">%1$d zile</string>
     <string name="hour">%1$d oră</string>
@@ -54,6 +55,8 @@
     <!-- Add Post Strings -->
     <string name="add_post_error_posting">Eroare la postare</string>
     <string name="add_post_button">Postează</string>
+    <string name="add_post_title_hint">Titlu</string>
+    <string name="add_post_body_hint">Text descriere (optional)</string>
 
     <!-- Add Post A11y Strings -->
     <string name="add_post_exit_screen_icon">Ieșire din ecranul de adăugare postare</string>

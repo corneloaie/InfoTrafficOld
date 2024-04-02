@@ -9,8 +9,8 @@ import pro.respawn.apiresult.ApiResult
 class OnboardingRepositoryImpl(
     private val permissionsRepository: PermissionsRepository
 ) : OnboardingRepository {
-    override suspend fun requestLocationPermission() =
-        permissionsRepository.providePermission(Permission.LOCATION_FOREGROUND)
+    override suspend fun askLocationPermission() =
+        permissionsRepository.askPermission(Permission.LOCATION_FOREGROUND)
 
 
     override suspend fun checkLocationPermission(): ApiResult<PermissionState> =

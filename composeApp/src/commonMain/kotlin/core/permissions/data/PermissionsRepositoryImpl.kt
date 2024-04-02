@@ -32,8 +32,8 @@ internal class PermissionsRepositoryImpl : PermissionsRepository, KoinComponent 
      * @param permission The permission to request.
      * @return An ApiResult indicating whether the permission was successfully requested.
      */
-    override suspend fun providePermission(permission: Permission): Flow<ApiResult<Unit>> =
-        getPermissionService(permission).providePermission()
+    override suspend fun askPermission(permission: Permission): Flow<ApiResult<Unit>> =
+        getPermissionService(permission).askPermission()
 
     /**
      * Opens the settings page for a specific permission.

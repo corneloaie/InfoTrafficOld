@@ -13,4 +13,4 @@ actual val dataStorePathModule: Module =
     }
 
 fun dataStorePath(applicationContext: Context): String =
-    File(applicationContext.filesDir, "datastore/$RO_TRAFFIC_PREFERENCES").path
+    File(applicationContext.filesDir, "datastore/$INFO_TRAFFIC_PREFERENCES").path

@@ -17,6 +17,6 @@ import pro.respawn.apiresult.ApiResult
  */
 interface PermissionsService {
     fun getPermissionState(): PermissionState
-    suspend fun providePermission(): Flow<ApiResult<Unit>>
+    suspend fun askPermission(): Flow<ApiResult<Unit>>
     fun openSettingPage()
 }

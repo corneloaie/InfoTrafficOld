@@ -5,6 +5,7 @@
     <string name="general_error_field">Invalid value for the current field.</string>
     <string name="user_not_logged_in">User not logged in</string>
     <string name="general_error">An error occurred</string>
+    <string name="permission_denied_error">Permission denied</string>
     <string name="day">%1$d day</string>
     <string name="days">%1$d days</string>
     <string name="hour">%1$d hour</string>
@@ -59,6 +60,8 @@
     <!-- Add Post Strings -->
     <string name="add_post_error_posting">Error posting</string>
     <string name="add_post_button">Post</string>
+    <string name="add_post_title_hint">Title</string>
+    <string name="add_post_body_hint">Body text (optional)</string>
 
     <!-- Add Post A11y Strings -->
     <string name="add_post_exit_screen_icon">Exit add post screen</string>

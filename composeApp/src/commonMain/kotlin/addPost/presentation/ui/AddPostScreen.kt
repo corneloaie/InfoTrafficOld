@@ -7,6 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.VideoLibrary
 import androidx.compose.material3.*
@@ -16,14 +17,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import app.presentation.AppIntent
 import core.presentation.theme.InfoTrafficTheme
 import core.presentation.util.FillSpaceWithMinSize
+import infotraffic.composeapp.generated.resources.*
 import infotraffic.composeapp.generated.resources.Res
+import infotraffic.composeapp.generated.resources.add_post_body_hint
 import infotraffic.composeapp.generated.resources.add_post_button
 import infotraffic.composeapp.generated.resources.add_post_exit_screen_icon
 import kotlinx.coroutines.delay
@@ -39,6 +44,7 @@ fun AddPostScreen(
 
     val state by addPostViewModel.uiState.collectAsStateWithLifecycle()
     val focusRequester = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
 
     AddPostEffectComposable(addPostViewModel = addPostViewModel, onAcceptIntent = onAcceptIntent)
 
@@ -66,7 +72,12 @@ fun AddPostScreen(
             onAcceptIntent = addPostViewModel::acceptIntent,
             modifier = Modifier.weight(1f).padding(end = InfoTrafficTheme.dimensions.size03)
         )
-        ActionsBar(modifier = Modifier.imePadding())
+        ActionsBar(
+            modifier = Modifier.imePadding(),
+            onAcceptIntent = addPostViewModel::acceptIntent,
+            focusManager = focusManager,
+            focusRequester = focusRequester
+        )
     }
 
     LaunchedEffect(Unit) {
@@ -79,7 +90,7 @@ fun AddPostScreen(
             CircularProgressIndicator(
                 modifier = Modifier
                     .padding(top = InfoTrafficTheme.dimensions.size06)
-                    .width(InfoTrafficTheme.dimensions.size08)
+                    .width(InfoTrafficTheme.dimensions.size06)
             )
         }
     }
@@ -87,7 +98,10 @@ fun AddPostScreen(
 
 @Composable
 private fun ActionsBar(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onAcceptIntent: (AddPostIntent) -> Unit,
+    focusManager: FocusManager,
+    focusRequester: FocusRequester,
 ) {
     Row(modifier = modifier.background(color = MaterialTheme.colorScheme.surfaceVariant).fillMaxWidth()) {
         IconButton(
@@ -102,6 +116,16 @@ private fun ActionsBar(
             onClick = {}
         ) {
             Icon(imageVector = Icons.Outlined.VideoLibrary, contentDescription = null)
+        }
+
+        IconButton(
+            onClick = {
+                focusManager.clearFocus()
+                focusRequester.freeFocus()
+                onAcceptIntent(AddPostIntent.AccessCamera)
+            }
+        ) {
+            Icon(imageVector = Icons.Outlined.PhotoCamera, contentDescription = null)
         }
     }
 }
@@ -145,6 +169,7 @@ private fun TopBar(
     }
 }
 
+@OptIn(ExperimentalResourceApi::class)
 @Composable
 private fun Body(
     state: AddPostState,
@@ -155,8 +180,7 @@ private fun Body(
         modifier = modifier,
         value = state.body,
         onValueChange = { onAcceptIntent(AddPostIntent.BodyChanged(it)) },
-        //TODO extract to string file
-        placeholder = { Text(text = "body text (optional)") },
+        placeholder = { Text(text = stringResource(Res.string.add_post_body_hint)) },
         colors = TextFieldDefaults.colors(
             focusedContainerColor = Color.Transparent,
             unfocusedContainerColor = Color.Transparent,
@@ -166,6 +190,7 @@ private fun Body(
     )
 }
 
+@OptIn(ExperimentalResourceApi::class)
 @Composable
 private fun Title(
     state: AddPostState,
@@ -179,7 +204,11 @@ private fun Title(
         modifier = modifier.focusRequester(focusRequester),
         textStyle = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
         placeholder = {
-            Text(text = "Title", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge)
+            Text(
+                text = stringResource(Res.string.add_post_title_hint),
+                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.titleLarge
+            )
         },
         colors = TextFieldDefaults.colors(
             focusedContainerColor = Color.Transparent,

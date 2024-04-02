@@ -5,6 +5,8 @@ import addPost.domain.model.AddPost
 import addPost.presentation.AddPostState.PartialState
 import addPost.presentation.AddPostState.PartialState.*
 import core.base.BaseViewModel
+import core.permissions.data.model.PermissionState
+import io.github.aakira.napier.Napier
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
@@ -23,6 +25,7 @@ class AddPostViewModel(
         is AddPostIntent.SendPost -> sendPost(title = intent.title, body = intent.body)
         is AddPostIntent.BodyChanged -> onBodyTextChanged(intent.body)
         is AddPostIntent.TitleChanged -> onTitleTextChanged(intent.title)
+        AddPostIntent.AccessCamera -> accessCamera()
     }
 
     override fun reduceUiState(previousState: AddPostState, partialState: PartialState): AddPostState =
@@ -42,6 +45,30 @@ class AddPostViewModel(
             SuccessSendingPost -> previousState.copy(isLoading = false)
             ErrorSendingPost -> previousState.copy(isLoading = false)
         }
+
+
+    private fun accessCamera(): Flow<PartialState> = flow {
+        addPostRepository.checkCameraPermission()
+            .onSuccess {
+                when (it) {
+                    PermissionState.NOT_DETERMINED -> addPostRepository.askCameraPermission().collect {
+
+                    }
+
+                    PermissionState.GRANTED -> {
+                        // TODO()
+                    }
+
+                    PermissionState.DENIED -> {
+                        // TODO()
+                    }
+                }
+            }
+            .onError {
+                //TODO add lokalised text
+                sendEffect(AddPostEffect.Error(it.message ?: "Error opening gallery"))
+            }
+    }
 
     private fun onTitleTextChanged(title: String): Flow<PartialState> = flowOf(TitleChanged(title = title))
 

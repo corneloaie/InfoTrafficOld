@@ -76,7 +76,7 @@ fun App() {
                     }
                 }
             ) {
-                AppNavHost(navigator, it, appViewModel)
+                AppNavHost(navigator, appViewModel)
             }
         }
     }

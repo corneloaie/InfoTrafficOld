@@ -73,7 +73,7 @@ fun LoginScreen(loginViewModel: LoginViewModel, onAcceptIntent: (AppIntent) -> U
             CircularProgressIndicator(
                 modifier = Modifier
                     .padding(top = InfoTrafficTheme.dimensions.size06)
-                    .width(InfoTrafficTheme.dimensions.size08)
+                    .width(InfoTrafficTheme.dimensions.size06)
             )
         }
     }

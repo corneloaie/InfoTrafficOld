@@ -25,7 +25,7 @@ interface PermissionsRepository {
      * @param permission The permission to request.
      * @return An ApiResult indicating whether the permission was successfully requested.
      */
-    suspend fun providePermission(permission: Permission): Flow<ApiResult<Unit>>
+    suspend fun askPermission(permission: Permission): Flow<ApiResult<Unit>>
 
     /**
      * Opens the settings page for a specific permission.

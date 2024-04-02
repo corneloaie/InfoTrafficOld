@@ -16,12 +16,13 @@ import platform.CoreLocation.kCLAuthorizationStatusNotDetermined
 import platform.CoreLocation.kCLAuthorizationStatusRestricted
 import platform.darwin.NSObject
 import pro.respawn.apiresult.ApiResult
+import pro.respawn.apiresult.ApiResult.Loading
 
 internal class LocationForegroundPermissionService : PermissionsService {
     private var locationManager = CLLocationManager()
 
-    override fun getPermissionState(): PermissionState {
-        return when (locationManager.authorizationStatus()) {
+    override fun getPermissionState(): PermissionState =
+        when (locationManager.authorizationStatus()) {
             kCLAuthorizationStatusAuthorizedAlways,
             kCLAuthorizationStatusAuthorizedWhenInUse,
             kCLAuthorizationStatusRestricted -> PermissionState.GRANTED
@@ -30,26 +31,28 @@ internal class LocationForegroundPermissionService : PermissionsService {
             kCLAuthorizationStatusDenied -> PermissionState.DENIED
             else -> PermissionState.NOT_DETERMINED
         }
-    }
 
-    override suspend fun providePermission(): Flow<ApiResult<Unit>> = callbackFlow {
+
+    override suspend fun askPermission(): Flow<ApiResult<Unit>> = callbackFlow {
+        send(Loading)
         locationManager.requestWhenInUseAuthorization()
         locationManager.delegate = object : NSObject(), CLLocationManagerDelegateProtocol {
 
             override fun locationManagerDidChangeAuthorization(manager: CLLocationManager) {
                 when (manager.authorizationStatus) {
                     4 -> {
-                        trySendBlocking(ApiResult.Success(Unit))
+                        trySend(ApiResult.Success(Unit))
                     }
 
                     else -> {
-                        trySendBlocking(ApiResult.Error(Exception("Location permission denied")))
+                        // TODO change with localized string
+                        trySend(ApiResult.Error(Exception("Location permission denied")))
                     }
                 }
             }
         }
 
-        awaitClose { locationManager.delegate = null}
+        awaitClose { locationManager.delegate = null }
     }
 
     override fun openSettingPage() {

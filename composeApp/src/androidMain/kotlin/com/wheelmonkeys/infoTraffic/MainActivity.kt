@@ -12,6 +12,7 @@ import com.mmk.kmpnotifier.extensions.onCreateOrOnNewIntent
 import com.mmk.kmpnotifier.notification.NotifierManager
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
+import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
 import org.koin.core.logger.Level
 import org.koin.dsl.module
@@ -22,12 +23,14 @@ class MainActivity : ComponentActivity() {
 
         NotifierManager.onCreateOrOnNewIntent(intent)
 
-        startKoin {
-            androidContext(applicationContext)
-            androidLogger(level = Level.DEBUG)
-            modules(listOf(module {
-                single<ComponentActivity> { this@MainActivity }
-            }, appModule))
+        if (GlobalContext.getOrNull() == null) {
+            startKoin {
+                androidContext(applicationContext)
+                androidLogger(level = Level.DEBUG)
+                modules(listOf(module {
+                    single<ComponentActivity> { this@MainActivity }
+                }, appModule))
+            }
         }
 
         enableEdgeToEdge()

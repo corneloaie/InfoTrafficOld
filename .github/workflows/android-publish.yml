@@ -31,23 +31,15 @@ jobs:
           fileDir: './composeApp/keystore/'
           encodedString: ${{ secrets.STORE_FILE }}
 
-      - name: Upload keystore
-        uses: actions/upload-artifact@v4
-        with:
-          name: Release Android App Artifact
-          path: ./composeApp/keystore/release.jks
-
-      - name: Set signing info
-        run: |
-          echo "export KEY_ALIAS=${{ secrets.KEY_ALIAS }}" >> $GITHUB_ENV
-          echo "export KEY_PASSWORD=${{ secrets.KEY_PASSWORD }}" >> $GITHUB_ENV
-          echo "export STORE_PASSWORD=${{ secrets.STORE_PASSWORD }}" >> $GITHUB_ENV
-
       - name: Set Version Code
         run: echo "GITHUB_RUN_NUMBER=${GITHUB_RUN_NUMBER}" >> $GITHUB_ENV
 
       - name: Build Release AAB
         run: ./gradlew bundleRelease
+        env:
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
 
       - name: Upload
         uses: actions/upload-artifact@v4

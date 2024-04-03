@@ -27,7 +27,7 @@ jobs:
         id: decode_keystore
         uses: timheuer/base64-to-file@v1
         with:
-          fileName: 'keystore/release.jks'
+          fileName: 'composeApp/keystore/release.jks'
           encodedString: ${{ secrets.STORE_FILE }}
 
       - name: Set signing info

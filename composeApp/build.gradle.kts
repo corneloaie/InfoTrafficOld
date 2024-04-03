@@ -77,7 +77,7 @@ android {
         applicationId = "com.wheelmonkeys.InfoTraffic"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 2
+        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
         versionName = "1.0"
     }
     packaging {
@@ -98,6 +98,7 @@ android {
         getByName("release") {
             isMinifyEnabled = false
             ndk.debugSymbolLevel = "FULL"
+            signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {

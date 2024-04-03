@@ -106,7 +106,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     dependencies {
-
+        implementation(libs.android.play.integriry)
     }
 }
 

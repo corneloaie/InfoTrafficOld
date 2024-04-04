@@ -10,7 +10,7 @@ import platform.AVFoundation.*
 import pro.respawn.apiresult.ApiResult
 
 
-internal class CameraPermissionService : PermissionsService {
+internal class CameraPermissionServiceImpl : PermissionsService {
     override fun getPermissionState(): PermissionState =
         when (AVCaptureDevice.authorizationStatusForMediaType(AVMediaTypeVideo)) {
             AVAuthorizationStatusAuthorized -> PermissionState.GRANTED

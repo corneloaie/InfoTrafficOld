@@ -18,7 +18,7 @@ import platform.darwin.NSObject
 import pro.respawn.apiresult.ApiResult
 import pro.respawn.apiresult.ApiResult.Loading
 
-internal class LocationForegroundPermissionService : PermissionsService {
+internal class LocationForegroundPermissionServiceImpl : PermissionsService {
     private var locationManager = CLLocationManager()
 
     override fun getPermissionState(): PermissionState =

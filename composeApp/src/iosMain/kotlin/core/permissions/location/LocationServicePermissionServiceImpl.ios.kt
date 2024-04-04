@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.flow
 import platform.CoreLocation.CLLocationManager
 import pro.respawn.apiresult.ApiResult
 
-internal class LocationServicePermissionService : PermissionsService {
+internal class LocationServicePermissionServiceImpl : PermissionsService {
     private val locationManager = CLLocationManager()
 
     override fun getPermissionState(): PermissionState {

@@ -12,7 +12,6 @@ import core.permissions.util.checkPermissions
 import core.permissions.util.openAppSettingsPage
 import infotraffic.composeapp.generated.resources.Res
 import infotraffic.composeapp.generated.resources.permission_denied_error
-import io.github.aakira.napier.Napier
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
@@ -22,7 +21,7 @@ import pro.respawn.apiresult.ApiResult
 import pro.respawn.apiresult.ApiResult.Loading
 
 
-internal class CameraPermissionService(
+internal class CameraPermissionServiceImpl(
     private val context: Context,
     private val activity: Lazy<ComponentActivity>,
 ) : PermissionsService {

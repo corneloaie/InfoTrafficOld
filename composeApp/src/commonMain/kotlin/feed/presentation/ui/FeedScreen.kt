@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import app.presentation.AppIntent
+import core.presentation.composables.InfoTrafficProgressIndicator
 import core.presentation.theme.InfoTrafficTheme
 import feed.domain.model.Post
 import feed.presentation.FeedIntent
@@ -59,13 +60,7 @@ fun FeedScreen(feedViewModel: FeedViewModel, onAcceptIntent: (AppIntent) -> Unit
     }
 
     if (state.isLoading) {
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-            CircularProgressIndicator(
-                modifier = Modifier
-                    .padding(top = InfoTrafficTheme.dimensions.size06)
-                    .width(InfoTrafficTheme.dimensions.size06)
-            )
-        }
+        InfoTrafficProgressIndicator()
     }
 }
 

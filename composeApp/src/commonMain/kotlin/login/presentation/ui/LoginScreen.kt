@@ -16,10 +16,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import app.presentation.AppIntent
+import core.presentation.composables.InfoTrafficProgressIndicator
 import core.presentation.theme.InfoTrafficTheme
 import core.presentation.theme.montserratFontFamily
 import core.presentation.util.FillSpaceWithMinSize
@@ -69,13 +71,7 @@ fun LoginScreen(loginViewModel: LoginViewModel, onAcceptIntent: (AppIntent) -> U
     }
 
     if (state.isLoading) {
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-            CircularProgressIndicator(
-                modifier = Modifier
-                    .padding(top = InfoTrafficTheme.dimensions.size06)
-                    .width(InfoTrafficTheme.dimensions.size06)
-            )
-        }
+        InfoTrafficProgressIndicator()
     }
 }
 
@@ -120,7 +116,7 @@ fun Credentials(
             value = username,
             onValueChange = { onIntent(LoginIntent.UsernameChanged(it)) },
             placeholder = { Text(text = stringResource(Res.string.login_username_hint)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
             label = { Text(text = stringResource(Res.string.login_username_hint)) },
             singleLine = true,
             isError = isError

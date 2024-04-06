@@ -9,6 +9,7 @@ import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import coil3.memory.MemoryCache
 import coil3.request.crossfade
+import core.presentation.util.imageLoader
 import feed.domain.model.Post
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.stringResource
@@ -23,14 +24,7 @@ internal fun PostImage(post: Post, modifier: Modifier = Modifier) {
         AsyncImage(
             modifier = modifier.height(200.dp),
             model = post.pictureLinks.firstOrNull(),
-            imageLoader = ImageLoader.Builder(context) //TODO extract to koin?
-                .memoryCache {
-                    MemoryCache.Builder()
-                        .maxSizePercent(context)
-                        .build()
-                }
-                .crossfade(true)
-                .build(),
+            imageLoader = imageLoader(context),
             contentDescription = stringResource(Res.string.feed_post_image)
         )
     }

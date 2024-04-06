@@ -2,6 +2,7 @@ package addPost.presentation
 
 import addPost.domain.AddPostRepository
 import addPost.domain.model.AddPost
+import addPost.presentation.AddPostIntent.AccessCamera
 import addPost.presentation.AddPostState.PartialState
 import addPost.presentation.AddPostState.PartialState.*
 import core.base.BaseViewModel
@@ -10,7 +11,12 @@ import io.github.aakira.napier.Napier
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import moe.tlaster.precompose.stateholder.SavedStateHolder
+import moe.tlaster.precompose.viewmodel.viewModelScope
 import pro.respawn.apiresult.onError
 import pro.respawn.apiresult.onSuccess
 
@@ -18,14 +24,12 @@ class AddPostViewModel(
     initialState: AddPostState,
     savedStateHolder: SavedStateHolder,
     private val addPostRepository: AddPostRepository
-) :
-    BaseViewModel<AddPostState, PartialState, AddPostIntent, AddPostEffect>(initialState, savedStateHolder) {
+) : BaseViewModel<AddPostState, PartialState, AddPostIntent, AddPostEffect>(initialState, savedStateHolder) {
     override fun mapIntents(intent: AddPostIntent): Flow<PartialState> = when (intent) {
-
         is AddPostIntent.SendPost -> sendPost(title = intent.title, body = intent.body)
         is AddPostIntent.BodyChanged -> onBodyTextChanged(intent.body)
         is AddPostIntent.TitleChanged -> onTitleTextChanged(intent.title)
-        AddPostIntent.AccessCamera -> accessCamera()
+        AccessCamera -> accessCamera()
     }
 
     override fun reduceUiState(previousState: AddPostState, partialState: PartialState): AddPostState =
@@ -44,19 +48,41 @@ class AddPostViewModel(
 
             SuccessSendingPost -> previousState.copy(isLoading = false)
             ErrorSendingPost -> previousState.copy(isLoading = false)
+            is PictureAdded -> previousState.copy(
+                picture = partialState.picture
+            )
         }
 
 
     private fun accessCamera(): Flow<PartialState> = flow {
         addPostRepository.checkCameraPermission()
-            .onSuccess {
-                when (it) {
-                    PermissionState.NOT_DETERMINED -> addPostRepository.askCameraPermission().collect {
-
-                    }
+            .onSuccess { permissionState ->
+                when (permissionState) {
+                    PermissionState.NOT_DETERMINED -> addPostRepository.askCameraPermission()
+                        .onEach { permissionResult ->
+                            permissionResult.onSuccess {
+                                addPostRepository.takePhoto()
+                                    .onEach { cameraPictureResult ->
+                                        cameraPictureResult.onSuccess {
+                                            emit(PictureAdded(it))
+                                        }.onError {
+                                            sendEffect(AddPostEffect.Error(it.message ?: "No picture taken"))
+                                        }
+                                    }.launchIn(viewModelScope)
+                            }.onError {
+                                sendEffect(AddPostEffect.Error(it.message ?: "Permission not given for camera"))
+                            }
+                        }.launchIn(viewModelScope)
 
                     PermissionState.GRANTED -> {
-                        // TODO()
+                        addPostRepository.takePhoto()
+                            .collect { cameraPictureResult ->
+                                cameraPictureResult.onSuccess {
+                                    emit(PictureAdded(it))
+                                }.onError {
+                                    sendEffect(AddPostEffect.Error(it.message ?: "No picture taken"))
+                                }
+                            }
                     }
 
                     PermissionState.DENIED -> {
@@ -66,7 +92,7 @@ class AddPostViewModel(
             }
             .onError {
                 //TODO add lokalised text
-                sendEffect(AddPostEffect.Error(it.message ?: "Error opening gallery"))
+                sendEffect(AddPostEffect.Error(it.message ?: "Error opening camera"))
             }
     }
 

@@ -9,7 +9,7 @@ import org.koin.core.module.Module
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
-internal actual fun permissionPlatformModule(): Module = module {
+internal actual val permissionPlatformModule: Module = module {
 
     single<PermissionsService>(named(Permission.LOCATION_SERVICE_ON.name)) {
         LocationServicePermissionServiceImpl(

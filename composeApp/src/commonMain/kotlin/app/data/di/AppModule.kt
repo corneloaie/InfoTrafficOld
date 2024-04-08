@@ -3,6 +3,7 @@ package app.data.di
 import addPost.data.di.addPostModule
 import app.presentation.AppState
 import app.presentation.AppViewModel
+import core.camera.di.cameraPlatformModule
 import core.database.di.dataStoreModule
 import core.network.di.networkModule
 import core.permissions.data.di.permissionsModule
@@ -30,11 +31,12 @@ val featuresModules = listOf(
     dataStoreModule,
     networkModule,
     permissionsModule,
+    cameraPlatformModule,
     onboardingModule,
     loginModule,
     feedModule,
     splashModule,
-    addPostModule
+    addPostModule,
 )
 
 /**

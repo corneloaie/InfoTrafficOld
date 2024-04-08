@@ -1,25 +1,25 @@
 package core.permissions.data.di
 
-import core.permissions.camera.CameraPermissionService
+import core.permissions.camera.CameraPermissionServiceImpl
 import core.permissions.data.model.Permission
 import core.permissions.domain.PermissionsService
-import core.permissions.location.LocationForegroundPermissionService
-import core.permissions.location.LocationServicePermissionService
+import core.permissions.location.LocationForegroundPermissionServiceImpl
+import core.permissions.location.LocationServicePermissionServiceImpl
 import org.koin.core.module.Module
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
-internal actual fun permissionPlatformModule(): Module = module {
+internal actual val permissionPlatformModule: Module = module {
 
     // Previous dependencies
 
     single<PermissionsService>(named(Permission.LOCATION_SERVICE_ON.name)) {
-        LocationServicePermissionService()
+        LocationServicePermissionServiceImpl()
     }
     single<PermissionsService>(named(Permission.LOCATION_FOREGROUND.name)) {
-        LocationForegroundPermissionService()
+        LocationForegroundPermissionServiceImpl()
     }
     single<PermissionsService>(named(Permission.CAMERA.name)) {
-        CameraPermissionService()
+        CameraPermissionServiceImpl()
     }
 }

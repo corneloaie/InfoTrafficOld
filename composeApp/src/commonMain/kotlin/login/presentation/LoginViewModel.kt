@@ -72,7 +72,6 @@ class LoginViewModel(
                 .onSuccess {
                     emit(PartialState.Success)
                     sendEffect(LoginEffect.LoginSuccess)
-                    Napier.d { "Login success" }
                 }
                 .onError {
                     sendEffect(

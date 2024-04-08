@@ -18,9 +18,8 @@ captures
 **/xcshareddata/WorkspaceSettings.xcsettings
 /iosApp/iosApp.xcodeproj/project.xcworkspace/contents.xcworkspacedata
 
-keystore
-
-composeApp/debug/
+**/*.apk
+**/*.aab
 
 *.jks
 

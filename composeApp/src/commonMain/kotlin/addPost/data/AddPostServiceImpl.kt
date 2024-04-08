@@ -9,10 +9,17 @@ import core.network.HttpRoutes
 import infotraffic.composeapp.generated.resources.Res
 import infotraffic.composeapp.generated.resources.add_post_error_posting
 import infotraffic.composeapp.generated.resources.user_not_logged_in
-import io.ktor.client.*
-import io.ktor.client.request.*
-import io.ktor.client.request.forms.*
-import io.ktor.http.*
+import io.ktor.client.HttpClient
+import io.ktor.client.request.bearerAuth
+import io.ktor.client.request.forms.MultiPartFormDataContent
+import io.ktor.client.request.forms.formData
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.client.request.url
+import io.ktor.http.ContentType
+import io.ktor.http.Headers
+import io.ktor.http.HttpHeaders
+import io.ktor.http.contentType
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.ExperimentalResourceApi
@@ -38,7 +45,15 @@ class AddPostServiceImpl(
                     setBody(MultiPartFormDataContent(
                         formData {
                             append("name", post.title)
-                            append("description", post.body ?: "")
+                            post.body?.let {
+                                append("description", post.body)
+                            }
+                            post.image?.let {
+                                append("media", it, Headers.build {
+                                    append(HttpHeaders.ContentType, "image/jpeg")
+                                    append(HttpHeaders.ContentDisposition, "filename=image.png")
+                                })
+                            }
                         }
                     ))
                 }

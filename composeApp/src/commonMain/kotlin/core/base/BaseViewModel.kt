@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flatMapConcat
+import kotlinx.coroutines.flow.flatMapMerge
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.scan
@@ -87,8 +88,7 @@ abstract class BaseViewModel<UI_STATE, PARTIAL_UI_STATE, INTENT, EFFECT>(
     @OptIn(ExperimentalCoroutinesApi::class)
     private fun userIntents(): Flow<PARTIAL_UI_STATE> =
         intentFlow
-            .onStart { intentFlowListenerStarted.complete(Unit) }
-            .flatMapConcat(transform = ::mapIntents)
+            .flatMapMerge(transform = ::mapIntents)
 
     /**
      * The `acceptIntent` function accepts an intent and emits it to intentFlow if the `userIntents` flow has started.
@@ -99,7 +99,6 @@ abstract class BaseViewModel<UI_STATE, PARTIAL_UI_STATE, INTENT, EFFECT>(
 
     fun acceptIntent(intent: INTENT) {
         viewModelScope.launch {
-            intentFlowListenerStarted.await()
             intentFlow.emit(intent)
         }
     }

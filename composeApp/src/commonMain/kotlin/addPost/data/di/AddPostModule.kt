@@ -19,7 +19,7 @@ import org.koin.dsl.module
  * can be in while adding a post. It's freshly constructed for each new instance.
  */
 val addPostModule = module {
-    factory<AddPostRepository> { AddPostRepositoryImpl(get(), get()) }
+    factory<AddPostRepository> { AddPostRepositoryImpl(get(), get(), get()) }
     factory<AddPostService> { AddPostServiceImpl(get(), get()) }
     factory { AddPostViewModel(get(), get(), get()) }
     factory { AddPostState() }

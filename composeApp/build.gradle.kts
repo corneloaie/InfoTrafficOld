@@ -77,7 +77,7 @@ android {
         applicationId = "com.wheelmonkeys.InfoTraffic"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 2
+        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
         versionName = "1.0"
     }
     packaging {
@@ -88,7 +88,7 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = file("release.jks")
+            storeFile = file("keystore/release.jks")
             storePassword = System.getenv("STORE_PASSWORD")
             keyAlias = System.getenv("KEY_ALIAS")
             keyPassword = System.getenv("KEY_PASSWORD")
@@ -98,6 +98,7 @@ android {
         getByName("release") {
             isMinifyEnabled = false
             ndk.debugSymbolLevel = "FULL"
+            signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {
@@ -105,7 +106,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     dependencies {
-
+        implementation(libs.android.play.integriry)
     }
 }
 

@@ -31,7 +31,7 @@ internal val fineLocationPermissions: List<String> =
         listOf(Manifest.permission.ACCESS_FINE_LOCATION)
     }
 
-internal class LocationForegroundPermissionService(
+internal class LocationForegroundPermissionServiceImpl(
     private val context: Context,
     private val activity: Lazy<ComponentActivity>,
 ) : PermissionsService {

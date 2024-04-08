@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import pro.respawn.apiresult.ApiResult
 
-internal class LocationServicePermissionService(
+internal class LocationServicePermissionServiceImpl(
     private val context: Context,
     private val locationManager: LocationManager,
 ) : PermissionsService {

@@ -18,8 +18,9 @@ import platform.darwin.NSObject
 import pro.respawn.apiresult.ApiResult
 import pro.respawn.apiresult.ApiResult.Loading
 
-internal class LocationForegroundPermissionService : PermissionsService {
-    private var locationManager = CLLocationManager()
+internal class LocationForegroundPermissionServiceImpl : PermissionsService {
+    private val locationManager = CLLocationManager()
+    private val delegate = LocationPermissionDelegate()
 
     override fun getPermissionState(): PermissionState =
         when (locationManager.authorizationStatus()) {
@@ -36,26 +37,33 @@ internal class LocationForegroundPermissionService : PermissionsService {
     override suspend fun askPermission(): Flow<ApiResult<Unit>> = callbackFlow {
         send(Loading)
         locationManager.requestWhenInUseAuthorization()
-        locationManager.delegate = object : NSObject(), CLLocationManagerDelegateProtocol {
-
-            override fun locationManagerDidChangeAuthorization(manager: CLLocationManager) {
-                when (manager.authorizationStatus) {
-                    4 -> {
-                        trySend(ApiResult.Success(Unit))
-                    }
-
-                    else -> {
-                        // TODO change with localized string
-                        trySend(ApiResult.Error(Exception("Location permission denied")))
-                    }
-                }
-            }
+        delegate.onLocationPermissionChanged = { result ->
+            trySend(result)
         }
+
+        locationManager.delegate = delegate
 
         awaitClose { locationManager.delegate = null }
     }
 
     override fun openSettingPage() {
         openAppSettingsPage()
+    }
+}
+
+private class LocationPermissionDelegate : NSObject(), CLLocationManagerDelegateProtocol {
+    var onLocationPermissionChanged: ((ApiResult<Unit>) -> Unit)? = null
+
+    override fun locationManagerDidChangeAuthorization(manager: CLLocationManager) {
+        when (manager.authorizationStatus) {
+            4 -> {
+                onLocationPermissionChanged?.invoke(ApiResult.Success(Unit))
+            }
+
+            else -> {
+                // TODO change with localized string
+                onLocationPermissionChanged?.invoke(ApiResult.Error(Exception("Location permission denied")))
+            }
+        }
     }
 }

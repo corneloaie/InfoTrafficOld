@@ -16,13 +16,13 @@ import org.koin.dsl.module
  *
  * @return A Koin module that provides platform-specific dependencies.
  */
-internal expect fun permissionPlatformModule(): Module
+internal expect val permissionPlatformModule: Module
 
 /**
  * A Koin module that includes the platform-specific module and provides the PermissionsRepository.
  */
 val permissionsModule: Module = module {
-    includes(permissionPlatformModule())
+    includes(permissionPlatformModule)
 
     /**
      * Provides a single instance of PermissionsRepositoryImpl whenever PermissionsRepository is required.

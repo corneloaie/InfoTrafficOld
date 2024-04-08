@@ -46,7 +46,6 @@ class SplashViewModel(
         result.onSuccess {
             it?.let { token ->
                 val jwt = token.extractJWT()
-                Napier.d { "JWT: $jwt" }
                 sendEffect(SplashEffect.NavigateToFeed)
             } ?: run {
                 sendEffect(SplashEffect.NavigateToLogin)

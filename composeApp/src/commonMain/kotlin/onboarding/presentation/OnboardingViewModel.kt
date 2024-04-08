@@ -17,11 +17,10 @@ class OnboardingViewModel(
     initialState: OnboardingState,
     savedStateHolder: SavedStateHolder,
     private val onboardingRepository: OnboardingRepository
-) :
-    BaseViewModel<OnboardingState, PartialState, OnboardingIntent, OnboardingEffect>(
-        initialState,
-        savedStateHolder
-    ) {
+) : BaseViewModel<OnboardingState, PartialState, OnboardingIntent, OnboardingEffect>(
+    initialState,
+    savedStateHolder
+) {
 
     override fun mapIntents(intent: OnboardingIntent): Flow<PartialState> =
         when (intent) {

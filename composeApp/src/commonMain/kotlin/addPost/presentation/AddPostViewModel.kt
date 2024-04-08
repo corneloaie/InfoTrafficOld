@@ -26,7 +26,7 @@ class AddPostViewModel(
     private val addPostRepository: AddPostRepository
 ) : BaseViewModel<AddPostState, PartialState, AddPostIntent, AddPostEffect>(initialState, savedStateHolder) {
     override fun mapIntents(intent: AddPostIntent): Flow<PartialState> = when (intent) {
-        is AddPostIntent.SendPost -> sendPost(title = intent.title, body = intent.body)
+        is AddPostIntent.SendPost -> sendPost(title = intent.title, body = intent.body, image = intent.image)
         is AddPostIntent.BodyChanged -> onBodyTextChanged(intent.body)
         is AddPostIntent.TitleChanged -> onTitleTextChanged(intent.title)
         AccessCamera -> accessCamera()
@@ -100,9 +100,9 @@ class AddPostViewModel(
 
     private fun onBodyTextChanged(body: String): Flow<PartialState> = flowOf(BodyChanged(body = body))
 
-    private fun sendPost(title: String, body: String?): Flow<PartialState> = flow {
+    private fun sendPost(title: String, body: String?, image: ByteArray?): Flow<PartialState> = flow {
         emit(SendingPost)
-        addPostRepository.addPost(AddPost(title = title, body = body))
+        addPostRepository.addPost(AddPost(title = title, body = body, image = image))
             .onSuccess {
                 emit(SuccessSendingPost)
                 sendEffect(AddPostEffect.Success)

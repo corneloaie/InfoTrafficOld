@@ -50,7 +50,7 @@ fun AddPostTopBar(
         FillSpaceWithMinSize(InfoTrafficTheme.dimensions.size05)
         Button(
             onClick = {
-                onAcceptIntent(AddPostIntent.SendPost(title = state.title, body = state.body))
+                onAcceptIntent(AddPostIntent.SendPost(title = state.title, body = state.body, image = state.picture))
             },
             enabled = state.isPostButtonEnabled
         ) {

@@ -7,6 +7,6 @@ import org.koin.dsl.module
 
 
 internal actual val cameraPlatformModule: Module = module {
-    single<CameraService> { CameraServiceImpl(get(), inject()) }
+    factory<CameraService> { CameraServiceImpl(get(), inject()) }
 }
 

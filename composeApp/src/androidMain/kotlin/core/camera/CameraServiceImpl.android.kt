@@ -42,10 +42,9 @@ internal class CameraServiceImpl(
         activityResultLauncher.launch(uri)
 
         awaitClose { activityResultLauncher.unregister() }
-    }.flowOn(Dispatchers.IO)
+    }
 
     companion object {
         private const val REGISTRY_KEY = "Launch Camera Intent"
     }
-
 }

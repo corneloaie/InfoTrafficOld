@@ -34,6 +34,8 @@ class MainActivity : ComponentActivity() {
                 modules(listOf(module {
                     single<ComponentActivity> { this@MainActivity }
                 }, appModule))
+
+                createEagerInstances()
             }
         }
 

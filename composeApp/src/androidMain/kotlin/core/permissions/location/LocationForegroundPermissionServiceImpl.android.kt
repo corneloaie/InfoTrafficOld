@@ -21,7 +21,7 @@ import org.jetbrains.compose.resources.getString
 import pro.respawn.apiresult.ApiResult
 import pro.respawn.apiresult.ApiResult.Loading
 
-internal val fineLocationPermissions: List<String> =
+private val fineLocationPermissions: List<String> =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         listOf(
             Manifest.permission.ACCESS_FINE_LOCATION,
@@ -50,7 +50,6 @@ internal class LocationForegroundPermissionServiceImpl(
             if (permissions.values.all { it }) {
                 trySend(ApiResult.Success(Unit))
             } else {
-                //TODO extract string
                 trySend(ApiResult.Error(Exception(errorMessage)))
             }
         }

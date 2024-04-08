@@ -5,6 +5,7 @@ import app.presentation.AppState
 import app.presentation.AppViewModel
 import core.camera.di.cameraPlatformModule
 import core.database.di.dataStoreModule
+import core.gallery.di.galleryPlatformModule
 import core.network.di.networkModule
 import core.permissions.data.di.permissionsModule
 import feed.data.di.feedModule
@@ -32,6 +33,7 @@ val featuresModules = listOf(
     networkModule,
     permissionsModule,
     cameraPlatformModule,
+    galleryPlatformModule,
     onboardingModule,
     loginModule,
     feedModule,

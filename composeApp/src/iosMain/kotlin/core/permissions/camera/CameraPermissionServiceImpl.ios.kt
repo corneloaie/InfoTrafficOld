@@ -9,7 +9,6 @@ import kotlinx.coroutines.flow.callbackFlow
 import platform.AVFoundation.*
 import pro.respawn.apiresult.ApiResult
 
-
 internal class CameraPermissionServiceImpl : PermissionsService {
     override fun getPermissionState(): PermissionState =
         when (AVCaptureDevice.authorizationStatusForMediaType(AVMediaTypeVideo)) {
@@ -22,12 +21,12 @@ internal class CameraPermissionServiceImpl : PermissionsService {
 
     override suspend fun askPermission(): Flow<ApiResult<Unit>> = callbackFlow {
         send(ApiResult.Loading)
-        AVCaptureDevice.Companion.requestAccessForMediaType(AVMediaTypeVideo) { isGranted ->
+        AVCaptureDevice.requestAccessForMediaType(AVMediaTypeVideo) { isGranted ->
             if (isGranted) {
                 trySend(ApiResult.Success(Unit))
             } else {
                 // TODO change with localized string
-                trySend(ApiResult.Error(Exception("Location permission denied")))
+                trySend(ApiResult.Error(Exception("Camera permission denied")))
             }
 
         }
@@ -38,6 +37,4 @@ internal class CameraPermissionServiceImpl : PermissionsService {
     override fun openSettingPage() {
         openAppSettingsPage()
     }
-
 }
-

@@ -1,20 +1,18 @@
 package core.camera
 
-import io.github.aakira.napier.Napier
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.refTo
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
-import kotlinx.coroutines.flow.flowOn
 import platform.UIKit.UIApplication
 import platform.UIKit.UIImage
 import platform.UIKit.UIImageJPEGRepresentation
 import platform.UIKit.UIImagePickerController
 import platform.UIKit.UIImagePickerControllerCameraCaptureMode
 import platform.UIKit.UIImagePickerControllerDelegateProtocol
+import platform.UIKit.UIImagePickerControllerEditedImage
+import platform.UIKit.UIImagePickerControllerOriginalImage
 import platform.UIKit.UIImagePickerControllerSourceType
 import platform.UIKit.UINavigationControllerDelegateProtocol
 import platform.darwin.NSObject
@@ -24,8 +22,6 @@ import pro.respawn.apiresult.ApiResult
 class CameraServiceImpl : CameraService {
     private val imagePicker = UIImagePickerController()
     private val cameraDelegate = CameraDelegate()
-
-    @OptIn(ExperimentalForeignApi::class)
     override suspend fun takePhoto(): Flow<ApiResult<ByteArray>> = callbackFlow {
         send(ApiResult.Loading)
 
@@ -51,18 +47,31 @@ private class CameraDelegate : NSObject(), UIImagePickerControllerDelegateProtoc
     @OptIn(ExperimentalForeignApi::class)
     override fun imagePickerController(
         picker: UIImagePickerController,
-        didFinishPickingImage: UIImage,
-        editingInfo: Map<Any?, *>?
+        didFinishPickingMediaWithInfo: Map<Any?, *>,
     ) {
-        val uiImagePNGRepresentation = UIImageJPEGRepresentation(didFinishPickingImage, 1.0)
-        uiImagePNGRepresentation?.let {
-            val bytes = ByteArray(uiImagePNGRepresentation.length.toInt())
-            memcpy(bytes.refTo(0), uiImagePNGRepresentation.bytes, uiImagePNGRepresentation.length)
-            onPictureTaken?.invoke(ApiResult.Success(bytes))
+        val image = didFinishPickingMediaWithInfo.getValue(
+            UIImagePickerControllerEditedImage
+        ) as? UIImage ?: didFinishPickingMediaWithInfo.getValue(
+            UIImagePickerControllerOriginalImage
+        ) as? UIImage
+
+        image?.let {
+            val uiImagePNGRepresentation = UIImageJPEGRepresentation(image, 1.0)
+            uiImagePNGRepresentation?.let {
+                val bytes = ByteArray(uiImagePNGRepresentation.length.toInt())
+                memcpy(
+                    bytes.refTo(0),
+                    uiImagePNGRepresentation.bytes,
+                    uiImagePNGRepresentation.length
+                )
+                onPictureTaken?.invoke(ApiResult.Success(bytes))
+            } ?: {
+                onPictureTaken?.invoke(ApiResult.Error(Exception()))
+            }
+            picker.dismissViewControllerAnimated(true, null)
         } ?: {
             onPictureTaken?.invoke(ApiResult.Error(Exception()))
         }
-        picker.dismissViewControllerAnimated(true, null)
     }
 
     override fun imagePickerControllerDidCancel(picker: UIImagePickerController) {

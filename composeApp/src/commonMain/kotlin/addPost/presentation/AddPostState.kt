@@ -14,12 +14,12 @@ data class AddPostState(
         data class TitleChanged(val title: String) : PartialState
         data class BodyChanged(val body: String) : PartialState
 
-        data class PictureAdded(val picture: ByteArray) : PartialState {
+        data class ResourceAdded(val picture: ByteArray) : PartialState {
             override fun equals(other: Any?): Boolean {
                 if (this === other) return true
                 if (other == null || this::class != other::class) return false
 
-                other as PictureAdded
+                other as ResourceAdded
 
                 return picture.contentEquals(other.picture)
             }

@@ -54,4 +54,4 @@ jobs:
           packageName: com.wheelmonkeys.InfoTraffic
           releaseFiles: composeApp/build/outputs/bundle/release/composeApp-release.aab
           track: internal
-          status: completed
+          status: draft

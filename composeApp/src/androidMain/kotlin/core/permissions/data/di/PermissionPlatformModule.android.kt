@@ -3,6 +3,7 @@ package core.permissions.data.di
 import core.permissions.camera.CameraPermissionServiceImpl
 import core.permissions.data.model.Permission
 import core.permissions.domain.PermissionsService
+import core.permissions.gallery.GalleryPermissionServiceImpl
 import core.permissions.location.LocationForegroundPermissionServiceImpl
 import core.permissions.location.LocationServicePermissionServiceImpl
 import org.koin.core.module.Module
@@ -26,6 +27,13 @@ internal actual val permissionPlatformModule: Module = module {
 
     single<PermissionsService>(named(Permission.CAMERA.name)) {
         CameraPermissionServiceImpl(
+            context = get(),
+            activity = inject()
+        )
+    }
+
+    single<PermissionsService>(named(Permission.GALLERY.name)) {
+        GalleryPermissionServiceImpl(
             context = get(),
             activity = inject()
         )

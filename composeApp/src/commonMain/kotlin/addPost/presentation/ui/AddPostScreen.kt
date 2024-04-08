@@ -88,7 +88,7 @@ fun AddPostScreen(
     }
 
     LaunchedEffect(Unit) {
-        delay(100)
+        delay(250)
         focusRequester.requestFocus()
     }
 

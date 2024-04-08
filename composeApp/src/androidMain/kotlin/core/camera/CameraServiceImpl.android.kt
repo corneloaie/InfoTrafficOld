@@ -3,16 +3,11 @@ package core.camera
 import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.FileProvider
 import core.database.InfoTrafficFileProvider
-import io.github.aakira.napier.Napier
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
-import kotlinx.coroutines.flow.flowOn
 import pro.respawn.apiresult.ApiResult
-import java.io.File
 
 internal class CameraServiceImpl(
     private val context: Context,
@@ -38,7 +33,6 @@ internal class CameraServiceImpl(
                 trySend(ApiResult.Error(Exception()))
             }
         }
-
         activityResultLauncher.launch(uri)
 
         awaitClose { activityResultLauncher.unregister() }

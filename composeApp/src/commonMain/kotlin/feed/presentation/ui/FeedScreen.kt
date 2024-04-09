@@ -50,7 +50,7 @@ fun FeedScreen(feedViewModel: FeedViewModel, onAcceptIntent: (AppIntent) -> Unit
 
         PullToRefreshContainer(
             modifier = Modifier.padding(InfoTrafficTheme.dimensions.size11).align(Alignment.TopCenter)
-                .graphicsLayer(scaleFraction),
+                .graphicsLayer(scaleX = scaleFraction, scaleY = scaleFraction),
             state = pullToRefreshState
         )
     }

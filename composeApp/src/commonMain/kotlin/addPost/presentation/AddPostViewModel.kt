@@ -176,7 +176,7 @@ class AddPostViewModel(
     private fun onBodyTextChanged(body: String): Flow<PartialState> =
         flowOf(BodyChanged(body = body))
 
-    private fun sendPost(title: String, body: String, image: ByteArray): Flow<PartialState> =
+    private fun sendPost(title: String, body: String, image: ByteArray?): Flow<PartialState> =
         flow {
             emit(SendingPost)
             addPostRepository.addPost(AddPost(title = title, body = body, image = image))

@@ -3,7 +3,7 @@ package addPost.presentation
 data class AddPostState(
     val title: String = "",
     val body: String = "",
-    val picture: ByteArray = byteArrayOf(),
+    val picture: ByteArray? = null,
     val isLoading: Boolean = false,
     val isPostButtonEnabled: Boolean = false,
 ) {

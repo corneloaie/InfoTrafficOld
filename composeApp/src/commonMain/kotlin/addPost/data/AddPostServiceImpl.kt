@@ -48,7 +48,7 @@ class AddPostServiceImpl(
                             if(post.body.isNotEmpty()  && post.body.isNotBlank())  {
                                 append("description", post.body)
                             }
-                            if(post.image.isNotEmpty()) {
+                            post.image?.let {
                                 append("media", it, Headers.build {
                                     append(HttpHeaders.ContentType, "image/jpeg")
                                     append(HttpHeaders.ContentDisposition, "filename=image.png")

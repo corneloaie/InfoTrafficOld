@@ -1,7 +1,7 @@
 package addPost.presentation
 
 sealed interface AddPostIntent {
-    data class SendPost(val title: String, val body: String, val image: ByteArray) :
+    data class SendPost(val title: String, val body: String, val image: ByteArray?) :
         AddPostIntent {
         override fun equals(other: Any?): Boolean {
             if (this === other) return true
@@ -11,7 +11,10 @@ sealed interface AddPostIntent {
 
             if (title != other.title) return false
             if (body != other.body) return false
-            if (!image.contentEquals(other.image)) return false
+            if (image != null) {
+                if (other.image == null) return false
+                if (!image.contentEquals(other.image)) return false
+            } else if (other.image != null) return false
 
             return true
         }
@@ -19,9 +22,10 @@ sealed interface AddPostIntent {
         override fun hashCode(): Int {
             var result = title.hashCode()
             result = 31 * result + body.hashCode()
-            result = 31 * result + image.contentHashCode()
+            result = 31 * result + (image?.contentHashCode() ?: 0)
             return result
         }
+
     }
 
     data class TitleChanged(val title: String) : AddPostIntent

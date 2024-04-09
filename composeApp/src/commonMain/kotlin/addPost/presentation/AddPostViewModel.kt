@@ -17,10 +17,7 @@ import core.permissions.data.model.PermissionState
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
 import moe.tlaster.precompose.stateholder.SavedStateHolder
-import moe.tlaster.precompose.viewmodel.viewModelScope
 import pro.respawn.apiresult.onError
 import pro.respawn.apiresult.onSuccess
 
@@ -179,7 +176,7 @@ class AddPostViewModel(
     private fun onBodyTextChanged(body: String): Flow<PartialState> =
         flowOf(BodyChanged(body = body))
 
-    private fun sendPost(title: String, body: String?, image: ByteArray?): Flow<PartialState> =
+    private fun sendPost(title: String, body: String, image: ByteArray): Flow<PartialState> =
         flow {
             emit(SendingPost)
             addPostRepository.addPost(AddPost(title = title, body = body, image = image))

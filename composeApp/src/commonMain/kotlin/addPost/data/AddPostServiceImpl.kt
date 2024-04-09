@@ -45,10 +45,10 @@ class AddPostServiceImpl(
                     setBody(MultiPartFormDataContent(
                         formData {
                             append("name", post.title)
-                            post.body?.let {
+                            if(post.body.isNotEmpty()  && post.body.isNotBlank())  {
                                 append("description", post.body)
                             }
-                            post.image?.let {
+                            if(post.image.isNotEmpty()) {
                                 append("media", it, Headers.build {
                                     append(HttpHeaders.ContentType, "image/jpeg")
                                     append(HttpHeaders.ContentDisposition, "filename=image.png")

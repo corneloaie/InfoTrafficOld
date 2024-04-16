@@ -29,7 +29,7 @@ fun AddPostScreen(
 ) {
 
     val state by addPostViewModel.uiState.collectAsStateWithLifecycle()
-    val focusRequester = remember { FocusRequester() }
+    val titleFocusRequester = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
 
 
@@ -59,7 +59,7 @@ fun AddPostScreen(
             item {
                 AddPostTitle(
                     state = state,
-                    focusRequester = focusRequester,
+                    focusRequester = titleFocusRequester,
                     onAcceptIntent = addPostViewModel::acceptIntent,
                     modifier = Modifier.padding(end = InfoTrafficTheme.dimensions.size03)
                 )
@@ -83,13 +83,12 @@ fun AddPostScreen(
             modifier = Modifier.align(Alignment.BottomCenter).imePadding(),
             onAcceptIntent = addPostViewModel::acceptIntent,
             focusManager = focusManager,
-            focusRequester = focusRequester
         )
     }
 
     LaunchedEffect(Unit) {
         delay(250)
-        focusRequester.requestFocus()
+        titleFocusRequester.requestFocus()
     }
 
     if (state.isLoading) {

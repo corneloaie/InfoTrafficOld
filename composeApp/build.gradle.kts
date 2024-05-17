@@ -5,15 +5,21 @@ plugins {
     alias(libs.plugins.serialization)
     alias(libs.plugins.googleServices)
     alias(libs.plugins.firebase.crashlytics.plugin)
+    alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.allOpen)
 }
 
 kotlin {
     androidTarget {
-        compilations.all {
-            kotlinOptions {
-                jvmTarget = "17"
+        tasks
+            .withType<org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile>()
+            .configureEach {
+                compilerOptions {
+                    jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+                    languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_0
+                }
             }
-        }
     }
 
     listOf(
@@ -51,6 +57,15 @@ kotlin {
             implementation(libs.bundles.stately)
         }
 
+        commonTest.dependencies {
+            implementation(libs.bundles.kotlin.test)
+            implementation(libs.assertk)
+            implementation(libs.turbine)
+            implementation(libs.koin.test)
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.mockative)
+        }
+
         androidMain.dependencies {
             implementation(libs.ktor.client.android)
             implementation(libs.androidx.activity.compose)
@@ -63,6 +78,16 @@ kotlin {
             implementation(libs.ktor.client.ios)
         }
     }
+
+    task("testClasses")
+}
+
+dependencies {
+    configurations
+        .filter { it.name.startsWith("ksp") && it.name.contains("Test") }
+        .forEach {
+            add(it.name, libs.mockative.processor)
+        }
 }
 
 android {
@@ -101,12 +126,21 @@ android {
             signingConfig = signingConfigs.getByName("release")
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
     dependencies {
-        implementation(libs.android.play.integriry)
+        implementation(libs.android.play.integrity)
     }
 }
 
+val taskIsRunningTest = gradle.startParameter.taskNames
+    .any { it == "check" || it.startsWith("test") || it.contains("Test") }
+
+if (taskIsRunningTest) {
+    allOpen {
+        annotation("core.base.annotations.Mockable")
+    }
+}

@@ -24,17 +24,14 @@ internal class GalleryServiceImpl(
                 val result = context.contentResolver.openInputStream(uri)?.readBytes()
                 result?.let {
                     trySend(ApiResult.Success(result))
-                } ?: {
-                    trySend(ApiResult.Error(Exception()))
-                }
-            } ?: {
-                trySend(ApiResult.Error(Exception()))
-            }
+                } ?: trySend(ApiResult.Error(Exception()))
+            } ?: trySend(ApiResult.Error(Exception()))
         }
         activityResultLauncher.launch(PickVisualMediaRequest(mediaType = ActivityResultContracts.PickVisualMedia.ImageOnly))
 
         awaitClose { activityResultLauncher.unregister() }
     }
+
     companion object {
         private const val REGISTRY_KEY = "Launch Gallery Intent"
     }

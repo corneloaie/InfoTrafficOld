@@ -44,8 +44,7 @@ class SplashViewModel(
         emit(PartialState.Loading)
         val result = splashRepository.getToken()
         result.onSuccess {
-            it?.let { token ->
-                val jwt = token.extractJWT()
+            it?.let {
                 sendEffect(SplashEffect.NavigateToFeed)
             } ?: run {
                 sendEffect(SplashEffect.NavigateToLogin)
@@ -56,5 +55,4 @@ class SplashViewModel(
             emit(PartialState.Loaded)
         }
     }
-
 }

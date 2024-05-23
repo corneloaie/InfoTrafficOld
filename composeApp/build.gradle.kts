@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.ksp)
     alias(libs.plugins.allOpen)
+    alias(libs.plugins.mokkery)
 }
 
 kotlin {
@@ -63,7 +64,6 @@ kotlin {
             implementation(libs.turbine)
             implementation(libs.koin.test)
             implementation(libs.kotlinx.coroutines.test)
-            implementation(libs.mockative)
         }
 
         androidMain.dependencies {
@@ -80,14 +80,6 @@ kotlin {
     }
 
     task("testClasses")
-}
-
-dependencies {
-    configurations
-        .filter { it.name.startsWith("ksp") && it.name.contains("Test") }
-        .forEach {
-            add(it.name, libs.mockative.processor)
-        }
 }
 
 android {
@@ -133,14 +125,5 @@ android {
     }
     dependencies {
         implementation(libs.android.play.integrity)
-    }
-}
-
-val taskIsRunningTest = gradle.startParameter.taskNames
-    .any { it == "check" || it.startsWith("test") || it.contains("Test") }
-
-if (taskIsRunningTest) {
-    allOpen {
-        annotation("core.base.annotations.Mockable")
     }
 }

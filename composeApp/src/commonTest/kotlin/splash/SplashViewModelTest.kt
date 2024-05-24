@@ -1,16 +1,17 @@
 package splash
 
 import app.cash.turbine.test
-import dev.mokkery.answering.calls
 import dev.mokkery.answering.returns
 import dev.mokkery.everySuspend
 import dev.mokkery.mock
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.test.*
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
 import moe.tlaster.precompose.stateholder.SavedStateHolder
-import org.koin.test.KoinTest
 import pro.respawn.apiresult.ApiResult
 import splash.domain.SplashRepository
 import splash.presentation.SplashEffect
@@ -42,11 +43,7 @@ class SplashViewModelTest {
        everySuspend { repository.getToken() } returns ApiResult.Success("token")
 
 
-        val viewModel = SplashViewModel(
-            initialState = SplashState(),
-            savedStateHolder = SavedStateHolder("root", null),
-            splashRepository = repository
-        )
+        val viewModel = initViewModel()
 
         viewModel.acceptIntent(SplashIntent.DecideNavigation)
 
@@ -59,11 +56,7 @@ class SplashViewModelTest {
     fun `when getToken is null navigate to login`() = runTest {
         everySuspend { repository.getToken() } returns ApiResult.Success(null)
 
-        val viewModel = SplashViewModel(
-            initialState = SplashState(),
-            savedStateHolder = SavedStateHolder("root", null),
-            splashRepository = repository
-        )
+        val viewModel = initViewModel()
 
         viewModel.acceptIntent(SplashIntent.DecideNavigation)
 
@@ -75,15 +68,17 @@ class SplashViewModelTest {
     fun `when getToken fails navigate to login`() = runTest {
         everySuspend { repository.getToken() } returns ApiResult.Error(Exception())
 
-        val viewModel = SplashViewModel(
-            initialState = SplashState(),
-            savedStateHolder = SavedStateHolder("root", null),
-            splashRepository = repository
-        )
+        val viewModel = initViewModel()
 
         viewModel.acceptIntent(SplashIntent.DecideNavigation)
 
         val effect = viewModel.effect.first()
         assertEquals(SplashEffect.NavigateToLogin, effect)
     }
+
+    private fun initViewModel() = SplashViewModel(
+        initialState = SplashState(),
+        savedStateHolder = SavedStateHolder("root", null),
+        splashRepository = repository
+    )
 }

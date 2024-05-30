@@ -34,7 +34,7 @@ fun AppNavHost(
 ) {
     NavHost(
         navigator = navigator,
-        initialRoute = AppRoutes.Splash.value,
+        initialRoute = AppRoutes.Onboarding.value,
         modifier = Modifier.statusBarsPadding().navigationBarsPadding(),
         navTransition = NavTransition(
             createTransition = EnterTransition.None,

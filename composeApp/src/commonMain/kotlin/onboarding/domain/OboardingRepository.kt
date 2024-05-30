@@ -7,4 +7,5 @@ import pro.respawn.apiresult.ApiResult
 interface OnboardingRepository {
     suspend fun askLocationPermission(): Flow<ApiResult<Unit>>
     suspend fun checkLocationPermission(): ApiResult<PermissionState>
+    suspend fun askPushNotificationsPermission(): Flow<ApiResult<Unit>>
 }

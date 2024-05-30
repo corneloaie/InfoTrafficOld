@@ -27,9 +27,8 @@ class OnboardingViewModel(
             DenyLocationPermission -> exitOnboarding()
             RequestLocationPermission -> requestLocationPermission()
             DenyPushNotificationsPermission -> navigateToLocationOnboardingStep()
-            RequestPushNotificationsPermission -> navigateToLocationOnboardingStep()
+            RequestPushNotificationsPermission -> requestPushNotificationsPermission()
         }
-
 
     override fun reduceUiState(
         previousState: OnboardingState,
@@ -53,6 +52,17 @@ class OnboardingViewModel(
                 when (it) {
                     is ApiResult.Success -> sendEffect(OnboardingEffect.ExitOnboarding)
                     is ApiResult.Error -> sendEffect(OnboardingEffect.ExitOnboarding)
+                    is ApiResult.Loading -> {}
+                }
+            }
+    }
+
+    private fun requestPushNotificationsPermission(): Flow<PartialState> = flow {
+        onboardingRepository.askPushNotificationsPermission()
+            .collect {
+                when (it) {
+                    is ApiResult.Success -> sendEffect(NavigateToLocationOnboardingStep)
+                    is ApiResult.Error -> sendEffect(NavigateToLocationOnboardingStep)
                     is ApiResult.Loading -> {}
                 }
             }

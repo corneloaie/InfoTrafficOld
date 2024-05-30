@@ -3,6 +3,7 @@ package onboarding.data
 import core.permissions.data.model.Permission
 import core.permissions.data.model.PermissionState
 import core.permissions.domain.PermissionsRepository
+import kotlinx.coroutines.flow.Flow
 import onboarding.domain.OnboardingRepository
 import pro.respawn.apiresult.ApiResult
 
@@ -15,4 +16,7 @@ class OnboardingRepositoryImpl(
 
     override suspend fun checkLocationPermission(): ApiResult<PermissionState> =
         permissionsRepository.checkPermission(Permission.LOCATION_FOREGROUND)
+
+    override suspend fun askPushNotificationsPermission(): Flow<ApiResult<Unit>> =
+        permissionsRepository.askPermission(Permission.PUSH_NOTIFICATIONS)
 }

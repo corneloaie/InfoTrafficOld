@@ -22,8 +22,6 @@ internal expect val permissionPlatformModule: Module
  * A Koin module that includes the platform-specific module and provides the PermissionsRepository.
  */
 val permissionsModule: Module = module {
-    includes(permissionPlatformModule)
-
     /**
      * Provides a single instance of PermissionsRepositoryImpl whenever PermissionsRepository is required.
      */

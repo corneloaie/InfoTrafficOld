@@ -35,7 +35,6 @@ internal class GalleryPermissionServiceImpl(
     override fun getPermissionState(): PermissionState =
         checkPermissions(context, activity, galleryPermissions)
 
-    @OptIn(ExperimentalResourceApi::class)
     override suspend fun askPermission(): Flow<ApiResult<Unit>> = callbackFlow {
         send(ApiResult.Loading)
         val errorMessage = getString(Res.string.permission_denied_error)

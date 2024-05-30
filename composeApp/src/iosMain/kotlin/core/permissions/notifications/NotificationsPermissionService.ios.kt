@@ -3,6 +3,7 @@ package core.permissions.notifications
 import core.permissions.data.model.PermissionState
 import core.permissions.domain.PermissionsService
 import core.permissions.util.openAppSettingsPage
+import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import platform.UserNotifications.UNAuthorizationOptionAlert
@@ -41,6 +42,7 @@ internal class NotificationsPermissionServiceImpl : PermissionsService {
                 trySend(ApiResult.Error(Exception("Notification permission denied")))
             }
         }
+        awaitClose { /* Do nothing */ }
     }
 
     override fun openSettingPage() {

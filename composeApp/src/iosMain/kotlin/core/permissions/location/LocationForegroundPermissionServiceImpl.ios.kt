@@ -3,6 +3,7 @@ package core.permissions.location
 import core.permissions.data.model.PermissionState
 import core.permissions.domain.PermissionsService
 import core.permissions.util.openAppSettingsPage
+import io.github.aakira.napier.Napier
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.channels.trySendBlocking
 import kotlinx.coroutines.flow.Flow
@@ -25,11 +26,10 @@ internal class LocationForegroundPermissionServiceImpl : PermissionsService {
     override fun getPermissionState(): PermissionState =
         when (locationManager.authorizationStatus()) {
             kCLAuthorizationStatusAuthorizedAlways,
-            kCLAuthorizationStatusAuthorizedWhenInUse,
-            kCLAuthorizationStatusRestricted -> PermissionState.GRANTED
+            kCLAuthorizationStatusAuthorizedWhenInUse -> PermissionState.GRANTED
 
             kCLAuthorizationStatusNotDetermined -> PermissionState.NOT_DETERMINED
-            kCLAuthorizationStatusDenied -> PermissionState.DENIED
+            kCLAuthorizationStatusDenied, kCLAuthorizationStatusRestricted -> PermissionState.DENIED
             else -> PermissionState.NOT_DETERMINED
         }
 
@@ -56,12 +56,16 @@ private class LocationPermissionDelegate : NSObject(), CLLocationManagerDelegate
 
     override fun locationManagerDidChangeAuthorization(manager: CLLocationManager) {
         when (manager.authorizationStatus) {
-            4 -> {
+            kCLAuthorizationStatusAuthorizedAlways,
+            kCLAuthorizationStatusAuthorizedWhenInUse -> {
                 onLocationPermissionChanged?.invoke(ApiResult.Success(Unit))
             }
 
+            kCLAuthorizationStatusNotDetermined -> {
+                /* Do nothing */
+            }
+
             else -> {
-                // TODO change with localized string
                 onLocationPermissionChanged?.invoke(ApiResult.Error(Exception("Location permission denied")))
             }
         }

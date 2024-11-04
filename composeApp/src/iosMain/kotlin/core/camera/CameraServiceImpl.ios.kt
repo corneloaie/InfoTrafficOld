@@ -23,7 +23,7 @@ class CameraServiceImpl : CameraService {
     private val imagePicker = UIImagePickerController()
     private val cameraDelegate = CameraDelegate()
     override suspend fun takePhoto(): Flow<ApiResult<ByteArray>> = callbackFlow {
-        send(ApiResult.Loading)
+        send(ApiResult.Loading())
 
         imagePicker.setSourceType(UIImagePickerControllerSourceType.UIImagePickerControllerSourceTypeCamera)
         imagePicker.setAllowsEditing(true)
@@ -40,9 +40,10 @@ class CameraServiceImpl : CameraService {
     }
 }
 
-private class CameraDelegate : NSObject(), UIImagePickerControllerDelegateProtocol, UINavigationControllerDelegateProtocol {
+private class CameraDelegate : NSObject(), UIImagePickerControllerDelegateProtocol,
+    UINavigationControllerDelegateProtocol {
 
-    var onPictureTaken:((ApiResult<ByteArray>) -> Unit)? = null
+    var onPictureTaken: ((ApiResult<ByteArray>) -> Unit)? = null
 
     @OptIn(ExperimentalForeignApi::class)
     override fun imagePickerController(

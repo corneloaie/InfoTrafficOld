@@ -32,7 +32,7 @@ internal class NotificationsPermissionServiceImpl : PermissionsService {
 
 
     override suspend fun askPermission(): Flow<ApiResult<Unit>> = callbackFlow {
-        send(ApiResult.Loading)
+        send(ApiResult.Loading())
         notificationCenter.requestAuthorizationWithOptions(
             UNAuthorizationOptionAlert or UNAuthorizationOptionBadge or UNAuthorizationOptionSound
         ) { granted, error ->

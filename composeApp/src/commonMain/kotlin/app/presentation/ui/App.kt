@@ -7,17 +7,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.presentation.AppIntent
 import app.presentation.AppViewModel
 import core.presentation.theme.InfoTrafficTheme
 import infotraffic.composeapp.generated.resources.Res
 import infotraffic.composeapp.generated.resources.add_post
 import moe.tlaster.precompose.PreComposeApp
-import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
-import moe.tlaster.precompose.koin.koinViewModel
 import moe.tlaster.precompose.navigation.rememberNavigator
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.KoinContext
+import org.koin.compose.viewmodel.koinViewModel
 
 /**
  * The `App` function is the main composable within the application.
@@ -37,46 +37,47 @@ import org.jetbrains.compose.resources.stringResource
  * Note: Optimization features such as 'remember' and 'collectAsStateWithLifecycle' are used throughout,
  * significantly improving performance for the application.
  */
-@OptIn(ExperimentalResourceApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun App() {
-    PreComposeApp {
-        InfoTrafficTheme {
-            val snackbarHostState = remember { SnackbarHostState() }
-            val navigator = rememberNavigator()
-            val appViewModel = koinViewModel(vmClass = AppViewModel::class)
-            val state by appViewModel.uiState.collectAsStateWithLifecycle()
+    KoinContext {
+        PreComposeApp {
+            InfoTrafficTheme {
+                val snackbarHostState = remember { SnackbarHostState() }
+                val navigator = rememberNavigator()
+                val appViewModel = koinViewModel<AppViewModel>()
+                val state by appViewModel.uiState.collectAsStateWithLifecycle()
 
-            AppEffect(
-                appViewModel = appViewModel,
-                snackbarHostState = snackbarHostState,
-                navigator = navigator
-            )
+                AppEffect(
+                    appViewModel = appViewModel,
+                    snackbarHostState = snackbarHostState,
+                    navigator = navigator
+                )
 
-            val currentEntry = navigator.currentEntry.collectAsState(null)
-            val currentRoute = currentEntry.value?.route?.route ?: ""
+                val currentEntry = navigator.currentEntry.collectAsState(null)
+                val currentRoute = currentEntry.value?.route?.route ?: ""
 
-            Scaffold(
-                snackbarHost = { SnackbarHost(snackbarHostState) },
-                bottomBar = {
-                    if (state.showBottomNavigation) {
-                        AppBottomBar(currentRoute, navigator)
-                    }
-                },
-                floatingActionButton = {
-                    if (state.showFloatingActionButton) {
-                        FloatingActionButton(onClick = {
-                            appViewModel.acceptIntent(AppIntent.ShowAddEventBottomSheet(true))
-                        }) {
-                            Icon(
-                                imageVector = Icons.Rounded.Add,
-                                contentDescription = stringResource(Res.string.add_post)
-                            )
+                Scaffold(
+                    snackbarHost = { SnackbarHost(snackbarHostState) },
+                    bottomBar = {
+                        if (state.showBottomNavigation) {
+                            AppBottomBar(currentRoute, navigator)
+                        }
+                    },
+                    floatingActionButton = {
+                        if (state.showFloatingActionButton) {
+                            FloatingActionButton(onClick = {
+                                appViewModel.acceptIntent(AppIntent.ShowAddEventBottomSheet(true))
+                            }) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Add,
+                                    contentDescription = stringResource(Res.string.add_post)
+                                )
+                            }
                         }
                     }
+                ) {
+                    AppNavHost(navigator, appViewModel)
                 }
-            ) {
-                AppNavHost(navigator, appViewModel)
             }
         }
     }

@@ -1,24 +1,26 @@
 package feed.presentation
 
+import androidx.lifecycle.SavedStateHandle
 import core.base.BaseViewModel
 import feed.domain.FeedRepository
 import feed.domain.model.Post
 import feed.presentation.FeedState.PartialState
+import infotraffic.composeapp.generated.resources.Res
+import infotraffic.composeapp.generated.resources.feed_error
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import moe.tlaster.precompose.stateholder.SavedStateHolder
+import kotlinx.serialization.serializer
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.getString
 import pro.respawn.apiresult.onError
 import pro.respawn.apiresult.onSuccess
-import infotraffic.composeapp.generated.resources.Res
-import infotraffic.composeapp.generated.resources.feed_error
 
 class FeedViewModel(
     initialState: FeedState,
-    savedStateHolder: SavedStateHolder,
     private val feedRepository: FeedRepository
-) : BaseViewModel<FeedState, PartialState, FeedIntent, FeedEffect>(initialState, savedStateHolder) {
+) : BaseViewModel<FeedState, PartialState, FeedIntent, FeedEffect>(
+    initialState,
+) {
 
     init {
         acceptIntent(FeedIntent.GetFeed)

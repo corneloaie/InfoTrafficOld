@@ -1,5 +1,8 @@
 package login.presentation
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class LoginState(
     val username: String = "",
     val password: String = "",

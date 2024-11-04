@@ -17,7 +17,6 @@ import platform.CoreLocation.kCLAuthorizationStatusNotDetermined
 import platform.CoreLocation.kCLAuthorizationStatusRestricted
 import platform.darwin.NSObject
 import pro.respawn.apiresult.ApiResult
-import pro.respawn.apiresult.ApiResult.Loading
 
 internal class LocationForegroundPermissionServiceImpl : PermissionsService {
     private val locationManager = CLLocationManager()
@@ -35,7 +34,7 @@ internal class LocationForegroundPermissionServiceImpl : PermissionsService {
 
 
     override suspend fun askPermission(): Flow<ApiResult<Unit>> = callbackFlow {
-        send(Loading)
+        send(ApiResult.Loading())
         locationManager.requestWhenInUseAuthorization()
         delegate.onLocationPermissionChanged = { result ->
             trySend(result)

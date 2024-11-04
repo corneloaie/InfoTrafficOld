@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidApplication)
@@ -48,14 +50,15 @@ kotlin {
             implementation(libs.bundles.ktor)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.apiresult)
-            implementation(libs.koin.core)
+            implementation(libs.bundles.koin)
             implementation(libs.androidx.data.store.core)
             implementation(libs.logging)
-            implementation(libs.bundles.precompose)
+            implementation(libs.precompose.core)
             implementation(libs.datetime)
             implementation(libs.bundles.coil)
             implementation(libs.kmpnotifier)
             implementation(libs.bundles.stately)
+            implementation(libs.lifecycle.viewmodel.compose)
         }
 
         commonTest.dependencies {

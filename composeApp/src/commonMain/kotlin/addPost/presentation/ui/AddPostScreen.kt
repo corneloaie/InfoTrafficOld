@@ -16,11 +16,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.presentation.AppIntent
 import core.presentation.composables.InfoTrafficProgressIndicator
 import core.presentation.theme.InfoTrafficTheme
 import kotlinx.coroutines.delay
-import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
 @Composable
 fun AddPostScreen(
@@ -38,7 +38,7 @@ fun AddPostScreen(
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
-        LazyColumn (
+        LazyColumn(
             modifier = Modifier.fillMaxSize().imePadding()
                 .padding(bottom = InfoTrafficTheme.dimensions.size07),
             verticalArrangement = Arrangement.Top,

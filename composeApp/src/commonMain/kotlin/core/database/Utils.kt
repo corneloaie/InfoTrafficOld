@@ -21,7 +21,8 @@ import kotlin.io.encoding.ExperimentalEncodingApi
  */
 @OptIn(ExperimentalEncodingApi::class)
 fun String.extractJWT(): JWT {
-    val decodedPayload = Base64.decode(split(".")[1]).commonToUtf8String()
+    val decodedPayload =
+        Base64.withPadding(Base64.PaddingOption.ABSENT_OPTIONAL).decode(split(".")[1]).commonToUtf8String()
     val jwt = Json.decodeFromString<JWT>(decodedPayload)
     return jwt
 }

@@ -9,10 +9,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.domain.AppRoutes
 import app.presentation.AppIntent
 import core.presentation.theme.montserratFontFamily
-import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 import splash.presentation.SplashEffect
 import splash.presentation.SplashViewModel
 

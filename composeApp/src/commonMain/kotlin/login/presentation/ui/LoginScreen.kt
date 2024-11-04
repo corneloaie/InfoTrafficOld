@@ -13,13 +13,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.presentation.AppIntent
 import core.presentation.composables.InfoTrafficProgressIndicator
 import core.presentation.theme.InfoTrafficTheme
@@ -28,8 +28,6 @@ import core.presentation.util.FillSpaceWithMinSize
 import infotraffic.composeapp.generated.resources.*
 import login.presentation.LoginIntent
 import login.presentation.LoginViewModel
-import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -75,7 +73,6 @@ fun LoginScreen(loginViewModel: LoginViewModel, onAcceptIntent: (AppIntent) -> U
     }
 }
 
-@OptIn(ExperimentalResourceApi::class)
 @Composable
 fun Header(modifier: Modifier = Modifier) {
     Column(modifier = modifier) {
@@ -98,7 +95,6 @@ fun Header(modifier: Modifier = Modifier) {
 }
 
 
-@OptIn(ExperimentalResourceApi::class)
 @Composable
 fun Credentials(
     modifier: Modifier = Modifier,
@@ -150,7 +146,6 @@ fun Credentials(
 
 }
 
-@OptIn(ExperimentalResourceApi::class)
 @Composable
 fun AccountControls(modifier: Modifier = Modifier, onIntent: (LoginIntent) -> Unit) {
     Row(
@@ -174,7 +169,6 @@ fun AccountControls(modifier: Modifier = Modifier, onIntent: (LoginIntent) -> Un
     }
 }
 
-@OptIn(ExperimentalResourceApi::class)
 @Composable
 fun LoginButton(
     modifier: Modifier = Modifier,

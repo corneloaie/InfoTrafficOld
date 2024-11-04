@@ -11,8 +11,8 @@ import core.permissions.data.di.permissionPlatformModule
 import core.permissions.data.di.permissionsModule
 import feed.data.di.feedModule
 import login.data.di.loginModule
-import moe.tlaster.precompose.stateholder.SavedStateHolder
 import onboarding.data.di.onboardingModule
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import splash.data.di.splashModule
 
@@ -58,7 +58,6 @@ val featuresModules = listOf(
  */
 val appModule = module {
     includes(featuresModules)
-    factory { AppViewModel(get(), get()) }
+    viewModelOf(::AppViewModel)
     single { AppState() }
-    single { SavedStateHolder("root", null) }
 }

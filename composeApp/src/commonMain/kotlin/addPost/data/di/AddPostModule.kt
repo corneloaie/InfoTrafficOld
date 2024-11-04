@@ -6,6 +6,7 @@ import addPost.domain.AddPostRepository
 import addPost.domain.AddPostService
 import addPost.presentation.AddPostState
 import addPost.presentation.AddPostViewModel
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
 /**
@@ -21,6 +22,6 @@ import org.koin.dsl.module
 val addPostModule = module {
     factory<AddPostRepository> { AddPostRepositoryImpl(get(), get(), get(), get()) }
     factory<AddPostService> { AddPostServiceImpl(get(), get()) }
-    factory { AddPostViewModel(get(), get(), get()) }
+    viewModelOf(::AddPostViewModel)
     factory { AddPostState() }
 }

@@ -1,28 +1,24 @@
 package feed.presentation.ui
 
-import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.pulltorefresh.PullToRefreshContainer
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.presentation.AppIntent
-import core.presentation.composables.InfoTrafficProgressIndicator
 import core.presentation.theme.InfoTrafficTheme
 import feed.domain.model.Post
 import feed.presentation.FeedIntent
 import feed.presentation.FeedIntent.GetFeed
 import feed.presentation.FeedViewModel
-import moe.tlaster.precompose.flow.collectAsStateWithLifecycle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -32,12 +28,25 @@ fun FeedScreen(feedViewModel: FeedViewModel, onAcceptIntent: (AppIntent) -> Unit
 
     FeedEffectComposable(feedViewModel = feedViewModel, onAcceptIntent = onAcceptIntent)
 
-    Box(Modifier.nestedScroll(pullToRefreshState.nestedScrollConnection)) {
+    PullToRefreshBox(
+        isRefreshing = state.isLoading,
+        state = pullToRefreshState,
+        onRefresh = {
+            feedViewModel.acceptIntent(GetFeed)
+        },
+        indicator = {
+            PullToRefreshDefaults.Indicator(
+                state = pullToRefreshState,
+                isRefreshing = state.isLoading,
+                modifier = Modifier.align(Alignment.TopCenter),
+
+                )
+        }
+    ) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(InfoTrafficTheme.dimensions.size05)
         ) {
-            pullToRefreshState.endRefresh()
             itemsIndexed(state.feed) { index, post ->
                 PostItem(post = post, onIntent = feedViewModel::acceptIntent)
                 if (index < state.feed.lastIndex) {
@@ -45,22 +54,6 @@ fun FeedScreen(feedViewModel: FeedViewModel, onAcceptIntent: (AppIntent) -> Unit
                 }
             }
         }
-        val scaleFraction = if (pullToRefreshState.isRefreshing) 1f else
-            LinearOutSlowInEasing.transform(pullToRefreshState.progress).coerceIn(0f, 1f)
-
-        PullToRefreshContainer(
-            modifier = Modifier.padding(InfoTrafficTheme.dimensions.size11).align(Alignment.TopCenter)
-                .graphicsLayer(scaleX = scaleFraction, scaleY = scaleFraction),
-            state = pullToRefreshState
-        )
-    }
-
-    if (pullToRefreshState.isRefreshing) {
-        feedViewModel.acceptIntent(GetFeed)
-    }
-
-    if (state.isLoading) {
-        InfoTrafficProgressIndicator()
     }
 }
 

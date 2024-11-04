@@ -14,7 +14,7 @@ internal class GalleryServiceImpl(
     private val activity: Lazy<ComponentActivity>,
 ) : GalleryService {
     override suspend fun selectImage(): Flow<ApiResult<ByteArray>> = callbackFlow {
-        send(ApiResult.Loading)
+        send(ApiResult.Loading())
 
         val activityResultLauncher = activity.value.activityResultRegistry.register(
             REGISTRY_KEY,

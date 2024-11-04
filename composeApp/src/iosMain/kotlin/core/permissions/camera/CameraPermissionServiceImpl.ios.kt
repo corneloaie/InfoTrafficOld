@@ -20,7 +20,7 @@ internal class CameraPermissionServiceImpl : PermissionsService {
 
 
     override suspend fun askPermission(): Flow<ApiResult<Unit>> = callbackFlow {
-        send(ApiResult.Loading)
+        send(ApiResult.Loading())
         AVCaptureDevice.requestAccessForMediaType(AVMediaTypeVideo) { isGranted ->
             if (isGranted) {
                 trySend(ApiResult.Success(Unit))

@@ -1,6 +1,6 @@
 package app.presentation
 
-import app.domain.AppRoutes
+import androidx.lifecycle.SavedStateHandle
 import app.presentation.AppEffect.*
 import app.presentation.AppState.PartialState
 import com.mmk.kmpnotifier.notification.NotifierManager
@@ -9,7 +9,7 @@ import io.github.aakira.napier.Napier
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
-import moe.tlaster.precompose.stateholder.SavedStateHolder
+
 
 /**
  * `AppViewModel` is a class that acts as a ViewModel in the Model-View-ViewModel architecture (MVVM). It inherits from the
@@ -23,9 +23,12 @@ import moe.tlaster.precompose.stateholder.SavedStateHolder
  *
  * Upon initialization, `AppViewModel` adds an anonymous listener to the `NotifierManager`.
  */
-class AppViewModel(initialState: AppState, savedStateHolder: SavedStateHolder) :
-    BaseViewModel<AppState, PartialState, AppIntent, AppEffect>(initialState, savedStateHolder) {
-
+class AppViewModel(
+    initialState: AppState,
+) :
+    BaseViewModel<AppState, PartialState, AppIntent, AppEffect>(
+        initialState,
+    ) {
 
     init {
         NotifierManager.addListener(object : NotifierManager.Listener {

@@ -6,6 +6,7 @@ import login.domain.LoginRepository
 import login.domain.LoginService
 import login.presentation.LoginState
 import login.presentation.LoginViewModel
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
 /**
@@ -25,6 +26,6 @@ import org.koin.dsl.module
 val loginModule = module {
     factory<LoginService> { LoginServiceImpl(get()) }
     factory<LoginRepository> { LoginRepositoryImpl(get(), get()) }
-    factory { LoginViewModel(get(), get(), get()) }
+    viewModelOf(::LoginViewModel)
     factory { LoginState() }
 }

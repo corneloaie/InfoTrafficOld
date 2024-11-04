@@ -1,5 +1,8 @@
 package splash.presentation
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class SplashState(
     val isLoading: Boolean = false,
 ) {

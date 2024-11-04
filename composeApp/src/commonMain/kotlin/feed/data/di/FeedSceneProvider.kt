@@ -4,8 +4,8 @@ import app.domain.AppRoutes
 import app.presentation.AppIntent
 import feed.presentation.FeedViewModel
 import feed.presentation.ui.FeedScreen
-import moe.tlaster.precompose.koin.koinViewModel
 import moe.tlaster.precompose.navigation.RouteBuilder
+import org.koin.compose.viewmodel.koinViewModel
 
 /**
  * This function `provideFeedScene` extends the `RouteBuilder` class to configure a scene dedicated
@@ -29,7 +29,7 @@ fun RouteBuilder.provideFeedScene(onAcceptIntent: (AppIntent) -> Unit) {
                 true
             )
         )
-        val feedViewModel = koinViewModel(vmClass = FeedViewModel::class)
+        val feedViewModel = koinViewModel<FeedViewModel>()
         FeedScreen(feedViewModel) { appIntent ->
             onAcceptIntent(appIntent)
         }

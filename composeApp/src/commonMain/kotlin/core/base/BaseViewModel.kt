@@ -1,23 +1,13 @@
 package core.base
 
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.flatMapConcat
-import kotlinx.coroutines.flow.flatMapMerge
-import kotlinx.coroutines.flow.onStart
-import kotlinx.coroutines.flow.receiveAsFlow
-import kotlinx.coroutines.flow.scan
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
-import moe.tlaster.precompose.stateholder.SavedStateHolder
-import moe.tlaster.precompose.viewmodel.ViewModel
-import moe.tlaster.precompose.viewmodel.viewModelScope
 
 // Constant value representing a key used for managing UI state persisting. Specifically used to consume and register relevant UI state
 // in the SavedStateHolder within the BaseViewModel class. This key ensures that the UI state is restored correctly when it's consumed
@@ -30,7 +20,7 @@ private const val SAVED_UI_STATE_KEY = "savedUiStateKey"
  * This class extends from ViewModel of the moe.tlaster.precompose package.
  *
  * @param initialState is the initial state of the View.
- * @param savedStateHolder is used to manage persisting view state. It provides a way to consume restorable state and
+ * @param savedStateHandle is used to manage persisting view state. It provides a way to consume restorable state and
  *                         register a state provider.
  *
  * The model manages multiple flows:
@@ -50,16 +40,12 @@ private const val SAVED_UI_STATE_KEY = "savedUiStateKey"
  * - reduceUiState(UI_STATE, PARTIAL_UI_STATE): This function takes a previous UI_STATE and a PARTIAL_UI_STATE, processes them and returns an updated UI_STATE.
  */
 
-@Suppress("UNCHECKED_CAST")
-abstract class BaseViewModel<UI_STATE, PARTIAL_UI_STATE, INTENT, EFFECT>(
+abstract class BaseViewModel<UI_STATE : Any, PARTIAL_UI_STATE, INTENT, EFFECT>(
     initialState: UI_STATE,
-    savedStateHolder: SavedStateHolder,
 ) : ViewModel() {
 
-    private val mutableState = MutableStateFlow(
-        savedStateHolder.consumeRestored(SAVED_UI_STATE_KEY) as UI_STATE ?: initialState
-    )
-    val uiState: StateFlow<UI_STATE> = mutableState
+    private val _uiState: MutableStateFlow<UI_STATE> = MutableStateFlow(initialState)
+    val uiState: StateFlow<UI_STATE> = _uiState
 
     private val effectChannel = Channel<EFFECT>(Channel.CONFLATED)
     val effect = effectChannel.receiveAsFlow()
@@ -71,16 +57,12 @@ abstract class BaseViewModel<UI_STATE, PARTIAL_UI_STATE, INTENT, EFFECT>(
 
 
     init {
-        savedStateHolder.registerProvider(SAVED_UI_STATE_KEY) {
-            mutableState.value
-        }
-
         viewModelScope.launch {
             userIntents()
-                .scan(initial = mutableState.value, operation = ::reduceUiState)
+                .scan(initial = uiState.value, operation = ::reduceUiState)
                 .catch { cause -> Napier.e(cause.message ?: "", cause) }
                 .collect {
-                    mutableState.value = it
+                    _uiState.emit(it)
                 }
         }
     }

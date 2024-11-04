@@ -22,7 +22,7 @@ class GalleryServiceImpl : GalleryService {
     private val imagePicker = UIImagePickerController()
     private val galleryDelegate = GalleryDelegate()
     override suspend fun selectImage(): Flow<ApiResult<ByteArray>> = callbackFlow {
-        send(ApiResult.Loading)
+        send(ApiResult.Loading())
 
         imagePicker.setSourceType(UIImagePickerControllerSourceType.UIImagePickerControllerSourceTypePhotoLibrary)
         imagePicker.setAllowsEditing(true)

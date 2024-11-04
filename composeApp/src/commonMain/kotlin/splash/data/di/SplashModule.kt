@@ -1,5 +1,6 @@
 package splash.data.di
 
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import splash.data.SplashRepositoryImpl
 import splash.domain.SplashRepository
@@ -8,6 +9,6 @@ import splash.presentation.SplashViewModel
 
 val splashModule = module {
     factory<SplashRepository> { SplashRepositoryImpl(get()) }
-    factory { SplashViewModel(get(), get(), get()) }
+    viewModelOf(::SplashViewModel)
     factory { SplashState() }
 }

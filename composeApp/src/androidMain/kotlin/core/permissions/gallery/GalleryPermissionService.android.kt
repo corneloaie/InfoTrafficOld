@@ -16,7 +16,6 @@ import infotraffic.composeapp.generated.resources.permission_denied_error
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.getString
 import pro.respawn.apiresult.ApiResult
 
@@ -24,6 +23,7 @@ private val galleryPermissions: List<String> = when {
     Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> listOf(
         Manifest.permission.READ_MEDIA_IMAGES
     )
+
     else -> listOf(Manifest.permission.READ_EXTERNAL_STORAGE)
 }
 
@@ -36,7 +36,7 @@ internal class GalleryPermissionServiceImpl(
         checkPermissions(context, activity, galleryPermissions)
 
     override suspend fun askPermission(): Flow<ApiResult<Unit>> = callbackFlow {
-        send(ApiResult.Loading)
+        send(ApiResult.Loading())
         val errorMessage = getString(Res.string.permission_denied_error)
         val activityResultLauncher = activity.value.activityResultRegistry.register(
             REGISTRY_KEY,

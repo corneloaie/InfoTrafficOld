@@ -1,28 +1,27 @@
 package login.presentation
 
+import androidx.lifecycle.SavedStateHandle
 import core.base.BaseViewModel
-import login.domain.LoginRepository
-import login.domain.model.UserCredentials
+import infotraffic.composeapp.generated.resources.Res
+import infotraffic.composeapp.generated.resources.general_error
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.serialization.serializer
+import login.domain.LoginRepository
+import login.domain.model.UserCredentials
 import login.presentation.LoginState.PartialState
-import moe.tlaster.precompose.stateholder.SavedStateHolder
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.getString
 import pro.respawn.apiresult.onError
 import pro.respawn.apiresult.onSuccess
-import infotraffic.composeapp.generated.resources.Res
-import infotraffic.composeapp.generated.resources.general_error
 
 class LoginViewModel(
     initialState: LoginState,
-    savedStateHolder: SavedStateHolder,
     private val loginRepository: LoginRepository
 ) : BaseViewModel<LoginState, PartialState, LoginIntent, LoginEffect>(
     initialState,
-    savedStateHolder
 ) {
     override fun mapIntents(intent: LoginIntent): Flow<PartialState> =
         when (intent) {

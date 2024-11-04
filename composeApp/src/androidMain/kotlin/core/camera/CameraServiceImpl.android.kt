@@ -14,7 +14,7 @@ internal class CameraServiceImpl(
     private val activity: Lazy<ComponentActivity>,
 ) : CameraService {
     override suspend fun takePhoto(): Flow<ApiResult<ByteArray>> = callbackFlow {
-        send(ApiResult.Loading)
+        send(ApiResult.Loading())
 
         val uri = InfoTrafficFileProvider.getUriForFile(context)
 

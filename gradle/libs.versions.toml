@@ -25,7 +25,7 @@ play_integrity = "1.4.0"
 assertk = "0.28.1"
 turbine = "1.1.0"
 ksp = "2.0.21-1.0.25"
-mokkery = "2.0.0"
+mokkery = "2.4.0"
 lifecycle-viewmodel-compose = "2.8.3"
 
 [libraries]

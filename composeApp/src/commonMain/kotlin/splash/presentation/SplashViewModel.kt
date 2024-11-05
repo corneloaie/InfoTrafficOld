@@ -1,11 +1,8 @@
 package splash.presentation
 
 import core.base.BaseViewModel
-import core.database.extractJWT
-import io.github.aakira.napier.Napier
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import moe.tlaster.precompose.stateholder.SavedStateHolder
 import pro.respawn.apiresult.onError
 import pro.respawn.apiresult.onSuccess
 import splash.domain.SplashRepository
@@ -13,11 +10,9 @@ import splash.presentation.SplashState.PartialState
 
 class SplashViewModel(
     initialState: SplashState,
-    savedStateHolder: SavedStateHolder,
-    private val splashRepository: SplashRepository
+    private val splashRepository: SplashRepository,
 ) : BaseViewModel<SplashState, PartialState, SplashIntent, SplashEffect>(
     initialState,
-    savedStateHolder
 ) {
 
     init {
@@ -44,8 +39,7 @@ class SplashViewModel(
         emit(PartialState.Loading)
         val result = splashRepository.getToken()
         result.onSuccess {
-            it?.let { token ->
-                val jwt = token.extractJWT()
+            it?.let {
                 sendEffect(SplashEffect.NavigateToFeed)
             } ?: run {
                 sendEffect(SplashEffect.NavigateToLogin)
@@ -56,5 +50,4 @@ class SplashViewModel(
             emit(PartialState.Loaded)
         }
     }
-
 }

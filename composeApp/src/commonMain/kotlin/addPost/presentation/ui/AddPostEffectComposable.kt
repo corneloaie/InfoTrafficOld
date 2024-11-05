@@ -34,15 +34,17 @@ fun AddPostEffectComposable(
                 }
 
                 AddPostEffect.Success -> {
-                    onAcceptIntent(
-                        AppIntent.ShowAddEventBottomSheet(value = false)
-                    )
+                    //TODO extract string
                     onAcceptIntent(
                         AppIntent.ShowSnackbar(
                             SnackbarUiModel(
                                 message = "Added post successfully",
                             )
                         )
+                    )
+
+                    onAcceptIntent(
+                        AppIntent.ShowAddEventBottomSheet(value = false)
                     )
                 }
             }

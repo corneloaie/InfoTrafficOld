@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidApplication)
@@ -5,15 +7,22 @@ plugins {
     alias(libs.plugins.serialization)
     alias(libs.plugins.googleServices)
     alias(libs.plugins.firebase.crashlytics.plugin)
+    alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.allOpen)
+    alias(libs.plugins.mokkery)
 }
 
 kotlin {
     androidTarget {
-        compilations.all {
-            kotlinOptions {
-                jvmTarget = "17"
+        tasks
+            .withType<org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile>()
+            .configureEach {
+                compilerOptions {
+                    jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+                    languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_0
+                }
             }
-        }
     }
 
     listOf(
@@ -41,14 +50,23 @@ kotlin {
             implementation(libs.bundles.ktor)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.apiresult)
-            implementation(libs.koin.core)
+            implementation(libs.bundles.koin)
             implementation(libs.androidx.data.store.core)
             implementation(libs.logging)
-            implementation(libs.bundles.precompose)
+            implementation(libs.precompose.core)
             implementation(libs.datetime)
             implementation(libs.bundles.coil)
             implementation(libs.kmpnotifier)
             implementation(libs.bundles.stately)
+            implementation(libs.lifecycle.viewmodel.compose)
+        }
+
+        commonTest.dependencies {
+            implementation(libs.bundles.kotlin.test)
+            implementation(libs.assertk)
+            implementation(libs.turbine)
+            implementation(libs.koin.test)
+            implementation(libs.kotlinx.coroutines.test)
         }
 
         androidMain.dependencies {
@@ -63,6 +81,8 @@ kotlin {
             implementation(libs.ktor.client.ios)
         }
     }
+
+    task("testClasses")
 }
 
 android {
@@ -101,12 +121,12 @@ android {
             signingConfig = signingConfigs.getByName("release")
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
     dependencies {
-        implementation(libs.android.play.integriry)
+        implementation(libs.android.play.integrity)
     }
 }
-

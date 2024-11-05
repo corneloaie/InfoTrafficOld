@@ -2,7 +2,7 @@ package addPost.domain.model
 
 data class AddPost(
     val title: String,
-    val body: String?,
+    val body: String,
     val image: ByteArray?
 ) {
     override fun equals(other: Any?): Boolean {
@@ -23,7 +23,7 @@ data class AddPost(
 
     override fun hashCode(): Int {
         var result = title.hashCode()
-        result = 31 * result + (body?.hashCode() ?: 0)
+        result = 31 * result + body.hashCode()
         result = 31 * result + (image?.contentHashCode() ?: 0)
         return result
     }

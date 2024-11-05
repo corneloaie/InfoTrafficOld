@@ -26,7 +26,6 @@ fun AddPostActionBar(
     modifier: Modifier = Modifier,
     onAcceptIntent: (AddPostIntent) -> Unit,
     focusManager: FocusManager,
-    focusRequester: FocusRequester,
 ) {
     val scope = rememberCoroutineScope()
 
@@ -37,7 +36,6 @@ fun AddPostActionBar(
         IconButton(
             onClick = {
                 focusManager.clearFocus()
-                focusRequester.freeFocus()
                 scope.launch {
                     delay(250)
                     onAcceptIntent(AddPostIntent.AccessGallery)
@@ -51,7 +49,6 @@ fun AddPostActionBar(
         IconButton(
             onClick = {
                 focusManager.clearFocus()
-                focusRequester.freeFocus()
                 scope.launch {
                     delay(250)
                     onAcceptIntent(AddPostIntent.AccessCamera)

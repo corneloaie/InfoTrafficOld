@@ -14,7 +14,7 @@ internal class GalleryServiceImpl(
     private val activity: Lazy<ComponentActivity>,
 ) : GalleryService {
     override suspend fun selectImage(): Flow<ApiResult<ByteArray>> = callbackFlow {
-        send(ApiResult.Loading)
+        send(ApiResult.Loading())
 
         val activityResultLauncher = activity.value.activityResultRegistry.register(
             REGISTRY_KEY,
@@ -24,17 +24,14 @@ internal class GalleryServiceImpl(
                 val result = context.contentResolver.openInputStream(uri)?.readBytes()
                 result?.let {
                     trySend(ApiResult.Success(result))
-                } ?: {
-                    trySend(ApiResult.Error(Exception()))
-                }
-            } ?: {
-                trySend(ApiResult.Error(Exception()))
-            }
+                } ?: trySend(ApiResult.Error(Exception()))
+            } ?: trySend(ApiResult.Error(Exception()))
         }
         activityResultLauncher.launch(PickVisualMediaRequest(mediaType = ActivityResultContracts.PickVisualMedia.ImageOnly))
 
         awaitClose { activityResultLauncher.unregister() }
     }
+
     companion object {
         private const val REGISTRY_KEY = "Launch Gallery Intent"
     }

@@ -6,6 +6,7 @@ import feed.domain.FeedRepository
 import feed.domain.FeedService
 import feed.presentation.FeedState
 import feed.presentation.FeedViewModel
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
 /**
@@ -26,6 +27,6 @@ import org.koin.dsl.module
 val feedModule = module {
     factory<FeedService> { FeedServiceImpl(get(), get()) }
     factory<FeedRepository> { FeedRepositoryImpl(get()) }
-    factory { FeedViewModel(get(), get(), get()) }
+    viewModelOf(::FeedViewModel)
     factory { FeedState() }
 }

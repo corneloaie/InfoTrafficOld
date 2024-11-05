@@ -7,9 +7,9 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import app.domain.AppRoutes
 import app.presentation.AppIntent
-import moe.tlaster.precompose.koin.koinViewModel
 import moe.tlaster.precompose.navigation.RouteBuilder
 import moe.tlaster.precompose.navigation.transition.NavTransition
+import org.koin.compose.viewmodel.koinViewModel
 
 fun RouteBuilder.provideAddPostScene(onAcceptIntent: (AppIntent) -> Unit) {
     scene(
@@ -30,7 +30,7 @@ fun RouteBuilder.provideAddPostScene(onAcceptIntent: (AppIntent) -> Unit) {
                 false
             )
         )
-        val addPostViewModel = koinViewModel(vmClass = AddPostViewModel::class)
+        val addPostViewModel = koinViewModel<AddPostViewModel>()
         AddPostScreen(addPostViewModel = addPostViewModel, onAcceptIntent = onAcceptIntent)
     }
 }

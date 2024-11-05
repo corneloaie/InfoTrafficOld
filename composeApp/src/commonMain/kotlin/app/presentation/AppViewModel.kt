@@ -1,15 +1,15 @@
 package app.presentation
 
-import app.domain.AppRoutes
 import app.presentation.AppEffect.*
 import app.presentation.AppState.PartialState
+import app.presentation.model.Action
 import com.mmk.kmpnotifier.notification.NotifierManager
 import core.base.BaseViewModel
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
-import moe.tlaster.precompose.stateholder.SavedStateHolder
+
 
 /**
  * `AppViewModel` is a class that acts as a ViewModel in the Model-View-ViewModel architecture (MVVM). It inherits from the
@@ -23,9 +23,12 @@ import moe.tlaster.precompose.stateholder.SavedStateHolder
  *
  * Upon initialization, `AppViewModel` adds an anonymous listener to the `NotifierManager`.
  */
-class AppViewModel(initialState: AppState, savedStateHolder: SavedStateHolder) :
-    BaseViewModel<AppState, PartialState, AppIntent, AppEffect>(initialState, savedStateHolder) {
-
+class AppViewModel(
+    initialState: AppState,
+) :
+    BaseViewModel<AppState, PartialState, AppIntent, AppEffect>(
+        initialState,
+    ) {
 
     init {
         NotifierManager.addListener(object : NotifierManager.Listener {
@@ -76,6 +79,23 @@ class AppViewModel(initialState: AppState, savedStateHolder: SavedStateHolder) :
             is AppIntent.ShowAddEventBottomSheet -> flow {
                 sendEffect(ShowAddPostBottomSheet(intent.value))
             }
+
+            is AppIntent.ShowBottomActionSheet -> flowOf(PartialState.ShowBottomActionSheet(intent.value))
+            is AppIntent.NavigationFromActionSheet -> flow {
+                emit(PartialState.ShowBottomActionSheet(false))
+                when (intent.value) {
+                    Action.POST -> {
+                        sendEffect(ShowAddPostBottomSheet(true))
+                    }
+
+                    Action.TRAFFIC_EVENT -> TODO()
+                    Action.REPORT_PARKING -> TODO()
+                    Action.REPORT_CAR_ISSUE -> TODO()
+                    Action.POLICE -> TODO()
+                    Action.CRASH -> TODO()
+                }
+
+            }
         }
 
     /**
@@ -108,6 +128,10 @@ class AppViewModel(initialState: AppState, savedStateHolder: SavedStateHolder) :
             is PartialState.ShowBottomNavigationAndFloatingAb -> previousState.copy(
                 showBottomNavigation = partialState.value,
                 showFloatingActionButton = partialState.value
+            )
+
+            is PartialState.ShowBottomActionSheet -> previousState.copy(
+                showBottomActionSheet = partialState.value
             )
         }
 }

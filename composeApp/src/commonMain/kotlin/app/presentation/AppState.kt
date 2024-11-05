@@ -1,5 +1,7 @@
 package app.presentation
 
+import kotlinx.serialization.Serializable
+
 /**
  * `AppState` is a data class in Kotlin, primarily used to denote the state of the application at any given time.
  *
@@ -12,15 +14,18 @@ package app.presentation
  * The sealed interface makes it possible to have a limited and known number of `PartialState` instances .
  * The types of PartialState are defined within the interface.
  */
+@Serializable
 data class AppState(
     val loggedIn: Boolean = false,
     val showBottomNavigation: Boolean = false,
     val showFloatingActionButton: Boolean = false,
+    val showBottomActionSheet: Boolean = false,
 ) {
     sealed interface PartialState {
         data object LoggedIn : PartialState
         data class ShowBottomNavigation(val value: Boolean = false) : PartialState
         data class ShowFloatingActionButton(val value: Boolean = false) : PartialState
         data class ShowBottomNavigationAndFloatingAb(val value: Boolean = false) : PartialState
+        data class ShowBottomActionSheet(val value: Boolean = false) : PartialState
     }
 }

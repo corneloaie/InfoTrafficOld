@@ -23,7 +23,8 @@ fun initNotifierManager() {
     NotifierManager.initialize(
         configuration =
         NotificationPlatformConfiguration.Ios(
-            showPushNotification = true
+            showPushNotification = true,
+            askNotificationPermissionOnStart = false
         )
     )
 }

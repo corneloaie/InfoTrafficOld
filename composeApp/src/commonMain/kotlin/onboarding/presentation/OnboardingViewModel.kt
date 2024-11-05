@@ -3,23 +3,19 @@ package onboarding.presentation
 import core.base.BaseViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import moe.tlaster.precompose.stateholder.SavedStateHolder
 import onboarding.domain.OnboardingRepository
 import onboarding.presentation.OnboardingEffect.NavigateToLocationOnboardingStep
-import onboarding.presentation.OnboardingIntent.DenyLocationPermission
-import onboarding.presentation.OnboardingIntent.DenyPushNotificationsPermission
-import onboarding.presentation.OnboardingIntent.RequestLocationPermission
-import onboarding.presentation.OnboardingIntent.RequestPushNotificationsPermission
+import onboarding.presentation.OnboardingIntent.*
 import onboarding.presentation.OnboardingState.PartialState
-import pro.respawn.apiresult.ApiResult
+import pro.respawn.apiresult.onError
+import pro.respawn.apiresult.onLoading
+import pro.respawn.apiresult.onSuccess
 
 class OnboardingViewModel(
     initialState: OnboardingState,
-    savedStateHolder: SavedStateHolder,
     private val onboardingRepository: OnboardingRepository
 ) : BaseViewModel<OnboardingState, PartialState, OnboardingIntent, OnboardingEffect>(
     initialState,
-    savedStateHolder
 ) {
 
     override fun mapIntents(intent: OnboardingIntent): Flow<PartialState> =
@@ -27,9 +23,8 @@ class OnboardingViewModel(
             DenyLocationPermission -> exitOnboarding()
             RequestLocationPermission -> requestLocationPermission()
             DenyPushNotificationsPermission -> navigateToLocationOnboardingStep()
-            RequestPushNotificationsPermission -> navigateToLocationOnboardingStep()
+            RequestPushNotificationsPermission -> requestPushNotificationsPermission()
         }
-
 
     override fun reduceUiState(
         previousState: OnboardingState,
@@ -50,11 +45,18 @@ class OnboardingViewModel(
     private fun requestLocationPermission(): Flow<PartialState> = flow {
         onboardingRepository.askLocationPermission()
             .collect {
-                when (it) {
-                    is ApiResult.Success -> sendEffect(OnboardingEffect.ExitOnboarding)
-                    is ApiResult.Error -> sendEffect(OnboardingEffect.ExitOnboarding)
-                    is ApiResult.Loading -> {}
-                }
+                it.onSuccess { sendEffect(OnboardingEffect.ExitOnboarding) }
+                    .onError { sendEffect(OnboardingEffect.ExitOnboarding) }
+                    .onLoading { /* Do nothing */ }
+            }
+    }
+
+    private fun requestPushNotificationsPermission(): Flow<PartialState> = flow {
+        onboardingRepository.askPushNotificationsPermission()
+            .collect {
+                it.onSuccess { sendEffect(NavigateToLocationOnboardingStep) }
+                    .onError { sendEffect(NavigateToLocationOnboardingStep) }
+                    .onLoading { /* Do nothing */ }
             }
     }
 }

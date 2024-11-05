@@ -19,7 +19,7 @@ fun AddPostPicture(
     modifier: Modifier = Modifier
 ) {
     val context = LocalPlatformContext.current
-    if (state.picture.isNotEmpty()) {
+    state.picture?.let {
         AsyncImage(
             modifier = modifier,
             model = state.picture,

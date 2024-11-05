@@ -60,4 +60,12 @@
 
     <!-- Add Post A11y Strings -->
     <string name="add_post_exit_screen_icon">Ieșire din ecranul de adăugare postare</string>
+
+    <!-- Bottom Sheet Action Menu Strings -->
+    <string name="add_post_action">Adaugă postare</string>
+    <string name="add_crash_action">Accident</string>
+    <string name="add_traffic_action">Trafic</string>
+    <string name="add_police_action">Poliție</string>
+    <string name="add_car_issue_action">Problemă auto</string>
+    <string name="add_report_parking_action">Raportează parcare</string>
 </resources>

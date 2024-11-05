@@ -1,8 +1,8 @@
 package app.presentation
 
-import androidx.lifecycle.SavedStateHandle
 import app.presentation.AppEffect.*
 import app.presentation.AppState.PartialState
+import app.presentation.model.Action
 import com.mmk.kmpnotifier.notification.NotifierManager
 import core.base.BaseViewModel
 import io.github.aakira.napier.Napier
@@ -79,6 +79,23 @@ class AppViewModel(
             is AppIntent.ShowAddEventBottomSheet -> flow {
                 sendEffect(ShowAddPostBottomSheet(intent.value))
             }
+
+            is AppIntent.ShowBottomActionSheet -> flowOf(PartialState.ShowBottomActionSheet(intent.value))
+            is AppIntent.NavigationFromActionSheet -> flow {
+                emit(PartialState.ShowBottomActionSheet(false))
+                when (intent.value) {
+                    Action.POST -> {
+                        sendEffect(ShowAddPostBottomSheet(true))
+                    }
+
+                    Action.TRAFFIC_EVENT -> TODO()
+                    Action.REPORT_PARKING -> TODO()
+                    Action.REPORT_CAR_ISSUE -> TODO()
+                    Action.POLICE -> TODO()
+                    Action.CRASH -> TODO()
+                }
+
+            }
         }
 
     /**
@@ -111,6 +128,10 @@ class AppViewModel(
             is PartialState.ShowBottomNavigationAndFloatingAb -> previousState.copy(
                 showBottomNavigation = partialState.value,
                 showFloatingActionButton = partialState.value
+            )
+
+            is PartialState.ShowBottomActionSheet -> previousState.copy(
+                showBottomActionSheet = partialState.value
             )
         }
 }

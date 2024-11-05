@@ -1,6 +1,7 @@
 package app.presentation
 
 import app.domain.AppRoutes
+import app.presentation.model.Action
 import app.presentation.model.SnackbarUiModel
 
 /**
@@ -25,4 +26,6 @@ sealed interface AppIntent {
     data class ShowBottomNavigation(val value: Boolean = false) : AppIntent
     data class ShowFloatingActionButton(val value: Boolean = false) : AppIntent
     data class ShowBottomNavigationAndFloatingAb(val value: Boolean = false) : AppIntent
+    data class ShowBottomActionSheet(val value: Boolean = false) : AppIntent
+    data class NavigationFromActionSheet(val value: Action) : AppIntent
 }

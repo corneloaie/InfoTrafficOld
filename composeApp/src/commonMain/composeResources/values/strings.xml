@@ -65,4 +65,12 @@
 
     <!-- Add Post A11y Strings -->
     <string name="add_post_exit_screen_icon">Exit add post screen</string>
+
+    <!-- Bottom Sheet Action Menu Strings -->
+    <string name="add_post_action">Add post</string>
+    <string name="add_crash_action">Crash</string>
+    <string name="add_traffic_action">Traffic</string>
+    <string name="add_police_action">Police</string>
+    <string name="add_car_issue_action">Car issue</string>
+    <string name="add_report_parking_action">Report parking</string>
 </resources>

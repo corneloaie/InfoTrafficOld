@@ -12,6 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -21,16 +22,21 @@ import app.presentation.AppIntent
 import app.presentation.AppViewModel
 import app.presentation.model.actionItems
 import core.presentation.theme.InfoTrafficTheme
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppBottomActionSheet(appViewModel: AppViewModel) {
+    val sheetState = rememberModalBottomSheetState()
+    val scope = rememberCoroutineScope()
+
     ModalBottomSheet(
         onDismissRequest = {
             appViewModel.acceptIntent(AppIntent.ShowBottomActionSheet(false))
         },
+        sheetState = sheetState
     ) {
         Column(
             modifier = Modifier.padding(
@@ -46,7 +52,11 @@ fun AppBottomActionSheet(appViewModel: AppViewModel) {
                     )
                 Spacer(Modifier.weight(1.0f))
                 IconButton(onClick = {
-                    appViewModel.acceptIntent(AppIntent.ShowBottomActionSheet(false))
+                    scope.launch {
+                        sheetState.hide()
+                    }.invokeOnCompletion {
+                        appViewModel.acceptIntent(AppIntent.ShowBottomActionSheet(false))
+                    }
                 }) {
                     Icon(
                         imageVector = Icons.Rounded.Clear,

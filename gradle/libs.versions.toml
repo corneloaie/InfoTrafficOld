@@ -24,7 +24,7 @@ stately = "2.1.0"
 play_integrity = "1.4.0"
 assertk = "0.28.1"
 turbine = "1.2.0"
-ksp = "2.0.21-1.0.25"
+ksp = "2.0.21-1.0.27"
 mokkery = "2.4.0"
 lifecycle-viewmodel-compose = "2.8.3"
 

@@ -16,9 +16,12 @@ import pro.respawn.apiresult.onSuccess
 
 class LoginViewModel(
     initialState: LoginState,
+    savedStateHandle: SavedStateHandle,
     private val loginRepository: LoginRepository
 ) : BaseViewModel<LoginState, PartialState, LoginIntent, LoginEffect>(
-    initialState = initialState,
+    initialState = initialState = initialState,
+    savedStateHandle = savedStateHandle,
+    uiStateClass = LoginState::class,
 ) {
     override fun mapIntents(intent: LoginIntent): Flow<PartialState> =
         when (intent) {

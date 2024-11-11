@@ -17,9 +17,12 @@ import pro.respawn.apiresult.onSuccess
 
 class AddPostViewModel(
     initialState: AddPostState,
+    savedStateHandle: SavedStateHandle,
     private val addPostRepository: AddPostRepository
 ) : BaseViewModel<AddPostState, PartialState, AddPostIntent, AddPostEffect>(
-    initialState = initialState,
+    initialState = initialState = initialState,
+    savedStateHandle = savedStateHandle,
+    uiStateClass = AddPostState::class
 ) {
     override fun mapIntents(intent: AddPostIntent): Flow<PartialState> = when (intent) {
         is SendPost -> sendPost(

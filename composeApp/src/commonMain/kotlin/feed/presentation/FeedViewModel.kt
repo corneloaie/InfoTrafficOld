@@ -14,9 +14,12 @@ import pro.respawn.apiresult.onSuccess
 
 class FeedViewModel(
     initialState: FeedState,
+    savedStateHandle: SavedStateHandle,
     private val feedRepository: FeedRepository
 ) : BaseViewModel<FeedState, PartialState, FeedIntent, FeedEffect>(
-    initialState = initialState,
+    initialState = initialState = initialState,
+    savedStateHandle = savedStateHandle,
+    uiStateClass = FeedState::class,
 ) {
 
     init {

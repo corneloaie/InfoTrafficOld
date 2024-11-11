@@ -1,5 +1,6 @@
 package onboarding.presentation
 
+import androidx.lifecycle.SavedStateHandle
 import core.base.BaseViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -13,9 +14,12 @@ import pro.respawn.apiresult.onSuccess
 
 class OnboardingViewModel(
     initialState: OnboardingState,
+    savedStateHandle: SavedStateHandle,
     private val onboardingRepository: OnboardingRepository
 ) : BaseViewModel<OnboardingState, PartialState, OnboardingIntent, OnboardingEffect>(
-    initialState = initialState,
+    initialState = initialState = initialState,
+    savedStateHandle = savedStateHandle,
+    uiStateClass = OnboardingState::class,
 ) {
 
     override fun mapIntents(intent: OnboardingIntent): Flow<PartialState> =

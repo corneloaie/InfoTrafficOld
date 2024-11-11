@@ -27,12 +27,11 @@ import kotlinx.coroutines.flow.flowOf
 class AppViewModel(
     initialState: AppState,
     savedStateHandle: SavedStateHandle,
-) :
-    BaseViewModel<AppState, PartialState, AppIntent, AppEffect>(
-        initialState = initialState,
-        savedStateHandle = savedStateHandle,
-        uiStateClass = AppState::class,
-    ) {
+) : BaseViewModel<AppState, PartialState, AppIntent, AppEffect>(
+    initialState = initialState,
+    savedStateHandle = savedStateHandle,
+    uiStateClass = AppState::class,
+) {
 
     init {
         NotifierManager.addListener(object : NotifierManager.Listener {

@@ -1,7 +1,9 @@
 package feed.presentation
 
 import feed.domain.model.Post
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class FeedState(
     val isLoading: Boolean = false,
     val isError: Boolean = false,

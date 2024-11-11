@@ -9,17 +9,18 @@ import infotraffic.composeapp.generated.resources.Res
 import infotraffic.composeapp.generated.resources.feed_error
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import kotlinx.serialization.serializer
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.getString
 import pro.respawn.apiresult.onError
 import pro.respawn.apiresult.onSuccess
 
 class FeedViewModel(
     initialState: FeedState,
+    savedStateHandle: SavedStateHandle,
     private val feedRepository: FeedRepository
 ) : BaseViewModel<FeedState, PartialState, FeedIntent, FeedEffect>(
-    initialState,
+    initialState = initialState,
+    savedStateHandle = savedStateHandle,
+    uiStateClass = FeedState::class,
 ) {
 
     init {
@@ -71,7 +72,6 @@ class FeedViewModel(
             }
     }
 
-    @OptIn(ExperimentalResourceApi::class)
     private fun getFeed(): Flow<PartialState> = flow {
         emit(PartialState.Loading)
         feedRepository.getFeed()

@@ -1,5 +1,8 @@
 package addPost.presentation
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class AddPostState(
     val title: String = "",
     val body: String = "",

@@ -1,5 +1,6 @@
 package core.base
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.aakira.napier.Napier
@@ -8,6 +9,11 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import kotlinx.serialization.InternalSerializationApi
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.serializer
+import kotlin.reflect.KClass
 
 // Constant value representing a key used for managing UI state persisting. Specifically used to consume and register relevant UI state
 // in the SavedStateHolder within the BaseViewModel class. This key ensures that the UI state is restored correctly when it's consumed
@@ -42,10 +48,19 @@ private const val SAVED_UI_STATE_KEY = "savedUiStateKey"
 
 abstract class BaseViewModel<UI_STATE : Any, PARTIAL_UI_STATE, INTENT, EFFECT>(
     initialState: UI_STATE,
+    savedStateHandle: SavedStateHandle,
+    uiStateClass: KClass<UI_STATE>,
 ) : ViewModel() {
 
-    private val _uiState: MutableStateFlow<UI_STATE> = MutableStateFlow(initialState)
-    val uiState: StateFlow<UI_STATE> = _uiState
+    @OptIn(InternalSerializationApi::class)
+    private val serializer: KSerializer<UI_STATE> = uiStateClass.serializer()
+
+    val uiState: StateFlow<UI_STATE> =
+        savedStateHandle.getStateFlow(
+            SAVED_UI_STATE_KEY,
+            Json.encodeToString(serializer, initialState)
+        ).map { Json.decodeFromString(serializer, it) }
+            .stateIn(viewModelScope, SharingStarted.Eagerly, initialState)
 
     private val effectChannel = Channel<EFFECT>(Channel.CONFLATED)
     val effect = effectChannel.receiveAsFlow()
@@ -62,7 +77,7 @@ abstract class BaseViewModel<UI_STATE : Any, PARTIAL_UI_STATE, INTENT, EFFECT>(
                 .scan(initial = uiState.value, operation = ::reduceUiState)
                 .catch { cause -> Napier.e(cause.message ?: "", cause) }
                 .collect {
-                    _uiState.emit(it)
+                    savedStateHandle[SAVED_UI_STATE_KEY] = Json.encodeToString(serializer, it)
                 }
         }
     }

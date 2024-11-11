@@ -19,7 +19,7 @@ kotlin = "2.0.21"
 kotlinxCoroutines = "1.9.0"
 ktorVersion = "3.0.1"
 logging = "2.7.1"
-precompose = "1.7.0-alpha03"
+navigation = "2.8.0-alpha10"
 stately = "2.1.0"
 play_integrity = "1.4.0"
 assertk = "0.28.1"
@@ -52,10 +52,10 @@ ktor-logging = { group = "io.ktor", name = "ktor-client-logging", version.ref = 
 ktor-negotiation = { group = "io.ktor", name = "ktor-client-content-negotiation", version.ref = "ktorVersion" }
 ktor-serialization = { group = "io.ktor", name = "ktor-serialization-kotlinx-json", version.ref = "ktorVersion" }
 logging = { module = "io.github.aakira:napier", version.ref = "logging" }
-precompose-core = { module = "moe.tlaster:precompose", version.ref = "precompose" }
 stately-common = { module = "co.touchlab:stately-common", version.ref = "stately" }
 stately-concurrent-collections = { module = "co.touchlab:stately-concurrent-collections", version.ref = "stately" }
 android-play-integrity = { module = "com.google.android.play:integrity", version.ref = "play_integrity" }
+navigation = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "navigation"}
 
 # Testing libraries
 assertk = { module = "com.willowtreeapps.assertk:assertk", version.ref = "assertk" }

@@ -4,13 +4,12 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.navigation.NavHostController
+import androidx.navigation.navOptions
 import app.domain.AppRoutes
 import app.presentation.AppEffect
 import app.presentation.AppViewModel
 import kotlinx.coroutines.launch
-import moe.tlaster.precompose.navigation.NavOptions
-import moe.tlaster.precompose.navigation.Navigator
-import moe.tlaster.precompose.navigation.PopUpTo
 
 /**
  * `AppEffect` is a composable function that renders UI based on the state changes emitted by `appViewModel.effect`.
@@ -18,14 +17,14 @@ import moe.tlaster.precompose.navigation.PopUpTo
  *
  * @param appViewModel     The ViewModel that exposes the state changes to be consumed by the UI.
  * @param snackbarHostState The HostState used to present Snackbar to the user.
- * @param navigator        Used for carrying out navigation in the application.
+ * @param navController        Used for carrying out navigation in the application.
  */
 
 @Composable
 fun AppEffect(
     appViewModel: AppViewModel,
     snackbarHostState: SnackbarHostState,
-    navigator: Navigator
+    navController: NavHostController
 ) {
     LaunchedEffect(Unit) {
         appViewModel.effect.collect {
@@ -47,21 +46,23 @@ fun AppEffect(
                 }
 
                 is AppEffect.NavigateToScreen -> {
-                    navigator.navigate(
-                        route = it.route.value, options = NavOptions(
-                            popUpTo = PopUpTo.First(),
-                            launchSingleTop = true,
-                        )
+                    navController.navigate(
+                        route = it.route.value, navOptions {
+                            launchSingleTop = true
+                            popUpTo(navController.graph.startDestinationId) {
+                                inclusive = true
+                            }
+                        }
                     )
                 }
 
                 is AppEffect.ShowAddPostBottomSheet -> {
                     if (it.value) {
-                        navigator.navigate(
+                        navController.navigate(
                             route = AppRoutes.AddPost.value,
                         )
                     } else {
-                        navigator.popBackStack()
+                        navController.popBackStack()
                     }
                 }
             }

@@ -1,10 +1,11 @@
 package login.data.di
 
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.compose.composable
 import app.domain.AppRoutes
 import app.presentation.AppIntent
 import login.presentation.LoginViewModel
 import login.presentation.ui.LoginScreen
-import moe.tlaster.precompose.navigation.RouteBuilder
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
@@ -19,8 +20,8 @@ import org.koin.compose.viewmodel.koinViewModel
  * Note: Any triggered intent in 'LoginScreen' is propagated back via the 'onAcceptIntent' function.
  */
 
-fun RouteBuilder.provideLoginScene(onAcceptIntent: (AppIntent) -> Unit) {
-    scene(AppRoutes.Login.value) {
+fun NavGraphBuilder.provideLoginScene(onAcceptIntent: (AppIntent) -> Unit) {
+    composable(route = AppRoutes.Login.value) {
         onAcceptIntent(AppIntent.ShowBottomNavigationAndFloatingAb(false))
         val loginViewModel = koinViewModel<LoginViewModel>()
         LoginScreen(loginViewModel) { appIntent ->

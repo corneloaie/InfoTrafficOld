@@ -53,12 +53,12 @@ kotlin {
             implementation(libs.bundles.koin)
             implementation(libs.androidx.data.store.core)
             implementation(libs.logging)
-            implementation(libs.precompose.core)
             implementation(libs.datetime)
             implementation(libs.bundles.coil)
             implementation(libs.kmpnotifier)
             implementation(libs.bundles.stately)
             implementation(libs.lifecycle.viewmodel.compose)
+            implementation(libs.navigation)
         }
 
         commonTest.dependencies {

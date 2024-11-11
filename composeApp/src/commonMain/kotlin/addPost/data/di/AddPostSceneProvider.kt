@@ -2,28 +2,22 @@ package addPost.data.di
 
 import addPost.presentation.AddPostViewModel
 import addPost.presentation.ui.AddPostScreen
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.compose.composable
 import app.domain.AppRoutes
 import app.presentation.AppIntent
-import moe.tlaster.precompose.navigation.RouteBuilder
-import moe.tlaster.precompose.navigation.transition.NavTransition
 import org.koin.compose.viewmodel.koinViewModel
 
-fun RouteBuilder.provideAddPostScene(onAcceptIntent: (AppIntent) -> Unit) {
-    scene(
+fun NavGraphBuilder.provideAddPostScene(onAcceptIntent: (AppIntent) -> Unit) {
+    composable(
         route = AppRoutes.AddPost.value,
-        navTransition = NavTransition(
-            createTransition = slideInVertically(
-                animationSpec = tween()
-            ) { it },
-            destroyTransition = slideOutVertically(
-                animationSpec = tween()
-            ) { it },
-            enterTargetContentZIndex = 1f,
-            exitTargetContentZIndex = 1f
-        )
+        enterTransition = {
+            slideInVertically(initialOffsetY = { it })
+        },
+        exitTransition = { slideOutVertically { it } }
+
     ) {
         onAcceptIntent(
             AppIntent.ShowBottomNavigationAndFloatingAb(

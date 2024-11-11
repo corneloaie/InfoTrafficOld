@@ -1,10 +1,11 @@
 package feed.data.di
 
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.compose.composable
 import app.domain.AppRoutes
 import app.presentation.AppIntent
 import feed.presentation.FeedViewModel
 import feed.presentation.ui.FeedScreen
-import moe.tlaster.precompose.navigation.RouteBuilder
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
@@ -22,8 +23,8 @@ import org.koin.compose.viewmodel.koinViewModel
  * Lastly, `FeedScreen` is constructed and rendered with its view-model set to `feedViewModel` and
  * a callback function which triggers `onAcceptIntent` when a particular `appIntent` occurs.
  */
-fun RouteBuilder.provideFeedScene(onAcceptIntent: (AppIntent) -> Unit) {
-    scene(AppRoutes.Feed.value) {
+fun NavGraphBuilder.provideFeedScene(onAcceptIntent: (AppIntent) -> Unit) {
+    composable(route = AppRoutes.Feed.value) {
         onAcceptIntent(
             AppIntent.ShowBottomNavigationAndFloatingAb(
                 true

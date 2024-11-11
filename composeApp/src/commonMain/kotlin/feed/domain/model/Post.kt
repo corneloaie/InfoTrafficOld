@@ -2,7 +2,6 @@ package feed.domain.model
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.Transient
 
 /**
  * A data class representing a Post object.
@@ -48,8 +47,6 @@ data class Post(
     val verifications: Int? = null,
     @SerialName(value = "verified")
     val verified: Boolean? = null,
-    @Transient
     var isLiked: Boolean? = null,
-    @Transient
     var createAtDisplay: String? = null
 )

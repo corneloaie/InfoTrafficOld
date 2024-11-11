@@ -4,17 +4,18 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import app.domain.AppRoutes
 import app.presentation.AppIntent
 import app.presentation.AppViewModel
 import core.presentation.theme.InfoTrafficTheme
 import infotraffic.composeapp.generated.resources.Res
 import infotraffic.composeapp.generated.resources.add_post
-import moe.tlaster.precompose.PreComposeApp
-import moe.tlaster.precompose.navigation.rememberNavigator
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.KoinContext
 import org.koin.compose.viewmodel.koinViewModel
@@ -40,47 +41,48 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun App() {
     KoinContext {
-        PreComposeApp {
-            InfoTrafficTheme {
-                val snackbarHostState = remember { SnackbarHostState() }
-                val navigator = rememberNavigator()
-                val appViewModel = koinViewModel<AppViewModel>()
-                val state by appViewModel.uiState.collectAsStateWithLifecycle()
+        InfoTrafficTheme {
+            val snackbarHostState = remember { SnackbarHostState() }
+            val appViewModel = koinViewModel<AppViewModel>()
+            val state by appViewModel.uiState.collectAsStateWithLifecycle()
 
-                AppEffect(
-                    appViewModel = appViewModel,
-                    snackbarHostState = snackbarHostState,
-                    navigator = navigator
-                )
+            val navController: NavHostController = rememberNavController()
 
-                val currentEntry = navigator.currentEntry.collectAsState(null)
-                val currentRoute = currentEntry.value?.route?.route ?: ""
+            AppEffect(
+                appViewModel = appViewModel,
+                snackbarHostState = snackbarHostState,
+                navController = navController
+            )
 
-                Scaffold(
-                    snackbarHost = { SnackbarHost(snackbarHostState) },
-                    bottomBar = {
-                        if (state.showBottomNavigation) {
-                            AppBottomBar(currentRoute, navigator)
-                        }
-                    },
-                    floatingActionButton = {
-                        if (state.showFloatingActionButton) {
-                            FloatingActionButton(onClick = {
-                                appViewModel.acceptIntent(AppIntent.ShowBottomActionSheet(true))
-                            }) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Add,
-                                    contentDescription = stringResource(Res.string.add_post)
-                                )
-                            }
+            // Get current back stack entry
+            val backStackEntry by navController.currentBackStackEntryAsState()
+
+            val currentRoute = backStackEntry?.destination?.route ?: AppRoutes.Splash.value
+
+            Scaffold(
+                snackbarHost = { SnackbarHost(snackbarHostState) },
+                bottomBar = {
+                    if (state.showBottomNavigation) {
+                        AppBottomBar(currentRoute, navController)
+                    }
+                },
+                floatingActionButton = {
+                    if (state.showFloatingActionButton) {
+                        FloatingActionButton(onClick = {
+                            appViewModel.acceptIntent(AppIntent.ShowBottomActionSheet(true))
+                        }) {
+                            Icon(
+                                imageVector = Icons.Rounded.Add,
+                                contentDescription = stringResource(Res.string.add_post)
+                            )
                         }
                     }
-                ) {
-                    AppNavHost(navigator, appViewModel)
+                }
+            ) {
+                AppNavHost(navController, appViewModel)
 
-                    if (state.showBottomActionSheet) {
-                        AppBottomActionSheet(appViewModel)
-                    }
+                if (state.showBottomActionSheet) {
+                    AppBottomActionSheet(appViewModel)
                 }
             }
         }

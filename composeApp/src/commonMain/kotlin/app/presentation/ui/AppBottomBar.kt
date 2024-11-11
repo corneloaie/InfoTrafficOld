@@ -6,9 +6,9 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.navigation.NavHostController
+import androidx.navigation.navOptions
 import app.domain.bottomNavItems
-import moe.tlaster.precompose.navigation.NavOptions
-import moe.tlaster.precompose.navigation.Navigator
 
 /**
  * This is a composable `AppBottomBar` function which provides a bottom navigation bar.
@@ -17,7 +17,7 @@ import moe.tlaster.precompose.navigation.Navigator
  * @param currentRoute A `String` representing the current active route of the navigation bar. It's used to highlight
  *                     the currently active item on the bottom navigation bar.
  *
- * @param navigator    The `Navigator` instance, allowing navigation to different routes by clicking on the bottom
+ * @param navController    The `Navigator` instance, allowing navigation to different routes by clicking on the bottom
  *                     navigation items. Each click triggers a call to navigate to the clicked item's route.
  *
  * The function contains a loop iterating through each `bottomNavItems` and creates a `NavigationBarItem` for each item.
@@ -31,7 +31,7 @@ import moe.tlaster.precompose.navigation.Navigator
 @Composable
 fun AppBottomBar(
     currentRoute: String,
-    navigator: Navigator
+    navController: NavHostController
 ) {
     NavigationBar {
         bottomNavItems.forEach { navItem ->
@@ -45,10 +45,10 @@ fun AppBottomBar(
                 label = { Text(navItem.second) },
                 selected = currentRoute == navItem.first,
                 onClick = {
-                    navigator.navigate(
-                        route = navItem.first, options = NavOptions(
-                            launchSingleTop = true,
-                        )
+                    navController.navigate(
+                        route = navItem.first, navOptions {
+                            launchSingleTop = true
+                        }
                     )
                 }
             )

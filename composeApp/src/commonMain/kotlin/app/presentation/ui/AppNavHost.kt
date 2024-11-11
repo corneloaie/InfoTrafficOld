@@ -1,20 +1,19 @@
 package app.presentation.ui
 
 import addPost.data.di.provideAddPostScene
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.navigation
 import app.domain.AppRoutes
 import app.presentation.AppIntent
 import app.presentation.AppViewModel
 import feed.data.di.provideFeedScene
 import login.data.di.provideLoginScene
-import moe.tlaster.precompose.navigation.NavHost
-import moe.tlaster.precompose.navigation.Navigator
-import moe.tlaster.precompose.navigation.transition.NavTransition
 import onboarding.data.di.provideOnboardingLocationScene
 import onboarding.data.di.provideOnboardingPushNotificationsScene
 import splash.data.di.provideSplashScene
@@ -23,39 +22,33 @@ import splash.data.di.provideSplashScene
  * This Kotlin function 'AppNavHost' is a composable function that sets up the navigation host for a mobile application.
  * It configures the initial navigation stack, and applies navigation transitions to navigation actions.
  *
- * @param navigator        The Navigator object drives navigation by keeping a back stack of Composables.
+ * @param navController        The Navigator object drives navigation by keeping a back stack of Composables.
  * @param appViewModel     The AppViewModel dictates the behaviour of the application based on the user's interaction.
  */
 
 @Composable
 fun AppNavHost(
-    navigator: Navigator,
+    navController: NavHostController,
     appViewModel: AppViewModel
 ) {
     NavHost(
-        navigator = navigator,
-        initialRoute = AppRoutes.Splash.value,
+        navController = navController,
+        startDestination = AppRoutes.Splash.value,
         modifier = Modifier.statusBarsPadding().navigationBarsPadding(),
-        navTransition = NavTransition(
-            createTransition = EnterTransition.None,
-            destroyTransition = ExitTransition.None,
-            pauseTransition = ExitTransition.None,
-            resumeTransition = EnterTransition.None,
-        )
     ) {
         provideSplashScene(onAcceptIntent = appViewModel::acceptIntent)
         provideLoginScene(onAcceptIntent = appViewModel::acceptIntent)
         provideFeedScene(onAcceptIntent = appViewModel::acceptIntent)
         provideAddPostScene(onAcceptIntent = appViewModel::acceptIntent)
-        group(
+        navigation(
             route = AppRoutes.Onboarding.value,
-            initialRoute = AppRoutes.OnboardingPushNotifications.value
+            startDestination = AppRoutes.OnboardingPushNotifications.value
         ) {
             provideOnboardingLocationScene(onAcceptIntent = appViewModel::acceptIntent)
             provideOnboardingPushNotificationsScene(onAcceptIntent = appViewModel::acceptIntent)
         }
 
-        scene(AppRoutes.Chat.value) {
+        composable(AppRoutes.Chat.value) {
             appViewModel.acceptIntent(
                 AppIntent.ShowBottomNavigationAndFloatingAb(
                     true
@@ -63,7 +56,7 @@ fun AppNavHost(
             )
             Text(AppRoutes.Chat.value)
         }
-        scene(AppRoutes.Profile.value) {
+        composable(AppRoutes.Profile.value) {
             appViewModel.acceptIntent(
                 AppIntent.ShowBottomNavigationAndFloatingAb(
                     true
@@ -71,7 +64,7 @@ fun AppNavHost(
             )
             Text(AppRoutes.Profile.value)
         }
-        scene(AppRoutes.Notifications.value) {
+        composable(AppRoutes.Notifications.value) {
             appViewModel.acceptIntent(
                 AppIntent.ShowBottomNavigationAndFloatingAb(
                     true

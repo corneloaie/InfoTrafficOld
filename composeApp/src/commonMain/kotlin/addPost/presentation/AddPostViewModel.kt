@@ -7,24 +7,19 @@ import addPost.presentation.AddPostState.PartialState
 import addPost.presentation.AddPostState.PartialState.*
 import addPost.presentation.AddPostState.PartialState.BodyChanged
 import addPost.presentation.AddPostState.PartialState.TitleChanged
-import androidx.lifecycle.SavedStateHandle
 import core.base.BaseViewModel
 import core.permissions.data.model.PermissionState
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.serialization.serializer
 import pro.respawn.apiresult.onError
 import pro.respawn.apiresult.onSuccess
 
 class AddPostViewModel(
     initialState: AddPostState,
-    savedStateHandle: SavedStateHandle,
     private val addPostRepository: AddPostRepository
 ) : BaseViewModel<AddPostState, PartialState, AddPostIntent, AddPostEffect>(
     initialState = initialState,
-    savedStateHandle = savedStateHandle,
-    uiStateClass = AddPostState::class
 ) {
     override fun mapIntents(intent: AddPostIntent): Flow<PartialState> = when (intent) {
         is SendPost -> sendPost(
@@ -53,7 +48,7 @@ class AddPostViewModel(
             is TitleChanged -> previousState.copy(
                 title = partialState.title,
                 isPostButtonEnabled =
-                previousState.body.isNotEmpty() && partialState.title.isNotEmpty()
+                    previousState.body.isNotEmpty() && partialState.title.isNotEmpty()
             )
 
             SuccessSendingPost -> previousState.copy(isLoading = false)

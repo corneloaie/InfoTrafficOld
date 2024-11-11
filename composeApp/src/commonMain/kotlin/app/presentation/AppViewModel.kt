@@ -1,6 +1,5 @@
 package app.presentation
 
-import androidx.lifecycle.SavedStateHandle
 import app.presentation.AppEffect.*
 import app.presentation.AppState.PartialState
 import app.presentation.model.Action
@@ -26,11 +25,8 @@ import kotlinx.coroutines.flow.flowOf
  */
 class AppViewModel(
     initialState: AppState,
-    savedStateHandle: SavedStateHandle,
 ) : BaseViewModel<AppState, PartialState, AppIntent, AppEffect>(
     initialState = initialState,
-    savedStateHandle = savedStateHandle,
-    uiStateClass = AppState::class,
 ) {
 
     init {

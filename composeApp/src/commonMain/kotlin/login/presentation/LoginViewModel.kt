@@ -1,6 +1,5 @@
 package login.presentation
 
-import androidx.lifecycle.SavedStateHandle
 import core.base.BaseViewModel
 import infotraffic.composeapp.generated.resources.Res
 import infotraffic.composeapp.generated.resources.general_error
@@ -17,12 +16,9 @@ import pro.respawn.apiresult.onSuccess
 
 class LoginViewModel(
     initialState: LoginState,
-    savedStateHandle: SavedStateHandle,
     private val loginRepository: LoginRepository
 ) : BaseViewModel<LoginState, PartialState, LoginIntent, LoginEffect>(
     initialState = initialState,
-    savedStateHandle = savedStateHandle,
-    uiStateClass = LoginState::class,
 ) {
     override fun mapIntents(intent: LoginIntent): Flow<PartialState> =
         when (intent) {
@@ -33,7 +29,6 @@ class LoginViewModel(
             is LoginIntent.PasswordChanged -> onPasswordChangedTextChanged(intent.password)
             is LoginIntent.UsernameChanged -> onUsernameChangedTextChanged(intent.username)
         }
-
 
     private fun onUsernameChangedTextChanged(username: String): Flow<PartialState> =
         flowOf(PartialState.UsernameChanged(username))

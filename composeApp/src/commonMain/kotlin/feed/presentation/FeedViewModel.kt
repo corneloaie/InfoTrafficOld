@@ -27,6 +27,7 @@ class FeedViewModel(
         when (intent) {
             FeedIntent.GetFeed -> getFeed()
             is FeedIntent.LikePost -> likePost(post = intent.post)
+            is FeedIntent.SharePost -> sharePost(post = intent.post)
         }
 
     override fun reduceUiState(previousState: FeedState, partialState: PartialState): FeedState =
@@ -66,6 +67,10 @@ class FeedViewModel(
             }.onError {
 
             }
+    }
+
+    private fun sharePost(post: Post): Flow<PartialState> = flow {
+        feedRepository.sharePost(post.id)
     }
 
     private fun getFeed(): Flow<PartialState> = flow {

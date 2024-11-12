@@ -9,6 +9,7 @@ import core.gallery.di.galleryPlatformModule
 import core.network.di.networkModule
 import core.permissions.data.di.permissionPlatformModule
 import core.permissions.data.di.permissionsModule
+import core.share.di.shareModule
 import feed.data.di.feedModule
 import login.data.di.loginModule
 import onboarding.data.di.onboardingModule
@@ -36,6 +37,7 @@ val featuresModules = listOf(
     permissionsModule,
     cameraPlatformModule,
     galleryPlatformModule,
+    shareModule,
     onboardingModule,
     loginModule,
     feedModule,

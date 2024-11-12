@@ -1,6 +1,7 @@
 package feed.data
 
 import core.presentation.util.computeTimeElapsed
+import core.share.ShareService
 import feed.domain.FeedRepository
 import feed.domain.FeedService
 import feed.domain.model.Post
@@ -22,7 +23,8 @@ import pro.respawn.apiresult.map
  * it also computes and sets the 'createAtDisplay' property of each post, which represents the elapsed time since the post was created.
  */
 class FeedRepositoryImpl(
-    private val api: FeedService
+    private val api: FeedService,
+    private val shareService: ShareService,
 ) : FeedRepository {
     override suspend fun getPosts(): ApiResult<List<Post>> =
         api.getPosts()
@@ -32,6 +34,9 @@ class FeedRepositoryImpl(
 
     override suspend fun getLikes(): ApiResult<List<String>> =
         api.getLikes()
+
+    override suspend fun sharePost(postId: String): ApiResult<Unit> =
+        shareService.sharePost(postId)
 
     override suspend fun getFeed(): ApiResult<List<Post>> {
         val postsResult = api.getPosts()

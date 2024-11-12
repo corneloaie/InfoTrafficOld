@@ -18,12 +18,11 @@ import androidx.compose.ui.draw.clip
 import core.presentation.theme.InfoTrafficTheme
 import feed.domain.model.Post
 import feed.presentation.FeedIntent
-import org.jetbrains.compose.resources.ExperimentalResourceApi
-import org.jetbrains.compose.resources.stringResource
 import infotraffic.composeapp.generated.resources.Res
 import infotraffic.composeapp.generated.resources.feed_comment_post
 import infotraffic.composeapp.generated.resources.feed_likes_post
 import infotraffic.composeapp.generated.resources.feed_share_post
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun PostActions(post: Post, onIntent: (FeedIntent) -> Unit, modifier: Modifier = Modifier) {
@@ -38,7 +37,6 @@ internal fun PostActions(post: Post, onIntent: (FeedIntent) -> Unit, modifier: M
     }
 }
 
-@OptIn(ExperimentalResourceApi::class)
 @Composable
 internal fun ShareAction(post: Post, onIntent: (FeedIntent) -> Unit, modifier: Modifier = Modifier) {
     TextButton(
@@ -47,7 +45,7 @@ internal fun ShareAction(post: Post, onIntent: (FeedIntent) -> Unit, modifier: M
             .background(color = MaterialTheme.colorScheme.surfaceVariant)
             .height(InfoTrafficTheme.dimensions.size07),
         onClick = {
-            //TODO implement share
+            onIntent(FeedIntent.SharePost(post))
         }
     ) {
         Icon(
@@ -58,7 +56,6 @@ internal fun ShareAction(post: Post, onIntent: (FeedIntent) -> Unit, modifier: M
     }
 }
 
-@OptIn(ExperimentalResourceApi::class)
 @Composable
 internal fun CommentAction(post: Post, onIntent: (FeedIntent) -> Unit, modifier: Modifier = Modifier) {
     TextButton(
@@ -92,7 +89,6 @@ internal fun CommentAction(post: Post, onIntent: (FeedIntent) -> Unit, modifier:
     }
 }
 
-@OptIn(ExperimentalResourceApi::class)
 @Composable
 internal fun LikeAction(post: Post, onIntent: (FeedIntent) -> Unit, modifier: Modifier = Modifier) {
     TextButton(

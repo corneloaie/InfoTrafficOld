@@ -2,13 +2,8 @@ package core.presentation.util
 
 import core.presentation.util.ValidationResult.InputError
 import core.presentation.util.ValidationResult.InputSuccess
-import org.jetbrains.compose.resources.ExperimentalResourceApi
-import org.jetbrains.compose.resources.getString
 import infotraffic.composeapp.generated.resources.*
-import infotraffic.composeapp.generated.resources.Res
-import infotraffic.composeapp.generated.resources.empty_mandatory_field
-import infotraffic.composeapp.generated.resources.general_error_field
-import infotraffic.composeapp.generated.resources.password_error
+import org.jetbrains.compose.resources.getString
 
 const val REGEX_PASSWORD = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[A-Za-z\\d$@!%*?&]{8,}"
 const val REGEX_EMAIL = "^[A-Za-z](.*)(@)(.+)(\\.)(.+)"
@@ -18,7 +13,6 @@ sealed interface ValidationResult {
     data object InputSuccess : ValidationResult
 }
 
-@OptIn(ExperimentalResourceApi::class)
 private suspend fun validateField(
     input: String,
     isMandatoryField: Boolean,
@@ -33,8 +27,6 @@ private suspend fun validateField(
         InputSuccess
     }
 
-
-@OptIn(ExperimentalResourceApi::class)
 suspend fun validatePasswordField(password: String): ValidationResult =
     validateField(
         password,
@@ -44,7 +36,6 @@ suspend fun validatePasswordField(password: String): ValidationResult =
     )
 
 
-@OptIn(ExperimentalResourceApi::class)
 suspend fun validateEmailField(email: String): ValidationResult =
     validateField(
         email,

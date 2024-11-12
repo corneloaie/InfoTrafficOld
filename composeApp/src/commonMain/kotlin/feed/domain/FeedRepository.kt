@@ -23,4 +23,5 @@ interface FeedRepository {
     suspend fun like(postId: String): ApiResult<Unit>
     suspend fun getLikes(): ApiResult<List<String>>
     suspend fun getFeed(): ApiResult<List<Post>>
+    suspend fun sharePost(postId: String): ApiResult<Unit>
 }

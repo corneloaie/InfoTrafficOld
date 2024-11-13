@@ -1,5 +1,6 @@
 package feed.presentation
 
+import androidx.lifecycle.SavedStateHandle
 import core.base.BaseViewModel
 import feed.domain.FeedRepository
 import feed.domain.model.Post
@@ -17,7 +18,7 @@ class FeedViewModel(
     savedStateHandle: SavedStateHandle,
     private val feedRepository: FeedRepository
 ) : BaseViewModel<FeedState, PartialState, FeedIntent, FeedEffect>(
-    initialState = initialState = initialState,
+    initialState = initialState,
     savedStateHandle = savedStateHandle,
     uiStateClass = FeedState::class,
 ) {

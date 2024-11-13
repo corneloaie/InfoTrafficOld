@@ -17,7 +17,7 @@ class OnboardingViewModel(
     savedStateHandle: SavedStateHandle,
     private val onboardingRepository: OnboardingRepository
 ) : BaseViewModel<OnboardingState, PartialState, OnboardingIntent, OnboardingEffect>(
-    initialState = initialState = initialState,
+    initialState = initialState,
     savedStateHandle = savedStateHandle,
     uiStateClass = OnboardingState::class,
 ) {

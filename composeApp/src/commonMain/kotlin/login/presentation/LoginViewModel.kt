@@ -1,5 +1,6 @@
 package login.presentation
 
+import androidx.lifecycle.SavedStateHandle
 import core.base.BaseViewModel
 import infotraffic.composeapp.generated.resources.Res
 import infotraffic.composeapp.generated.resources.general_error
@@ -19,7 +20,7 @@ class LoginViewModel(
     savedStateHandle: SavedStateHandle,
     private val loginRepository: LoginRepository
 ) : BaseViewModel<LoginState, PartialState, LoginIntent, LoginEffect>(
-    initialState = initialState = initialState,
+    initialState = initialState,
     savedStateHandle = savedStateHandle,
     uiStateClass = LoginState::class,
 ) {

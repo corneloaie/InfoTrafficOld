@@ -28,7 +28,7 @@ class AppViewModel(
     initialState: AppState,
     savedStateHandle: SavedStateHandle,
 ) : BaseViewModel<AppState, PartialState, AppIntent, AppEffect>(
-    initialState = initialState = initialState,
+    initialState = initialState,
     savedStateHandle = savedStateHandle,
     uiStateClass = AppState::class,
 ) {

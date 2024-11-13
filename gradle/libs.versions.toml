@@ -7,7 +7,7 @@ androidx-activityCompose = "1.9.3"
 apiresult = "2.0.0"
 androidx-data-store = "1.1.1"
 coil = "3.0.2"
-compose-plugin = "1.7.0"
+compose-plugin = "1.7.1"
 datetime = "0.6.1"
 firebaseAnalytics = "22.1.2"
 firebaseCrashlytics = "19.2.1"
@@ -26,7 +26,7 @@ assertk = "0.28.1"
 turbine = "1.2.0"
 ksp = "2.0.21-1.0.27"
 mokkery = "2.5.0"
-lifecycle-viewmodel-compose = "2.8.3"
+lifecycle-viewmodel-compose = "2.8.4"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activityCompose" }

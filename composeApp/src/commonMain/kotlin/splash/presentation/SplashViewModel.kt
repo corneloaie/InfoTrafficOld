@@ -1,5 +1,6 @@
 package splash.presentation
 
+import androidx.lifecycle.SavedStateHandle
 import core.base.BaseViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -10,9 +11,12 @@ import splash.presentation.SplashState.PartialState
 
 class SplashViewModel(
     initialState: SplashState,
+    savedStateHandle: SavedStateHandle,
     private val splashRepository: SplashRepository,
 ) : BaseViewModel<SplashState, PartialState, SplashIntent, SplashEffect>(
     initialState = initialState,
+    savedStateHandle = savedStateHandle,
+    uiStateClass = SplashState::class,
 ) {
 
     init {

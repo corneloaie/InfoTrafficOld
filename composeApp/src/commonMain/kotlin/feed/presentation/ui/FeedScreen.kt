@@ -47,7 +47,7 @@ fun FeedScreen(feedViewModel: FeedViewModel, onAcceptIntent: (AppIntent) -> Unit
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(InfoTrafficTheme.dimensions.size05)
         ) {
-            itemsIndexed(state.feed) { index, post ->
+            itemsIndexed(state.feed, key = { _, item -> item.id }) { index, post ->
                 PostItem(post = post, onIntent = feedViewModel::acceptIntent)
                 if (index < state.feed.lastIndex) {
                     HorizontalDivider(modifier = Modifier.padding(vertical = InfoTrafficTheme.dimensions.size03))

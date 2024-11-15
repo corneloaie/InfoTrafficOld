@@ -7,6 +7,7 @@ import addPost.presentation.AddPostState.PartialState
 import addPost.presentation.AddPostState.PartialState.*
 import addPost.presentation.AddPostState.PartialState.BodyChanged
 import addPost.presentation.AddPostState.PartialState.TitleChanged
+import androidx.lifecycle.SavedStateHandle
 import core.base.BaseViewModel
 import core.permissions.data.model.PermissionState
 import kotlinx.coroutines.flow.Flow
@@ -17,9 +18,12 @@ import pro.respawn.apiresult.onSuccess
 
 class AddPostViewModel(
     initialState: AddPostState,
+    savedStateHandle: SavedStateHandle,
     private val addPostRepository: AddPostRepository
 ) : BaseViewModel<AddPostState, PartialState, AddPostIntent, AddPostEffect>(
     initialState = initialState,
+    savedStateHandle = savedStateHandle,
+    uiStateClass = AddPostState::class
 ) {
     override fun mapIntents(intent: AddPostIntent): Flow<PartialState> = when (intent) {
         is SendPost -> sendPost(

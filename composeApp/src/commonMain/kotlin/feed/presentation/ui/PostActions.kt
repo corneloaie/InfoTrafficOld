@@ -1,7 +1,11 @@
 package feed.presentation.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChatBubbleOutline
 import androidx.compose.material.icons.filled.Share
@@ -25,7 +29,11 @@ import infotraffic.composeapp.generated.resources.feed_share_post
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-internal fun PostActions(post: Post, onIntent: (FeedIntent) -> Unit, modifier: Modifier = Modifier) {
+internal fun PostActions(
+    post: Post,
+    onIntent: (FeedIntent) -> Unit,
+    modifier: Modifier = Modifier
+) {
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
@@ -38,7 +46,11 @@ internal fun PostActions(post: Post, onIntent: (FeedIntent) -> Unit, modifier: M
 }
 
 @Composable
-internal fun ShareAction(post: Post, onIntent: (FeedIntent) -> Unit, modifier: Modifier = Modifier) {
+internal fun ShareAction(
+    post: Post,
+    onIntent: (FeedIntent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     TextButton(
         modifier = modifier
             .clip(MaterialTheme.shapes.extraLarge)
@@ -57,7 +69,11 @@ internal fun ShareAction(post: Post, onIntent: (FeedIntent) -> Unit, modifier: M
 }
 
 @Composable
-internal fun CommentAction(post: Post, onIntent: (FeedIntent) -> Unit, modifier: Modifier = Modifier) {
+internal fun CommentAction(
+    post: Post,
+    onIntent: (FeedIntent) -> Unit,
+    modifier: Modifier = Modifier
+) {
     TextButton(
         modifier = modifier
             .clip(MaterialTheme.shapes.extraLarge)
@@ -72,7 +88,10 @@ internal fun CommentAction(post: Post, onIntent: (FeedIntent) -> Unit, modifier:
         ) {
             Icon(
                 imageVector = Icons.Filled.ChatBubbleOutline,
-                contentDescription = stringResource(Res.string.feed_comment_post, post.comments?.size ?: 0),
+                contentDescription = stringResource(
+                    Res.string.feed_comment_post,
+                    post.comments?.size ?: 0
+                ),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
 

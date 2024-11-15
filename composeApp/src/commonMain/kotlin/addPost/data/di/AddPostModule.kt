@@ -6,6 +6,8 @@ import addPost.domain.AddPostRepository
 import addPost.domain.AddPostService
 import addPost.presentation.AddPostState
 import addPost.presentation.AddPostViewModel
+import org.koin.core.module.dsl.bind
+import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
@@ -20,8 +22,8 @@ import org.koin.dsl.module
  * can be in while adding a post. It's freshly constructed for each new instance.
  */
 val addPostModule = module {
-    factory<AddPostRepository> { AddPostRepositoryImpl(get(), get(), get(), get()) }
-    factory<AddPostService> { AddPostServiceImpl(get(), get()) }
+    factoryOf(::AddPostRepositoryImpl) { bind<AddPostRepository>() }
+    factoryOf(::AddPostServiceImpl) { bind<AddPostService>() }
     viewModelOf(::AddPostViewModel)
     factory { AddPostState() }
 }

@@ -6,6 +6,8 @@ import login.domain.LoginRepository
 import login.domain.LoginService
 import login.presentation.LoginState
 import login.presentation.LoginViewModel
+import org.koin.core.module.dsl.bind
+import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
@@ -24,8 +26,8 @@ import org.koin.dsl.module
  * @factory LoginState: A factory which provides a state for the Login functionality.
  */
 val loginModule = module {
-    factory<LoginService> { LoginServiceImpl(get()) }
-    factory<LoginRepository> { LoginRepositoryImpl(get(), get()) }
+    factoryOf(::LoginServiceImpl) { bind<LoginService>() }
+    factoryOf(::LoginRepositoryImpl) { bind<LoginRepository>() }
     viewModelOf(::LoginViewModel)
     factory { LoginState() }
 }

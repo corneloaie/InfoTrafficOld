@@ -23,7 +23,6 @@ private const val SAVED_UI_STATE_KEY = "savedUiStateKey"
 /**
  * This is the BaseViewModel abstract class. It's a part of base architecture, responsible for the process of state mutation
  * in a reactive and unidirectional manner. The four generic types are UI_STATE, PARTIAL_UI_STATE, INTENT and EFFECT.
- * This class extends from ViewModel of the moe.tlaster.precompose package.
  *
  * @param initialState is the initial state of the View.
  * @param savedStateHandle is used to manage persisting view state. It provides a way to consume restorable state and

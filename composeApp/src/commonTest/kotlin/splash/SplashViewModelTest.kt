@@ -11,7 +11,6 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
-import moe.tlaster.precompose.stateholder.SavedStateHolder
 import pro.respawn.apiresult.ApiResult
 import splash.domain.SplashRepository
 import splash.presentation.SplashEffect
@@ -40,7 +39,7 @@ class SplashViewModelTest {
 
     @Test
     fun `when getToken is successful navigate to feed`() = runTest {
-       everySuspend { repository.getToken() } returns ApiResult.Success("token")
+        everySuspend { repository.getToken() } returns ApiResult.Success("token")
 
 
         val viewModel = initViewModel()

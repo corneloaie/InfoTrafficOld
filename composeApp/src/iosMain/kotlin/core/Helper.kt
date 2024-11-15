@@ -13,8 +13,8 @@ import org.koin.core.logger.Level
 fun initKoin() {
     startKoin {
         modules(appModule)
-        createEagerInstances()
         logger(CommonLogger(level = Level.DEBUG))
+        createEagerInstances()
     }
 }
 

@@ -56,7 +56,7 @@ kotlin {
             implementation(libs.bundles.coil)
             implementation(libs.kmpnotifier)
             implementation(libs.bundles.stately)
-            implementation(libs.lifecycle.viewmodel.compose)
+            implementation(libs.bundles.androidx.lifecycle)
             implementation(libs.navigation)
         }
 
@@ -71,7 +71,6 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.ktor.client.android)
             implementation(libs.androidx.activity.compose)
-            implementation(libs.koin.android)
             implementation(libs.firebase.crashlytics)
             implementation(libs.firebase.analytics)
         }

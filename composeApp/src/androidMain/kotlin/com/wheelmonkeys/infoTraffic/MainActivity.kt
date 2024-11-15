@@ -11,7 +11,6 @@ import app.presentation.ui.App
 import com.mmk.kmpnotifier.extensions.onCreateOrOnNewIntent
 import com.mmk.kmpnotifier.notification.NotifierManager
 import core.util.CommonLogger
-import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
 import org.koin.core.logger.Level
@@ -25,11 +24,18 @@ class MainActivity : ComponentActivity() {
 
         if (GlobalContext.getOrNull() == null) {
             startKoin {
-                androidContext(applicationContext)
                 logger(CommonLogger(level = Level.DEBUG))
-                modules(listOf(module {
-                    single<ComponentActivity> { this@MainActivity }
-                }, appModule))
+                modules(
+                    listOf(
+                        module {
+                            single<ComponentActivity> { this@MainActivity }
+                        },
+                        module {
+                            single { applicationContext }
+                        },
+                        appModule
+                    )
+                )
 
                 createEagerInstances()
             }

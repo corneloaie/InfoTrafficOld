@@ -1,5 +1,6 @@
 package splash
 
+import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import dev.mokkery.answering.returns
 import dev.mokkery.everySuspend
@@ -26,6 +27,7 @@ import kotlin.test.assertEquals
 class SplashViewModelTest {
 
     private val repository by lazy { mock<SplashRepository>() }
+    private val savedStateHandle by lazy { mock<SavedStateHandle>() }
 
     @BeforeTest
     fun setUp() {
@@ -77,7 +79,7 @@ class SplashViewModelTest {
 
     private fun initViewModel() = SplashViewModel(
         initialState = SplashState(),
-        savedStateHolder = SavedStateHolder("root", null),
+        savedStateHandle = savedStateHandle,
         splashRepository = repository
     )
 }

@@ -53,7 +53,9 @@ class FeedViewModel(
                     if (it.id == partialState.post.id) {
                         partialState.post.copy(
                             isLiked = partialState.post.isLiked?.not(),
-                            likes = if (partialState.post.isLiked == true) partialState.post.likes?.minus(1)
+                            likes = if (partialState.post.isLiked == true) partialState.post.likes?.minus(
+                                1
+                            )
                             else partialState.post.likes?.plus(1)
                         )
                     } else {

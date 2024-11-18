@@ -1,5 +1,6 @@
 package feed
 
+import androidx.lifecycle.SavedStateHandle
 import dev.mokkery.answering.returns
 import dev.mokkery.everySuspend
 import dev.mokkery.mock
@@ -28,6 +29,7 @@ import kotlin.test.assertTrue
 class FeedViewModelTest : KoinTest {
 
     private val repository by lazy { mock<FeedRepository>() }
+    private val savedStateHandle by lazy { mock<SavedStateHandle>() }
 
     @BeforeTest
     fun setUp() {
@@ -100,7 +102,7 @@ class FeedViewModelTest : KoinTest {
 
     private fun initViewModel() = FeedViewModel(
         initialState = FeedState(),
-        savedStateHolder = SavedStateHolder("root", null),
+        savedStateHandle = savedStateHandle,
         feedRepository = repository
     )
 

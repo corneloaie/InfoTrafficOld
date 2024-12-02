@@ -1,6 +1,11 @@
 package feed.presentation.ui
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -22,13 +27,18 @@ import feed.presentation.FeedViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FeedScreen(feedViewModel: FeedViewModel, onAcceptIntent: (AppIntent) -> Unit) {
+fun FeedScreen(
+    feedViewModel: FeedViewModel,
+    paddingValues: PaddingValues,
+    onAcceptIntent: (AppIntent) -> Unit
+) {
     val state by feedViewModel.uiState.collectAsStateWithLifecycle()
     val pullToRefreshState = rememberPullToRefreshState()
 
     FeedEffectComposable(feedViewModel = feedViewModel, onAcceptIntent = onAcceptIntent)
 
     PullToRefreshBox(
+        modifier = Modifier.padding(bottom = paddingValues.calculateBottomPadding()),
         isRefreshing = state.isLoading,
         state = pullToRefreshState,
         onRefresh = {

@@ -40,6 +40,7 @@
     <string name="feed_comments">%1d Comments</string>
 
     <!-- Feed A11y Strings -->
+    <string name="feed">Feed</string>
     <string name="feed_likes_post">%1$d Likes</string>
     <string name="feed_like_post">Like post</string>
     <string name="feed_dislike_post">Dislike post</string>
@@ -73,4 +74,13 @@
     <string name="add_police_action">Police</string>
     <string name="add_car_issue_action">Car issue</string>
     <string name="add_report_parking_action">Report parking</string>
+
+    <!-- Notifications A11y Strings -->
+    <string name="notifications">News</string>
+
+    <!-- Profile A11y Strings -->
+    <string name="profile">Profile</string>
+
+    <!-- Chat A11y Strings -->
+    <string name="chat">Chat</string>
 </resources>

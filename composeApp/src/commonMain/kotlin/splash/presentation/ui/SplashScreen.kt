@@ -10,7 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.domain.AppRoutes
+import app.domain.Screen
 import app.presentation.AppIntent
 import core.presentation.theme.montserratFontFamily
 import splash.presentation.SplashEffect
@@ -24,8 +24,8 @@ fun SplashScreen(splashViewModel: SplashViewModel, onAcceptIntent: (AppIntent) -
     LaunchedEffect(Unit) {
         splashViewModel.effect.collect {
             when (it) {
-                SplashEffect.NavigateToFeed -> onAcceptIntent(AppIntent.NavigateToScreen(AppRoutes.Feed))
-                SplashEffect.NavigateToLogin -> onAcceptIntent(AppIntent.NavigateToScreen(AppRoutes.Login))
+                SplashEffect.NavigateToFeed -> onAcceptIntent(AppIntent.NavigateToScreen(Screen.Feed))
+                SplashEffect.NavigateToLogin -> onAcceptIntent(AppIntent.NavigateToScreen(Screen.Login))
             }
         }
     }

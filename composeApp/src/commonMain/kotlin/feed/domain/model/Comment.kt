@@ -17,7 +17,7 @@ data class Comment(
     @SerialName(value = "authorId")
     val authorId: String?,
     @SerialName(value = "id")
-    val id: String?,
+    val id: String,
     @SerialName(value = "likes")
     val likes: Int?,
     @SerialName(value = "message")

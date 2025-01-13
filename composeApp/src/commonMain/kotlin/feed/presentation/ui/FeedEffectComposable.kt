@@ -2,6 +2,7 @@ package feed.presentation.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import app.domain.Screen
 import app.presentation.AppIntent
 import app.presentation.model.SnackbarUiModel
 import feed.presentation.FeedEffect
@@ -33,6 +34,10 @@ fun FeedEffectComposable(
                             )
                         )
                     )
+                }
+
+                is FeedEffect.NavigateToDetail -> {
+                    onAcceptIntent(AppIntent.NavigateToScreen(Screen.PostDetails(it.post.id)))
                 }
             }
         }

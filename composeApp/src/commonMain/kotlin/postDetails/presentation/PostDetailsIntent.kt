@@ -1,9 +1,11 @@
 package postDetails.presentation
 
 import feed.domain.model.Comment
+import feed.domain.model.Post
 
 sealed interface PostDetailsIntent {
-
-    data object GetPostDetails : PostDetailsIntent
+    data class GetPostDetails(val postId: String) : PostDetailsIntent
     data class PostComment(val comment: Comment)
+    data class LikePost(val post: Post) : PostDetailsIntent
+    data class SharePost(val post: Post) : PostDetailsIntent
 }

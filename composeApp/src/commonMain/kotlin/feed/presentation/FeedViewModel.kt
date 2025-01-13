@@ -32,7 +32,12 @@ class FeedViewModel(
             FeedIntent.GetFeed -> getFeed()
             is FeedIntent.LikePost -> likePost(post = intent.post)
             is FeedIntent.SharePost -> sharePost(post = intent.post)
+            is FeedIntent.CommentPost -> commentPost(post = intent.post)
         }
+
+    private fun commentPost(post: Post): Flow<PartialState> = flow {
+        sendEffect(FeedEffect.NavigateToDetail(post))
+    }
 
     override fun reduceUiState(previousState: FeedState, partialState: PartialState): FeedState =
         when (partialState) {

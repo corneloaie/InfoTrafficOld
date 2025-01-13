@@ -52,7 +52,8 @@ fun AppEffect(
                             popUpTo(navController.graph.startDestinationId) {
                                 inclusive = true
                             }
-                        }
+                        },
+
                     )
                 }
 

@@ -1,19 +1,20 @@
 package postDetails.presentation
 
 import feed.domain.model.Comment
+import feed.domain.model.Post
 import kotlinx.serialization.Serializable
 
 @Serializable
 data class PostDetailsState(
     val isLoading: Boolean = false,
     val isError: Boolean = false,
-    val comments: List<Comment> = emptyList()
+    val post: Post? = null,
 ) {
 
     sealed interface PartialState {
-        data class PostDetailsLoaded(val posts: List<Comment>) : PartialState
+        data class PostDetailsLoaded(val post: Post) : PartialState
         data object Loading : PartialState
         data object Error : PartialState
-        data class LikeComment(val post: Comment) : PartialState
+        data class LikedPost(val post: Post) : PartialState
     }
 }

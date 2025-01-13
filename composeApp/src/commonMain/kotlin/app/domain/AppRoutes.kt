@@ -5,6 +5,7 @@ import androidx.compose.material.icons.automirrored.rounded.Chat
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Public
+import feed.domain.model.Post
 import infotraffic.composeapp.generated.resources.Res
 import infotraffic.composeapp.generated.resources.chat
 import infotraffic.composeapp.generated.resources.feed
@@ -59,5 +60,5 @@ sealed interface Screen {
     data object Splash : Screen
 
     @Serializable
-    data object PostDetails : Screen
+    data class PostDetails(val postId: String) : Screen
 }

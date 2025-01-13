@@ -108,7 +108,6 @@ class FeedServiceImpl(
      * If the server response status is 200, the response body, which should contain a `List` of `String`s representing the liked posts, is returned.
      * For any other status value, an exception is thrown with an error message indicating that there was an issue fetching likes.
      **/
-    @OptIn(ExperimentalResourceApi::class)
     override suspend fun getLikes(): ApiResult<List<String>> =
         ApiResult {
             val token = dataStore.data.map { preferences ->

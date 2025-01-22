@@ -10,10 +10,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import infotraffic.composeapp.generated.resources.Res
 import infotraffic.composeapp.generated.resources.add_post_body_hint
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.stringResource
 
-@OptIn(ExperimentalResourceApi::class)
 @Composable
 fun AddPostBody(
     state: AddPostState,

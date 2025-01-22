@@ -1,9 +1,7 @@
 package app.presentation.ui
 
 import addPost.data.di.provideAddPostScene
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -38,11 +36,13 @@ fun AppNavHost(
     NavHost(
         navController = navController,
         startDestination = Screen.Splash,
-        modifier = Modifier.statusBarsPadding().navigationBarsPadding(),
+        modifier = Modifier.padding(paddingValues)
+            .consumeWindowInsets(paddingValues)
+            .imePadding(),
     ) {
         provideSplashScene(onAcceptIntent = appViewModel::acceptIntent)
         provideLoginScene(onAcceptIntent = appViewModel::acceptIntent)
-        provideFeedScene(onAcceptIntent = appViewModel::acceptIntent, paddingValues = paddingValues)
+        provideFeedScene(onAcceptIntent = appViewModel::acceptIntent)
         provideAddPostScene(onAcceptIntent = appViewModel::acceptIntent)
         providePostDetailsScene(onAcceptIntent = appViewModel::acceptIntent)
         navigation<Screen.Onboarding>(

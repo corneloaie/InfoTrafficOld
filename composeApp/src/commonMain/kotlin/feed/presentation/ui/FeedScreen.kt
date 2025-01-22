@@ -28,8 +28,8 @@ import feed.presentation.FeedViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FeedScreen(
+    modifier: Modifier = Modifier,
     feedViewModel: FeedViewModel,
-    paddingValues: PaddingValues,
     onAcceptIntent: (AppIntent) -> Unit
 ) {
     val state by feedViewModel.uiState.collectAsStateWithLifecycle()
@@ -38,7 +38,7 @@ fun FeedScreen(
     FeedEffectComposable(feedViewModel = feedViewModel, onAcceptIntent = onAcceptIntent)
 
     PullToRefreshBox(
-        modifier = Modifier.padding(bottom = paddingValues.calculateBottomPadding()),
+        modifier = modifier,
         isRefreshing = state.isLoading,
         state = pullToRefreshState,
         onRefresh = {

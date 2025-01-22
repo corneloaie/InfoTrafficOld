@@ -1,6 +1,5 @@
 package feed.data.di
 
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import app.domain.Screen
@@ -26,7 +25,6 @@ import org.koin.compose.viewmodel.koinViewModel
  */
 fun NavGraphBuilder.provideFeedScene(
     onAcceptIntent: (AppIntent) -> Unit,
-    paddingValues: PaddingValues
 ) {
     composable<Screen.Feed> {
         onAcceptIntent(
@@ -35,7 +33,7 @@ fun NavGraphBuilder.provideFeedScene(
             )
         )
         val feedViewModel = koinViewModel<FeedViewModel>()
-        FeedScreen(feedViewModel, paddingValues) { appIntent ->
+        FeedScreen(feedViewModel = feedViewModel) { appIntent ->
             onAcceptIntent(appIntent)
         }
     }

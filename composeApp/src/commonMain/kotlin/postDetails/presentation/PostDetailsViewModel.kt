@@ -1,5 +1,7 @@
 package postDetails.presentation
 
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
 import androidx.lifecycle.SavedStateHandle
 import androidx.navigation.toRoute
 import app.domain.Screen
@@ -11,6 +13,7 @@ import postDetails.domain.PostDetailsRepository
 import postDetails.presentation.PostDetailsState.PartialState
 import pro.respawn.apiresult.onError
 import pro.respawn.apiresult.onSuccess
+import pro.respawn.apiresult.then
 
 class PostDetailsViewModel(
     initialState: PostDetailsState,
@@ -21,6 +24,7 @@ class PostDetailsViewModel(
     savedStateHandle = savedStateHandle,
     uiStateClass = PostDetailsState::class,
 ) {
+    val commentState: TextFieldState = TextFieldState()
 
     init {
         val postId = savedStateHandle.toRoute<Screen.PostDetails>().postId
@@ -32,7 +36,18 @@ class PostDetailsViewModel(
             is PostDetailsIntent.GetPostDetails -> getPostDetails(intent.postId)
             is PostDetailsIntent.LikePost -> likePost(post = intent.post)
             is PostDetailsIntent.SharePost -> sharePost(post = intent.post)
+            is PostDetailsIntent.PostComment -> commentPost(postId = intent.postId)
         }
+
+    private fun commentPost(postId: String): Flow<PartialState> = flow {
+        postDetailsRepository.comment(postId = postId, text = commentState.text.toString())
+            .also { commentState.clearText() }
+            .onSuccess {
+
+            }.onError {
+                emit(PartialState.Error)
+            }
+    }
 
     private fun getPostDetails(postId: String): Flow<PartialState> = flow {
         emit(PartialState.Loading)

@@ -13,7 +13,6 @@ import postDetails.domain.PostDetailsRepository
 import postDetails.presentation.PostDetailsState.PartialState
 import pro.respawn.apiresult.onError
 import pro.respawn.apiresult.onSuccess
-import pro.respawn.apiresult.then
 
 class PostDetailsViewModel(
     initialState: PostDetailsState,
@@ -37,8 +36,14 @@ class PostDetailsViewModel(
             is PostDetailsIntent.LikePost -> likePost(post = intent.post)
             is PostDetailsIntent.SharePost -> sharePost(post = intent.post)
             is PostDetailsIntent.PostComment -> commentPost(postId = intent.postId)
+            is PostDetailsIntent.GetComments -> getComments(postId = intent.postId)
         }
 
+    private fun getComments(postId: String): Flow<PartialState> = flow {
+        postDetailsRepository.getComments(postId = postId).onSuccess {
+
+        }
+    }
     private fun commentPost(postId: String): Flow<PartialState> = flow {
         postDetailsRepository.comment(postId = postId, text = commentState.text.toString())
             .also { commentState.clearText() }

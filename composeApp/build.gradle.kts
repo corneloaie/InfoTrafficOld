@@ -58,6 +58,7 @@ kotlin {
             implementation(libs.bundles.stately)
             implementation(libs.bundles.androidx.lifecycle)
             implementation(libs.navigation)
+            implementation(libs.paging)
         }
 
         commonTest.dependencies {

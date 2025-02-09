@@ -8,4 +8,5 @@ sealed interface PostDetailsIntent {
     data class PostComment(val postId: String): PostDetailsIntent
     data class LikePost(val post: Post) : PostDetailsIntent
     data class SharePost(val post: Post) : PostDetailsIntent
+    data class GetComments(val postId: String) : PostDetailsIntent
 }

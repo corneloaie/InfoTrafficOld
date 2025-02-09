@@ -2,9 +2,11 @@ package postDetails.data
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.paging.PagingData
 import core.database.USER_TOKEN
 import core.database.extractJWT
 import core.network.HttpRoutes
+import feed.domain.model.Comment
 import feed.domain.model.Post
 import infotraffic.composeapp.generated.resources.Res
 import infotraffic.composeapp.generated.resources.error_fetching_likes
@@ -98,4 +100,23 @@ class PostDetailsServiceImpl(
                 }
             } ?: throw Exception(getString(Res.string.user_not_logged_in))
         }
+
+    override suspend fun getComments(postId: String, pageSize: Int, first: Int): ApiResult<List<Comment>> = ApiResult {
+        val token = dataStore.data.map { preferences ->
+            preferences[USER_TOKEN]
+        }.first()
+        token?.let {
+            val response = client.get {
+                url(HttpRoutes.COMMENTS.replace("{postId}", postId))
+                contentType(ContentType.Application.Json)
+                bearerAuth(it)
+                parameter("Rows", pageSize)
+                parameter("First", first)
+            }
+            when (response.status.value) {
+                200 -> response.body<List<Comment>>()
+                else -> throw Exception("Error fetching comments")
+            }
+        } ?: throw Exception(getString(Res.string.user_not_logged_in))
+    }
 }

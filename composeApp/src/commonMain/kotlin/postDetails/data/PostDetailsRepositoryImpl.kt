@@ -1,7 +1,9 @@
 package postDetails.data
 
+import androidx.paging.PagingData
 import core.presentation.util.computeTimeElapsed
 import core.share.ShareService
+import feed.domain.model.Comment
 import feed.domain.model.Post
 import kotlinx.datetime.Clock
 import postDetails.domain.PostDetailsRepository
@@ -35,4 +37,7 @@ class PostDetailsRepositoryImpl(
 
     override suspend fun comment(postId: String, text: String): ApiResult<Unit> =
         api.comment(postId, text)
+
+    override suspend fun getComments(postId: String): ApiResult<PagingData<Comment>> =
+        api.getComments(postId)
 }

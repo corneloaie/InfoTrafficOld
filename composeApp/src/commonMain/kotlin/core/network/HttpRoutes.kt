@@ -22,5 +22,6 @@ object HttpRoutes {
     const val LIKES = "${BASE_URL}/accounts/{userId}/likes"
     const val ADD_POST = "${BASE_URL}/events"
     const val COMMENT = "${BASE_URL}/events/{postId}/comments"
+    const val COMMENTS = "${BASE_URL}/events/{postId}/comments"
 
 }

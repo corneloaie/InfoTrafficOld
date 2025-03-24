@@ -25,7 +25,7 @@ play_integrity = "1.4.0"
 assertk = "0.28.1"
 turbine = "1.2.0"
 ksp = "2.0.21-1.0.28"
-mokkery = "2.5.1"
+mokkery = "2.7.2"
 androidx-lifecycle = "2.8.4"
 
 [libraries]

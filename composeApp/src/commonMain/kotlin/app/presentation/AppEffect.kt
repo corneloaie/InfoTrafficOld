@@ -1,6 +1,6 @@
 package app.presentation
 
-import app.domain.AppRoutes
+import app.domain.Screen
 import app.presentation.model.SnackbarUiModel
 
 /**
@@ -22,7 +22,7 @@ sealed interface AppEffect {
     data class ShowSnackbar(val snackbarUiModel: SnackbarUiModel) : AppEffect
 
     //TODO change to accept String + resources in order for one feature to not know about the other
-    data class NavigateToScreen(val route: AppRoutes) : AppEffect
+    data class NavigateToScreen(val route: Screen) : AppEffect
 
     data class ShowAddPostBottomSheet(val value: Boolean) : AppEffect
 }

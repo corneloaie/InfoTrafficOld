@@ -8,7 +8,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.navigation.NavHostController
 import androidx.navigation.navOptions
+import app.domain.Screen
 import app.domain.bottomNavItems
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * This is a composable `AppBottomBar` function which provides a bottom navigation bar.
@@ -30,7 +32,7 @@ import app.domain.bottomNavItems
  */
 @Composable
 fun AppBottomBar(
-    currentRoute: String,
+    currentRoute: Screen,
     navController: NavHostController
 ) {
     NavigationBar {
@@ -39,10 +41,10 @@ fun AppBottomBar(
                 icon = {
                     Icon(
                         painter = rememberVectorPainter(navItem.third),
-                        contentDescription = navItem.second
+                        contentDescription = stringResource(navItem.second)
                     )
                 },
-                label = { Text(navItem.second) },
+                label = { Text(stringResource(navItem.second)) },
                 selected = currentRoute == navItem.first,
                 onClick = {
                     navController.navigate(

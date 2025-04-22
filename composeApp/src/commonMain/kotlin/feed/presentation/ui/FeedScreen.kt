@@ -1,6 +1,11 @@
 package feed.presentation.ui
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -22,13 +27,18 @@ import feed.presentation.FeedViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FeedScreen(feedViewModel: FeedViewModel, onAcceptIntent: (AppIntent) -> Unit) {
+fun FeedScreen(
+    modifier: Modifier = Modifier,
+    feedViewModel: FeedViewModel,
+    onAcceptIntent: (AppIntent) -> Unit
+) {
     val state by feedViewModel.uiState.collectAsStateWithLifecycle()
     val pullToRefreshState = rememberPullToRefreshState()
 
     FeedEffectComposable(feedViewModel = feedViewModel, onAcceptIntent = onAcceptIntent)
 
     PullToRefreshBox(
+        modifier = modifier,
         isRefreshing = state.isLoading,
         state = pullToRefreshState,
         onRefresh = {
@@ -48,7 +58,12 @@ fun FeedScreen(feedViewModel: FeedViewModel, onAcceptIntent: (AppIntent) -> Unit
             contentPadding = PaddingValues(InfoTrafficTheme.dimensions.size05)
         ) {
             itemsIndexed(state.feed, key = { _, item -> item.id }) { index, post ->
-                PostItem(post = post, onIntent = feedViewModel::acceptIntent)
+                PostItem(
+                    post = post,
+                    onShareAction = { feedViewModel.acceptIntent(FeedIntent.SharePost(post)) },
+                    onCommentAction = { feedViewModel.acceptIntent(FeedIntent.CommentPost(post)) },
+                    onLikeAction = { feedViewModel.acceptIntent(FeedIntent.LikePost(post)) }
+                )
                 if (index < state.feed.lastIndex) {
                     HorizontalDivider(modifier = Modifier.padding(vertical = InfoTrafficTheme.dimensions.size03))
                 }
@@ -58,7 +73,12 @@ fun FeedScreen(feedViewModel: FeedViewModel, onAcceptIntent: (AppIntent) -> Unit
 }
 
 @Composable
-fun PostItem(post: Post, modifier: Modifier = Modifier, onIntent: (FeedIntent) -> Unit) {
+fun PostItem(
+    post: Post, modifier: Modifier = Modifier,
+    onShareAction: () -> Unit,
+    onCommentAction: () -> Unit,
+    onLikeAction: () -> Unit,
+) {
     Column(
         modifier = modifier
     ) {
@@ -67,6 +87,11 @@ fun PostItem(post: Post, modifier: Modifier = Modifier, onIntent: (FeedIntent) -
         PostDescription(post)
         PostImage(post)
         Spacer(modifier = Modifier.height(InfoTrafficTheme.dimensions.size02))
-        PostActions(post = post, onIntent = onIntent)
+        PostActions(
+            post = post,
+            onShareAction = onShareAction,
+            onCommentAction = onCommentAction,
+            onLikeAction = onLikeAction,
+        )
     }
 }

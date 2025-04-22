@@ -36,6 +36,7 @@
     <string name="feed_comments">%1d Comentarii</string>
 
     <!-- Feed A11y Strings -->
+    <string name="feed">Feed</string>
     <string name="feed_likes_post">%1$d Aprecieri</string>
     <string name="feed_like_post">Apreciază postarea</string>
     <string name="feed_dislike_post">Nu îmi place postarea</string>
@@ -68,4 +69,13 @@
     <string name="add_police_action">Poliție</string>
     <string name="add_car_issue_action">Problemă auto</string>
     <string name="add_report_parking_action">Raportează parcare</string>
+
+    <!-- Notifications A11y Strings -->
+    <string name="notifications">Noutati</string>
+
+    <!-- Profile A11y Strings -->
+    <string name="profile">Profil</string>
+
+    <!-- Chat A11y Strings -->
+    <string name="chat">Chat</string>
 </resources>

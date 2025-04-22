@@ -26,14 +26,9 @@ class FeedRepositoryImpl(
     private val api: FeedService,
     private val shareService: ShareService,
 ) : FeedRepository {
-    override suspend fun getPosts(): ApiResult<List<Post>> =
-        api.getPosts()
 
     override suspend fun like(postId: String): ApiResult<Unit> =
         api.like(postId)
-
-    override suspend fun getLikes(): ApiResult<List<String>> =
-        api.getLikes()
 
     override suspend fun sharePost(postId: String): ApiResult<Unit> =
         shareService.sharePost(postId)

@@ -2,7 +2,7 @@ package login.presentation.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import app.domain.AppRoutes
+import app.domain.Screen
 import app.presentation.AppIntent
 import app.presentation.model.SnackbarUiModel
 import login.presentation.LoginEffect.LoginError
@@ -25,7 +25,7 @@ fun LoginEffectComposable(
         loginViewModel.effect.collect {
             when (it) {
                 is LoginSuccess -> {
-                    onAcceptIntent(AppIntent.NavigateToScreen(AppRoutes.Feed))
+                    onAcceptIntent(AppIntent.NavigateToScreen(Screen.Feed))
                 }
 
                 is LoginError -> {

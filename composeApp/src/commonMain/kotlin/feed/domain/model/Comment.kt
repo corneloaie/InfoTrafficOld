@@ -10,16 +10,16 @@ import kotlinx.serialization.Serializable
  * @property authorId The identifier of the author of the comment. This value might be null, and it's serialized as "authorId".
  * @property id The unique identifier for the comment. This value might be null, and it's serialized as "id".
  * @property likes The number of likes the comment has received. This value might be null, and it's serialized as "likes".
- * @property message The actual text of the comment. This value might be null, and it's serialized as "message".
+ * @property content The actual text of the comment. This value might be null, and it's serialized as "message".
  */
 @Serializable
 data class Comment(
     @SerialName(value = "authorId")
     val authorId: String?,
     @SerialName(value = "id")
-    val id: String?,
+    val id: String,
     @SerialName(value = "likes")
     val likes: Int?,
-    @SerialName(value = "message")
-    val message: String?
+    @SerialName(value = "content")
+    val content: String?
 )

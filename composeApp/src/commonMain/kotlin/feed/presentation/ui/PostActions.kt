@@ -1,11 +1,7 @@
 package feed.presentation.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChatBubbleOutline
 import androidx.compose.material.icons.filled.Share
@@ -21,7 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import core.presentation.theme.InfoTrafficTheme
 import feed.domain.model.Post
-import feed.presentation.FeedIntent
 import infotraffic.composeapp.generated.resources.Res
 import infotraffic.composeapp.generated.resources.feed_comment_post
 import infotraffic.composeapp.generated.resources.feed_likes_post
@@ -31,7 +26,9 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun PostActions(
     post: Post,
-    onIntent: (FeedIntent) -> Unit,
+    onShareAction: () -> Unit,
+    onCommentAction: () -> Unit,
+    onLikeAction: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -39,16 +36,16 @@ internal fun PostActions(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(InfoTrafficTheme.dimensions.size02)
     ) {
-        LikeAction(post = post, onIntent = onIntent, modifier = Modifier.weight(1f))
-        CommentAction(post = post, onIntent = onIntent, modifier = Modifier.weight(1f))
-        ShareAction(post = post, onIntent = onIntent, modifier = Modifier.weight(1f))
+        LikeAction(post = post, onLikeAction = onLikeAction, modifier = Modifier.weight(1f))
+        CommentAction(post = post, onCommentAction = onCommentAction, modifier = Modifier.weight(1f))
+        ShareAction(post = post, onShareAction = onShareAction, modifier = Modifier.weight(1f))
     }
 }
 
 @Composable
 internal fun ShareAction(
     post: Post,
-    onIntent: (FeedIntent) -> Unit,
+    onShareAction: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     TextButton(
@@ -56,9 +53,7 @@ internal fun ShareAction(
             .clip(MaterialTheme.shapes.extraLarge)
             .background(color = MaterialTheme.colorScheme.surfaceVariant)
             .height(InfoTrafficTheme.dimensions.size07),
-        onClick = {
-            onIntent(FeedIntent.SharePost(post))
-        }
+        onClick = onShareAction
     ) {
         Icon(
             imageVector = Icons.Filled.Share,
@@ -71,7 +66,7 @@ internal fun ShareAction(
 @Composable
 internal fun CommentAction(
     post: Post,
-    onIntent: (FeedIntent) -> Unit,
+    onCommentAction: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     TextButton(
@@ -79,9 +74,7 @@ internal fun CommentAction(
             .clip(MaterialTheme.shapes.extraLarge)
             .background(color = MaterialTheme.colorScheme.surfaceVariant)
             .height(InfoTrafficTheme.dimensions.size07),
-        onClick = {
-            //TODO implement comments
-        }
+        onClick = onCommentAction
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically
@@ -109,15 +102,13 @@ internal fun CommentAction(
 }
 
 @Composable
-internal fun LikeAction(post: Post, onIntent: (FeedIntent) -> Unit, modifier: Modifier = Modifier) {
+internal fun LikeAction(post: Post, onLikeAction: () -> Unit, modifier: Modifier = Modifier) {
     TextButton(
         modifier = modifier
             .clip(MaterialTheme.shapes.extraLarge)
             .background(color = MaterialTheme.colorScheme.surfaceVariant)
             .height(InfoTrafficTheme.dimensions.size07),
-        onClick = {
-            onIntent(FeedIntent.LikePost(post))
-        }
+        onClick = onLikeAction
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically

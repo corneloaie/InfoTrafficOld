@@ -28,74 +28,71 @@ import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AppBottomActionSheet(appViewModel: AppViewModel) {
+fun AppBottomActionSheet(onAcceptIntent: (AppIntent) -> Unit) {
     val sheetState = rememberModalBottomSheetState()
     val scope = rememberCoroutineScope()
 
     ModalBottomSheet(
         onDismissRequest = {
-            appViewModel.acceptIntent(AppIntent.ShowBottomActionSheet(false))
+            onAcceptIntent(AppIntent.ShowBottomActionSheet(false))
         },
         sheetState = sheetState
     ) {
-        Column(
-            modifier = Modifier.padding(
-                horizontal = InfoTrafficTheme.dimensions.size04,
-            )
+        Row(
+            modifier = Modifier.padding(horizontal = InfoTrafficTheme.dimensions.size04),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = "What do you see?",
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold,
+            Text(
+                text = "What do you see?",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
 
-                    )
-                Spacer(Modifier.weight(1.0f))
-                IconButton(onClick = {
-                    scope.launch {
-                        sheetState.hide()
-                    }.invokeOnCompletion {
-                        appViewModel.acceptIntent(AppIntent.ShowBottomActionSheet(false))
-                    }
-                }) {
-                    Icon(
-                        imageVector = Icons.Rounded.Clear,
-                        contentDescription = "Add content description",
-                        modifier = Modifier.size(InfoTrafficTheme.dimensions.size06)
-                    )
+                )
+            Spacer(Modifier.weight(1.0f))
+            IconButton(onClick = {
+                scope.launch {
+                    sheetState.hide()
+                }.invokeOnCompletion {
+                    onAcceptIntent(AppIntent.ShowBottomActionSheet(false))
                 }
+            }) {
+                Icon(
+                    imageVector = Icons.Rounded.Clear,
+                    contentDescription = "Add content description",
+                    modifier = Modifier.size(InfoTrafficTheme.dimensions.size06)
+                )
             }
+        }
 
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(3),
-                contentPadding = PaddingValues(InfoTrafficTheme.dimensions.size04),
-                verticalArrangement = Arrangement.spacedBy(InfoTrafficTheme.dimensions.size06)
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(3),
+            contentPadding = PaddingValues(InfoTrafficTheme.dimensions.size04),
+            verticalArrangement = Arrangement.spacedBy(InfoTrafficTheme.dimensions.size06)
 
-            ) {
-                items(actionItems) { actionItem ->
-                    Column(
-                        modifier = Modifier.clickable {
-                            appViewModel.acceptIntent(
-                                AppIntent.NavigationFromActionSheet(
-                                    actionItem.action
-                                )
+        ) {
+            items(actionItems) { actionItem ->
+                Column(
+                    modifier = Modifier.clickable {
+                        onAcceptIntent(
+                            AppIntent.NavigationFromActionSheet(
+                                actionItem.action
                             )
-                        },
-                        horizontalAlignment = Alignment.CenterHorizontally
+                        )
+                    },
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Box(
+                        modifier = Modifier.clip(CircleShape)
+                            .background(color = MaterialTheme.colorScheme.surfaceVariant)
+                            .padding(InfoTrafficTheme.dimensions.size04)
                     ) {
-                        Box(
-                            modifier = Modifier.clip(CircleShape)
-                                .background(color = MaterialTheme.colorScheme.surfaceVariant)
-                                .padding(InfoTrafficTheme.dimensions.size04)
-                        ) {
-                            Image(
-                                modifier = Modifier.size(InfoTrafficTheme.dimensions.size08),
-                                painter = painterResource(actionItem.icon),
-                                contentDescription = stringResource(actionItem.title)
-                            )
-                        }
-                        Text(text = stringResource(actionItem.title), textAlign = TextAlign.Center)
+                        Image(
+                            modifier = Modifier.size(InfoTrafficTheme.dimensions.size08),
+                            painter = painterResource(actionItem.icon),
+                            contentDescription = stringResource(actionItem.title)
+                        )
                     }
+                    Text(text = stringResource(actionItem.title), textAlign = TextAlign.Center)
                 }
             }
         }

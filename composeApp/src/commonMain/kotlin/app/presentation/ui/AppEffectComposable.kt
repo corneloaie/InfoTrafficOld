@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.navigation.NavHostController
 import androidx.navigation.navOptions
-import app.domain.AppRoutes
+import app.domain.Screen
 import app.presentation.AppEffect
 import app.presentation.AppViewModel
 import kotlinx.coroutines.launch
@@ -47,19 +47,20 @@ fun AppEffect(
 
                 is AppEffect.NavigateToScreen -> {
                     navController.navigate(
-                        route = it.route.value, navOptions {
+                        route = it.route, navOptions {
                             launchSingleTop = true
                             popUpTo(navController.graph.startDestinationId) {
                                 inclusive = true
                             }
-                        }
+                        },
+
                     )
                 }
 
                 is AppEffect.ShowAddPostBottomSheet -> {
                     if (it.value) {
                         navController.navigate(
-                            route = AppRoutes.AddPost.value,
+                            route = Screen.AddPost,
                         )
                     } else {
                         navController.popBackStack()

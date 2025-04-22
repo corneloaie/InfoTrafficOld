@@ -2,7 +2,7 @@ package feed.data.di
 
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import app.domain.AppRoutes
+import app.domain.Screen
 import app.presentation.AppIntent
 import feed.presentation.FeedViewModel
 import feed.presentation.ui.FeedScreen
@@ -10,7 +10,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 /**
  * This function `provideFeedScene` extends the `RouteBuilder` class to configure a scene dedicated
- * for displaying a feed, which corresponds to `AppRoutes.Feed.value` in the app's routing system. It
+ * for displaying a feed. It
  * takes a higher-order function `onAcceptIntent` as input which is a generic callback fired upon
  * app-wide intents.
  *
@@ -23,15 +23,17 @@ import org.koin.compose.viewmodel.koinViewModel
  * Lastly, `FeedScreen` is constructed and rendered with its view-model set to `feedViewModel` and
  * a callback function which triggers `onAcceptIntent` when a particular `appIntent` occurs.
  */
-fun NavGraphBuilder.provideFeedScene(onAcceptIntent: (AppIntent) -> Unit) {
-    composable(route = AppRoutes.Feed.value) {
+fun NavGraphBuilder.provideFeedScene(
+    onAcceptIntent: (AppIntent) -> Unit,
+) {
+    composable<Screen.Feed> {
         onAcceptIntent(
             AppIntent.ShowBottomNavigationAndFloatingAb(
                 true
             )
         )
         val feedViewModel = koinViewModel<FeedViewModel>()
-        FeedScreen(feedViewModel) { appIntent ->
+        FeedScreen(feedViewModel = feedViewModel) { appIntent ->
             onAcceptIntent(appIntent)
         }
     }

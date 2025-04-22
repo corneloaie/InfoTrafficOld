@@ -30,8 +30,7 @@ fun AddPostActionBar(
     val scope = rememberCoroutineScope()
 
     Row(
-        modifier = modifier.background(color = MaterialTheme.colorScheme.surfaceVariant)
-            .fillMaxWidth()
+        modifier = modifier.fillMaxWidth()
     ) {
         IconButton(
             onClick = {

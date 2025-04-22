@@ -9,13 +9,14 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
-import app.domain.AppRoutes
+import app.domain.Screen
 import app.presentation.AppIntent
 import app.presentation.AppViewModel
 import feed.data.di.provideFeedScene
 import login.data.di.provideLoginScene
 import onboarding.data.di.provideOnboardingLocationScene
 import onboarding.data.di.provideOnboardingPushNotificationsScene
+import postDetails.data.di.providePostDetailsScene
 import splash.data.di.provideSplashScene
 
 /**
@@ -29,48 +30,51 @@ import splash.data.di.provideSplashScene
 @Composable
 fun AppNavHost(
     navController: NavHostController,
-    appViewModel: AppViewModel
+    appViewModel: AppViewModel,
+    paddingValues: PaddingValues,
 ) {
     NavHost(
         navController = navController,
-        startDestination = AppRoutes.Splash.value,
-        modifier = Modifier.statusBarsPadding().navigationBarsPadding(),
+        startDestination = Screen.Splash,
+        modifier = Modifier.padding(paddingValues)
+            .consumeWindowInsets(paddingValues)
+            .imePadding(),
     ) {
         provideSplashScene(onAcceptIntent = appViewModel::acceptIntent)
         provideLoginScene(onAcceptIntent = appViewModel::acceptIntent)
         provideFeedScene(onAcceptIntent = appViewModel::acceptIntent)
         provideAddPostScene(onAcceptIntent = appViewModel::acceptIntent)
-        navigation(
-            route = AppRoutes.Onboarding.value,
-            startDestination = AppRoutes.OnboardingPushNotifications.value
+        providePostDetailsScene(onAcceptIntent = appViewModel::acceptIntent)
+        navigation<Screen.Onboarding>(
+            startDestination = Screen.OnboardingPushNotifications
         ) {
             provideOnboardingLocationScene(onAcceptIntent = appViewModel::acceptIntent)
             provideOnboardingPushNotificationsScene(onAcceptIntent = appViewModel::acceptIntent)
         }
 
-        composable(AppRoutes.Chat.value) {
+        composable<Screen.Chat> {
             appViewModel.acceptIntent(
                 AppIntent.ShowBottomNavigationAndFloatingAb(
                     true
                 )
             )
-            Text(AppRoutes.Chat.value)
+            Text(Screen.Chat.toString())
         }
-        composable(AppRoutes.Profile.value) {
+        composable<Screen.Profile> {
             appViewModel.acceptIntent(
                 AppIntent.ShowBottomNavigationAndFloatingAb(
                     true
                 )
             )
-            Text(AppRoutes.Profile.value)
+            Text(Screen.Profile.toString())
         }
-        composable(AppRoutes.Notifications.value) {
+        composable<Screen.Notifications> {
             appViewModel.acceptIntent(
                 AppIntent.ShowBottomNavigationAndFloatingAb(
                     true
                 )
             )
-            Text(AppRoutes.Notifications.value)
+            Text(Screen.Notifications.toString())
         }
     }
 }

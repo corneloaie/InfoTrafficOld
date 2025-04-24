@@ -7,6 +7,7 @@ import core.camera.di.cameraPlatformModule
 import core.database.di.dataStoreModule
 import core.gallery.di.galleryPlatformModule
 import core.network.di.networkModule
+import core.pagination.di.paginationModule
 import core.permissions.data.di.permissionPlatformModule
 import core.permissions.data.di.permissionsModule
 import core.share.di.shareModule
@@ -35,6 +36,7 @@ val featuresModules = listOf(
     dataStoreModule,
     networkModule,
     permissionPlatformModule,
+    paginationModule,
     permissionsModule,
     cameraPlatformModule,
     galleryPlatformModule,

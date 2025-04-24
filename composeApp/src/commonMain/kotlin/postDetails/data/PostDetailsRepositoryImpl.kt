@@ -1,6 +1,5 @@
 package postDetails.data
 
-import androidx.paging.PagingData
 import core.presentation.util.computeTimeElapsed
 import core.share.ShareService
 import feed.domain.model.Comment
@@ -8,7 +7,9 @@ import feed.domain.model.Post
 import kotlinx.datetime.Clock
 import postDetails.domain.PostDetailsRepository
 import postDetails.domain.PostDetailsService
-import pro.respawn.apiresult.*
+import pro.respawn.apiresult.ApiResult
+import pro.respawn.apiresult.flatMap
+import pro.respawn.apiresult.map
 
 class PostDetailsRepositoryImpl(
     private val api: PostDetailsService,
@@ -38,6 +39,7 @@ class PostDetailsRepositoryImpl(
     override suspend fun comment(postId: String, text: String): ApiResult<Unit> =
         api.comment(postId, text)
 
-    override suspend fun getComments(postId: String): ApiResult<PagingData<Comment>> =
-        api.getComments(postId)
+    override suspend fun getComments(postId: String, pageSize: Int, first: Int): ApiResult<List<Comment>> =
+        api.getComments(postId = postId, pageSize = pageSize, first = first)
+
 }

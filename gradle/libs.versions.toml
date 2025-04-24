@@ -27,7 +27,6 @@ turbine = "1.2.0"
 ksp = "2.1.20-1.0.32"
 mokkery = "2.5.1"
 androidx-lifecycle = "2.8.4"
-paging = "3.3.6"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activityCompose" }
@@ -43,7 +42,7 @@ androidx-lifecycle-runtime-compose = { group = "org.jetbrains.androidx.lifecycle
 firebase-analytics = { module = "com.google.firebase:firebase-analytics", version.ref = "firebaseAnalytics" }
 firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics", version.ref = "firebaseCrashlytics" }
 kmpnotifier = { module = "io.github.mirzemehdi:kmpnotifier", version.ref = "kmpnotifier" }
-koin-compose-viewmodel-nav = {module = "io.insert-koin:koin-compose-viewmodel-navigation", version.ref = "koin"}
+koin-compose-viewmodel-nav = { module = "io.insert-koin:koin-compose-viewmodel-navigation", version.ref = "koin" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
 ktor-client-android = { group = "io.ktor", name = "ktor-client-okhttp", version.ref = "ktorVersion" }
 ktor-client-core = { group = "io.ktor", name = "ktor-client-core", version.ref = "ktorVersion" }
@@ -55,8 +54,8 @@ logging = { module = "io.github.aakira:napier", version.ref = "logging" }
 stately-common = { module = "co.touchlab:stately-common", version.ref = "stately" }
 stately-concurrent-collections = { module = "co.touchlab:stately-concurrent-collections", version.ref = "stately" }
 android-play-integrity = { module = "com.google.android.play:integrity", version.ref = "play_integrity" }
-navigation = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "navigation"}
-paging=  { group = "androidx.paging" , name = "paging-common", version.ref = "paging"}
+navigation = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "navigation" }
+material3 = { group = "org.jetbrains.compose.material3", name = "material3", version = "1.8.0-alpha03" }
 
 # Testing libraries
 assertk = { module = "com.willowtreeapps.assertk:assertk", version.ref = "assertk" }

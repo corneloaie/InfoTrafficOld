@@ -43,7 +43,7 @@ kotlin {
             implementation(compose.animation)
             implementation(compose.components.resources)
             implementation(compose.components.uiToolingPreview)
-            implementation(compose.material3)
+            implementation(libs.material3)
             implementation(compose.materialIconsExtended)
             implementation(compose.runtimeSaveable)
             implementation(libs.bundles.ktor)
@@ -58,7 +58,6 @@ kotlin {
             implementation(libs.bundles.stately)
             implementation(libs.bundles.androidx.lifecycle)
             implementation(libs.navigation)
-            implementation(libs.paging)
         }
 
         commonTest.dependencies {

@@ -6,6 +6,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.navigation.toRoute
 import app.domain.Screen
 import core.base.BaseViewModel
+import core.pagination.PaginationManager
 import feed.domain.model.Post
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -18,6 +19,7 @@ class PostDetailsViewModel(
     initialState: PostDetailsState,
     savedStateHandle: SavedStateHandle,
     private val postDetailsRepository: PostDetailsRepository,
+    private val paginationManager: PaginationManager,
 ) : BaseViewModel<PostDetailsState, PartialState, PostDetailsIntent, PostDetailsEffect>(
     initialState = initialState,
     savedStateHandle = savedStateHandle,
@@ -28,6 +30,7 @@ class PostDetailsViewModel(
     init {
         val postId = savedStateHandle.toRoute<Screen.PostDetails>().postId
         acceptIntent(PostDetailsIntent.GetPostDetails(postId))
+        acceptIntent(PostDetailsIntent.GetComments(postId))
     }
 
     override fun mapIntents(intent: PostDetailsIntent): Flow<PartialState> =
@@ -40,9 +43,13 @@ class PostDetailsViewModel(
         }
 
     private fun getComments(postId: String): Flow<PartialState> = flow {
-        postDetailsRepository.getComments(postId = postId).onSuccess {
+        postDetailsRepository.getComments(postId = postId, pageSize = 0, first = 0)
+            .onSuccess {
 
-        }
+            }
+            .onError {
+
+            }
     }
     private fun commentPost(postId: String): Flow<PartialState> = flow {
         postDetailsRepository.comment(postId = postId, text = commentState.text.toString())
@@ -103,6 +110,12 @@ class PostDetailsViewModel(
             isLoading = false,
             isError = false,
             post = partialState.post
+        )
+
+        is PartialState.CommentsLoaded -> previousState.copy(
+            isLoading = false,
+            isError = false,
+            comments = partialState.comments
         )
     }
 }

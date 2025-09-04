@@ -18,7 +18,7 @@ kotlin {
             .configureEach {
                 compilerOptions {
                     jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
-                    languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_0
+                    languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_2
                 }
             }
     }
@@ -80,7 +80,7 @@ kotlin {
         }
     }
 
-    task("testClasses")
+    tasks.register("testClasses")
 }
 
 android {

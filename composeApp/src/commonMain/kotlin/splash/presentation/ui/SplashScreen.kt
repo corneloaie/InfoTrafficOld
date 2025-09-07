@@ -24,8 +24,19 @@ fun SplashScreen(splashViewModel: SplashViewModel, onAcceptIntent: (AppIntent) -
     LaunchedEffect(Unit) {
         splashViewModel.effect.collect {
             when (it) {
-                SplashEffect.NavigateToFeed -> onAcceptIntent(AppIntent.NavigateToScreen(Screen.Feed))
-                SplashEffect.NavigateToLogin -> onAcceptIntent(AppIntent.NavigateToScreen(Screen.Login))
+                SplashEffect.NavigateToFeed -> onAcceptIntent(
+                    AppIntent.NavigateToScreen(
+                        route = Screen.Main,
+                        clearBackStack = true
+                    )
+                )
+
+                SplashEffect.NavigateToLogin -> onAcceptIntent(
+                    AppIntent.NavigateToScreen(
+                        route = Screen.Login,
+                        clearBackStack = true
+                    )
+                )
             }
         }
     }

@@ -21,7 +21,7 @@ import app.presentation.model.SnackbarUiModel
  */
 sealed interface AppIntent {
     data class ShowSnackbar(val snackbarUiModel: SnackbarUiModel) : AppIntent
-    data class NavigateToScreen(val route: Screen) : AppIntent
+    data class NavigateToScreen(val route: Screen, val clearBackStack: Boolean = false) : AppIntent
     data class ShowAddEventBottomSheet(val value: Boolean = false) : AppIntent
     data class ShowBottomNavigation(val value: Boolean = false) : AppIntent
     data class ShowFloatingActionButton(val value: Boolean = false) : AppIntent

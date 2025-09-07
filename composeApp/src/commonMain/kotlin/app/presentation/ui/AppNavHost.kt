@@ -1,7 +1,10 @@
 package app.presentation.ui
 
 import addPost.data.di.provideAddPostScene
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -42,7 +45,6 @@ fun AppNavHost(
     ) {
         provideSplashScene(onAcceptIntent = appViewModel::acceptIntent)
         provideLoginScene(onAcceptIntent = appViewModel::acceptIntent)
-        provideFeedScene(onAcceptIntent = appViewModel::acceptIntent)
         provideAddPostScene(onAcceptIntent = appViewModel::acceptIntent)
         providePostDetailsScene(onAcceptIntent = appViewModel::acceptIntent)
         navigation<Screen.Onboarding>(
@@ -52,29 +54,33 @@ fun AppNavHost(
             provideOnboardingPushNotificationsScene(onAcceptIntent = appViewModel::acceptIntent)
         }
 
-        composable<Screen.Chat> {
-            appViewModel.acceptIntent(
-                AppIntent.ShowBottomNavigationAndFloatingAb(
-                    true
+        navigation<Screen.Main>(startDestination = Screen.Feed) {
+            provideFeedScene(onAcceptIntent = appViewModel::acceptIntent)
+            composable<Screen.Chat> {
+                appViewModel.acceptIntent(
+                    AppIntent.ShowBottomNavigationAndFloatingAb(
+                        true
+                    )
                 )
-            )
-            Text(Screen.Chat.toString())
-        }
-        composable<Screen.Profile> {
-            appViewModel.acceptIntent(
-                AppIntent.ShowBottomNavigationAndFloatingAb(
-                    true
+                Text(Screen.Chat.toString())
+            }
+            composable<Screen.Profile> {
+                appViewModel.acceptIntent(
+                    AppIntent.ShowBottomNavigationAndFloatingAb(
+                        true
+                    )
                 )
-            )
-            Text(Screen.Profile.toString())
-        }
-        composable<Screen.Notifications> {
-            appViewModel.acceptIntent(
-                AppIntent.ShowBottomNavigationAndFloatingAb(
-                    true
+                Text(Screen.Profile.toString())
+            }
+            composable<Screen.Notifications> {
+                appViewModel.acceptIntent(
+                    AppIntent.ShowBottomNavigationAndFloatingAb(
+                        true
+                    )
                 )
-            )
-            Text(Screen.Notifications.toString())
+                Text(Screen.Notifications.toString())
+            }
         }
+
     }
 }

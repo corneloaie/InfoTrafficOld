@@ -3,6 +3,7 @@ package app.presentation
 import androidx.lifecycle.SavedStateHandle
 import app.presentation.AppEffect.*
 import app.presentation.AppState.PartialState
+import app.presentation.AppState.PartialState.*
 import app.presentation.model.Action
 import com.mmk.kmpnotifier.notification.NotifierManager
 import core.base.BaseViewModel
@@ -62,19 +63,18 @@ class AppViewModel(
             }
 
             is AppIntent.NavigateToScreen -> flow {
-                sendEffect(NavigateToScreen(intent.route))
-
+                sendEffect(NavigateToScreen(intent.route, intent.clearBackStack))
             }
 
-            is AppIntent.ShowBottomNavigation -> flowOf(PartialState.ShowBottomNavigation(intent.value))
+            is AppIntent.ShowBottomNavigation -> flowOf(ShowBottomNavigation(intent.value))
             is AppIntent.ShowBottomNavigationAndFloatingAb -> flowOf(
-                PartialState.ShowBottomNavigationAndFloatingAb(
+                ShowBottomNavigationAndFloatingAb(
                     intent.value
                 )
             )
 
             is AppIntent.ShowFloatingActionButton -> flowOf(
-                PartialState.ShowFloatingActionButton(
+                ShowFloatingActionButton(
                     intent.value
                 )
             )
@@ -83,9 +83,9 @@ class AppViewModel(
                 sendEffect(ShowAddPostBottomSheet(intent.value))
             }
 
-            is AppIntent.ShowBottomActionSheet -> flowOf(PartialState.ShowBottomActionSheet(intent.value))
+            is AppIntent.ShowBottomActionSheet -> flowOf(ShowBottomActionSheet(intent.value))
             is AppIntent.NavigationFromActionSheet -> flow {
-                emit(PartialState.ShowBottomActionSheet(false))
+                emit(ShowBottomActionSheet(false))
                 when (intent.value) {
                     Action.POST -> {
                         sendEffect(ShowAddPostBottomSheet(true))
@@ -122,18 +122,18 @@ class AppViewModel(
      */
     override fun reduceUiState(previousState: AppState, partialState: PartialState): AppState =
         when (partialState) {
-            is PartialState.LoggedIn -> previousState.copy(loggedIn = true)
-            is PartialState.ShowBottomNavigation -> previousState.copy(showBottomNavigation = partialState.value)
-            is PartialState.ShowFloatingActionButton -> previousState.copy(
+            is LoggedIn -> previousState.copy(loggedIn = true)
+            is ShowBottomNavigation -> previousState.copy(showBottomNavigation = partialState.value)
+            is ShowFloatingActionButton -> previousState.copy(
                 showFloatingActionButton = partialState.value
             )
 
-            is PartialState.ShowBottomNavigationAndFloatingAb -> previousState.copy(
+            is ShowBottomNavigationAndFloatingAb -> previousState.copy(
                 showBottomNavigation = partialState.value,
                 showFloatingActionButton = partialState.value
             )
 
-            is PartialState.ShowBottomActionSheet -> previousState.copy(
+            is ShowBottomActionSheet -> previousState.copy(
                 showBottomActionSheet = partialState.value
             )
         }

@@ -25,7 +25,12 @@ fun LoginEffectComposable(
         loginViewModel.effect.collect {
             when (it) {
                 is LoginSuccess -> {
-                    onAcceptIntent(AppIntent.NavigateToScreen(Screen.Feed))
+                    onAcceptIntent(
+                        AppIntent.NavigateToScreen(
+                            route = Screen.Main,
+                            clearBackStack = true
+                        )
+                    )
                 }
 
                 is LoginError -> {

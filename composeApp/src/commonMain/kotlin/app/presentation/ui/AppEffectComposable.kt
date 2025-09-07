@@ -47,13 +47,15 @@ fun AppEffect(
 
                 is AppEffect.NavigateToScreen -> {
                     navController.navigate(
-                        route = it.route, navOptions {
-                            launchSingleTop = true
-                            popUpTo(navController.graph.startDestinationId) {
-                                inclusive = true
+                        route = it.route,
+                        navOptions = navOptions {
+                            if (it.clearBackStack) {
+                                popUpTo(navController.graph.startDestinationId) {
+                                    inclusive = true
+                                }
                             }
+                            launchSingleTop = true
                         },
-
                     )
                 }
 

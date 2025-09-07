@@ -28,9 +28,7 @@ fun NavGraphBuilder.provideFeedScene(
 ) {
     composable<Screen.Feed> {
         onAcceptIntent(
-            AppIntent.ShowBottomNavigationAndFloatingAb(
-                true
-            )
+            AppIntent.ShowBottomNavigationAndFloatingAb(true)
         )
         val feedViewModel = koinViewModel<FeedViewModel>()
         FeedScreen(feedViewModel = feedViewModel) { appIntent ->

@@ -22,7 +22,7 @@ sealed interface AppEffect {
     data class ShowSnackbar(val snackbarUiModel: SnackbarUiModel) : AppEffect
 
     //TODO change to accept String + resources in order for one feature to not know about the other
-    data class NavigateToScreen(val route: Screen) : AppEffect
+    data class NavigateToScreen(val route: Screen, val clearBackStack: Boolean) : AppEffect
 
     data class ShowAddPostBottomSheet(val value: Boolean) : AppEffect
 }

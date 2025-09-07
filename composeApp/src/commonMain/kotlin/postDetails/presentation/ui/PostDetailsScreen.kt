@@ -46,13 +46,25 @@ fun PostDetailsScreen(
 
         LazyColumn(modifier = Modifier.weight(1f)) {
 
-            state.post?.let {
+            state.post?.let { post ->
                 item {
                     PostItem(
-                        post = it,
-                        onShareAction = { postDetailsViewModel.acceptIntent(PostDetailsIntent.SharePost(it)) },
+                        post = post,
+                        onShareAction = {
+                            postDetailsViewModel.acceptIntent(
+                                PostDetailsIntent.SharePost(
+                                    post
+                                )
+                            )
+                        },
                         onCommentAction = { },
-                        onLikeAction = { postDetailsViewModel.acceptIntent(PostDetailsIntent.LikePost(it)) }
+                        onLikeAction = {
+                            postDetailsViewModel.acceptIntent(
+                                PostDetailsIntent.LikePost(
+                                    post
+                                )
+                            )
+                        }
                     )
                 }
 
@@ -60,7 +72,7 @@ fun PostDetailsScreen(
 
                 item { HorizontalDivider() }
 
-                state.post?.comments?.let { comments ->
+                post.comments?.let { comments ->
                     item {
                         Row {
                             Text(
@@ -70,8 +82,8 @@ fun PostDetailsScreen(
                         }
                     }
 
-                    items(comments, key = { it.id }) {
-                        CommentRow(comment = it)
+                    items(comments, key = { it.id }) { comment ->
+                        CommentRow(comment = comment)
                     }
 
                 } ?: item {
@@ -104,8 +116,7 @@ fun PostDetailsScreen(
                 AsyncImage(
                     modifier = Modifier.clip(CircleShape)
                         .height(InfoTrafficTheme.dimensions.size06)
-                        .width(InfoTrafficTheme.dimensions.size06)
-                    ,
+                        .width(InfoTrafficTheme.dimensions.size06),
                     model = "https://picsum.photos/id/237/200/300",
                     imageLoader = imageLoader,
                     contentScale = ContentScale.Crop,
@@ -118,13 +129,23 @@ fun PostDetailsScreen(
                 OutlinedTextField(
                     state = postDetailsViewModel.commentState,
                     modifier = Modifier.fillMaxWidth()
-                        .height(InfoTrafficTheme.dimensions.size06)
-                       ,
-                    placeholder = { Text(text = "Scrie ceva aici", style = MaterialTheme.typography.bodySmall) },
+                        .height(InfoTrafficTheme.dimensions.size06),
+                    placeholder = {
+                        Text(
+                            text = "Scrie ceva aici",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    },
                     textStyle = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
                     contentPadding = PaddingValues(InfoTrafficTheme.dimensions.size01),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
-                    onKeyboardAction = { postDetailsViewModel.acceptIntent(PostDetailsIntent.PostComment(post.id)) },
+                    onKeyboardAction = {
+                        postDetailsViewModel.acceptIntent(
+                            PostDetailsIntent.PostComment(
+                                post.id
+                            )
+                        )
+                    },
                     lineLimits = TextFieldLineLimits.SingleLine
                 )
             }

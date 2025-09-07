@@ -20,7 +20,7 @@ internal fun PostImage(post: Post, modifier: Modifier = Modifier) {
     if (!post.pictureLinks.isNullOrEmpty()) {
         val currentImageUrl = post.pictureLinks.firstOrNull()
         val context = LocalPlatformContext.current
-        val imageLoader = remember { imageLoader(context) }
+        val imageLoader = remember(context) { imageLoader(context) }
 
         key(currentImageUrl) {
             AsyncImage(

@@ -27,6 +27,7 @@ class PostDetailsViewModel(
 ) {
     val commentState: TextFieldState = TextFieldState()
 
+
     init {
         val postId = savedStateHandle.toRoute<Screen.PostDetails>().postId
         acceptIntent(PostDetailsIntent.GetPostDetails(postId))

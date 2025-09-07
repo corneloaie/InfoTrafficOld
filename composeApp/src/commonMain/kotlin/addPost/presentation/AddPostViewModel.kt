@@ -29,7 +29,7 @@ class AddPostViewModel(
         is SendPost -> sendPost(
             title = intent.title,
             body = intent.body,
-            image = intent.image
+            pictureUri = intent.pictureUri
         )
 
         is AddPostIntent.BodyChanged -> onBodyTextChanged(intent.body)
@@ -52,13 +52,15 @@ class AddPostViewModel(
             is TitleChanged -> previousState.copy(
                 title = partialState.title,
                 isPostButtonEnabled =
-                    previousState.body.isNotEmpty() && partialState.title.isNotEmpty()
+                    (previousState.body.isNotEmpty() || previousState.pictureUri?.isNotEmpty() == true) && partialState.title.isNotEmpty()
             )
 
             SuccessSendingPost -> previousState.copy(isLoading = false)
             ErrorSendingPost -> previousState.copy(isLoading = false)
             is ResourceAdded -> previousState.copy(
-                picture = partialState.picture
+                pictureUri = partialState.pictureUri,
+                isPostButtonEnabled =
+                    (previousState.body.isNotEmpty() || partialState.pictureUri?.isNotEmpty() == true) && previousState.title.isNotEmpty()
             )
         }
 
@@ -172,10 +174,10 @@ class AddPostViewModel(
     private fun onBodyTextChanged(body: String): Flow<PartialState> =
         flowOf(BodyChanged(body = body))
 
-    private fun sendPost(title: String, body: String, image: ByteArray?): Flow<PartialState> =
+    private fun sendPost(title: String, body: String, pictureUri: String?): Flow<PartialState> =
         flow {
             emit(SendingPost)
-            addPostRepository.addPost(AddPost(title = title, body = body, image = image))
+            addPostRepository.addPost(AddPost(title = title, body = body, pictureUri = pictureUri))
                 .onSuccess {
                     emit(SuccessSendingPost)
                     sendEffect(AddPostEffect.Success)

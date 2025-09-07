@@ -13,7 +13,7 @@ internal class CameraServiceImpl(
     private val context: Context,
     private val activity: Lazy<ComponentActivity>,
 ) : CameraService {
-    override suspend fun takePhoto(): Flow<ApiResult<ByteArray>> = callbackFlow {
+    override suspend fun takePhoto(): Flow<ApiResult<String>> = callbackFlow {
         send(ApiResult.Loading())
 
         val uri = InfoTrafficFileProvider.getUriForFile(context)
@@ -23,14 +23,9 @@ internal class CameraServiceImpl(
             ActivityResultContracts.TakePicture()
         ) { success ->
             if (success) {
-                val result = context.contentResolver.openInputStream(uri)?.readBytes()
-                result?.let {
-                    trySend(ApiResult.Success(result))
-                } ?: {
-                    trySend(ApiResult.Error(Exception()))
-                }
+                trySend(ApiResult.Success(uri.toString())) // Fix: Convert URI to String
             } else {
-                trySend(ApiResult.Error(Exception()))
+                trySend(ApiResult.Error(Exception("No photo taken")))
             }
         }
         activityResultLauncher.launch(uri)

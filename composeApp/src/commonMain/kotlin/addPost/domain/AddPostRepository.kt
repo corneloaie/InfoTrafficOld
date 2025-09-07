@@ -11,6 +11,6 @@ interface AddPostRepository {
     suspend fun askGalleryPermission(): Flow<ApiResult<Unit>>
     suspend fun checkCameraPermission(): ApiResult<PermissionState>
     suspend fun checkGalleryPermission(): ApiResult<PermissionState>
-    suspend fun takePhoto(): Flow<ApiResult<ByteArray>>
-    suspend fun openGallery(): Flow<ApiResult<ByteArray>>
+    suspend fun takePhoto(): Flow<ApiResult<String>>
+    suspend fun openGallery(): Flow<ApiResult<String>>
 }

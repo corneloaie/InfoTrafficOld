@@ -14,6 +14,7 @@ import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.get
+import io.ktor.client.request.parameter
 import io.ktor.client.request.post
 import io.ktor.client.request.url
 import io.ktor.http.ContentType
@@ -52,7 +53,10 @@ class FeedServiceImpl(
      * - Inspects the response status code. If status code equals 200 (OK), it maps the response body to a `List` of `Post`s,
      *   otherwise an exception with the message "Error fetching feed" is thrown.
      **/
-    override suspend fun getPosts(): ApiResult<List<Post>> =
+    override suspend fun getPosts(
+        pageNumber: Int,
+        pageSize: Int
+    ): ApiResult<List<Post>> =
         ApiResult {
             val token = dataStore.data.map { preferences ->
                 preferences[USER_TOKEN]
@@ -62,6 +66,8 @@ class FeedServiceImpl(
                 url(HttpRoutes.FEED)
                 contentType(ContentType.Application.Json)
                 bearerAuth(token ?: throw Exception("User not logged in"))
+                parameter("pageNumber", pageNumber)
+                parameter("pageSize", pageSize)
             }
             when (response.status.value) {
                 200 -> response.body<List<Post>>()

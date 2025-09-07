@@ -6,14 +6,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
@@ -23,7 +19,7 @@ import feed.domain.model.Comment
 @Composable
 fun CommentRow(comment: Comment) {
     val context = LocalPlatformContext.current
-    val imageLoader = remember { imageLoader(context) }
+    val imageLoader = remember(context) { imageLoader(context) }
 
     Row {
         AsyncImage(

@@ -1,15 +1,10 @@
 package feed.data
 
-import core.presentation.util.computeTimeElapsed
 import core.share.ShareService
 import feed.domain.FeedRepository
 import feed.domain.FeedService
 import feed.domain.model.Post
 import pro.respawn.apiresult.ApiResult
-import pro.respawn.apiresult.flatMap
-import pro.respawn.apiresult.map
-import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
 /**
  * [FeedRepositoryImpl] is an implementation of the [FeedRepository] interface. It is responsible for retrieving and processing feed-related data.
@@ -18,7 +13,7 @@ import kotlin.time.ExperimentalTime
  *
  * This class provides the following functions:
  * - [like] which triggers the like functionality on a post with the specified ID.
- * - [getFeed] which retrieves a list of posts and adjusts the 'isLiked' property of each post based on the user's likes. Additionally,
+ * - [getPosts] which retrieves a list of posts and adjusts the 'isLiked' property of each post based on the user's likes. Additionally,
  * it also computes and sets the 'createAtDisplay' property of each post, which represents the elapsed time since the post was created.
  */
 class FeedRepositoryImpl(
@@ -32,21 +27,10 @@ class FeedRepositoryImpl(
     override suspend fun sharePost(postId: String): ApiResult<Unit> =
         shareService.sharePost(postId)
 
-    @OptIn(ExperimentalTime::class)
-    override suspend fun getFeed(): ApiResult<List<Post>> {
-        val postsResult = api.getPosts()
-        val likesResult = api.getLikes()
-        return postsResult.flatMap { posts ->
-            likesResult.map { likes ->
-                posts.map { post ->
-                    post.copy(isLiked = likes.contains(post.id), createAtDisplay = post.createdAt?.let {
-                        computeTimeElapsed(
-                            Clock.System.now().toEpochMilliseconds(),
-                            it
-                        )
-                    })
-                }
-            }
-        }
-    }
+    override suspend fun getLikes(): ApiResult<List<String>> =
+        api.getLikes()
+
+
+    override suspend fun getPosts(pageNumber: Int, pageSize: Int): ApiResult<List<Post>> =
+        api.getPosts(pageNumber, pageSize)
 }

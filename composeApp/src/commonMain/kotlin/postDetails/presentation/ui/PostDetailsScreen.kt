@@ -95,7 +95,7 @@ fun PostDetailsScreen(
         state.post?.let { post ->
 
             val context = LocalPlatformContext.current
-            val imageLoader = remember { imageLoader(context) }
+            val imageLoader = remember(context) { imageLoader(context) }
 
             Row(
                 modifier = Modifier.padding(InfoTrafficTheme.dimensions.size01),

@@ -6,6 +6,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import core.database.USER_TOKEN
 import core.network.HttpRoutes
+import core.resources.ResourcesService
 import infotraffic.composeapp.generated.resources.Res
 import infotraffic.composeapp.generated.resources.add_post_error_posting
 import infotraffic.composeapp.generated.resources.user_not_logged_in
@@ -28,7 +29,8 @@ import pro.respawn.apiresult.ApiResult
 
 class AddPostServiceImpl(
     private val client: HttpClient,
-    private val dataStore: DataStore<Preferences>
+    private val dataStore: DataStore<Preferences>,
+    private val resourcesService: ResourcesService,
 ) : AddPostService {
     @OptIn(ExperimentalResourceApi::class)
     override suspend fun addPost(post: AddPost): ApiResult<Unit> =
@@ -42,20 +44,21 @@ class AddPostServiceImpl(
                     url(HttpRoutes.ADD_POST)
                     contentType(ContentType.MultiPart.FormData)
                     bearerAuth(it)
-                    setBody(MultiPartFormDataContent(
-                        formData {
-                            append("name", post.title)
-                            if(post.body.isNotEmpty()  && post.body.isNotBlank())  {
-                                append("description", post.body)
+                    setBody(
+                        MultiPartFormDataContent(
+                            formData {
+                                append("name", post.title)
+                                if (post.body.isNotEmpty() && post.body.isNotBlank()) {
+                                    append("description", post.body)
+                                }
+                                resourcesService.fetchResource(post.pictureUri)?.let { resource ->
+                                    append("media", resource, Headers.build {
+                                        append(HttpHeaders.ContentType, "image/jpeg")
+                                        append(HttpHeaders.ContentDisposition, "filename=image.png")
+                                    })
+                                }
                             }
-                            post.image?.let {
-                                append("media", it, Headers.build {
-                                    append(HttpHeaders.ContentType, "image/jpeg")
-                                    append(HttpHeaders.ContentDisposition, "filename=image.png")
-                                })
-                            }
-                        }
-                    ))
+                        ))
                 }
                 when (response.status.value) {
                     200, 201 -> Unit

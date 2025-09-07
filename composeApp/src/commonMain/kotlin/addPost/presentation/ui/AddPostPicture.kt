@@ -2,6 +2,7 @@ package addPost.presentation.ui
 
 import addPost.presentation.AddPostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import coil3.compose.AsyncImage
@@ -19,11 +20,13 @@ fun AddPostPicture(
     modifier: Modifier = Modifier
 ) {
     val context = LocalPlatformContext.current
-    state.picture?.let {
+    val imageLoader = remember(context) { imageLoader(context) }
+
+    state.pictureUri?.let { pictureUri ->
         AsyncImage(
             modifier = modifier,
-            model = state.picture,
-            imageLoader = imageLoader(context),
+            model = pictureUri,
+            imageLoader = imageLoader,
             contentScale = ContentScale.FillWidth,
             contentDescription = stringResource(Res.string.feed_post_image) //TODO change to add_post_image a11y
         )

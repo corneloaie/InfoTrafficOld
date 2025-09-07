@@ -10,6 +10,7 @@ interface PaginationManager {
     val isFirstPage: Boolean
     val isNextPageAvailable: Boolean
     val paginationOffsetTrigger: Int
+    var currentPage: Int
 
     fun reset()
     fun handle(pageNumber: Int, responseSize: Int)
@@ -18,7 +19,7 @@ interface PaginationManager {
 
 internal class PaginationManagerImpl : PaginationManager {
 
-    private var currentPage = 0 * DEFAULT_PAGE_SIZE
+    override var currentPage = 0 * DEFAULT_PAGE_SIZE
     private var shouldShowNextPage: Boolean = true
 
     override val isFirstPage: Boolean

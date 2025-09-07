@@ -1,10 +1,14 @@
 package core.camera
 
 import kotlinx.cinterop.ExperimentalForeignApi
-import kotlinx.cinterop.refTo
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import platform.Foundation.NSDocumentDirectory
+import platform.Foundation.NSFileManager
+import platform.Foundation.NSURL
+import platform.Foundation.NSUserDomainMask
+import platform.Foundation.writeToURL
 import platform.UIKit.UIApplication
 import platform.UIKit.UIImage
 import platform.UIKit.UIImageJPEGRepresentation
@@ -16,13 +20,14 @@ import platform.UIKit.UIImagePickerControllerOriginalImage
 import platform.UIKit.UIImagePickerControllerSourceType
 import platform.UIKit.UINavigationControllerDelegateProtocol
 import platform.darwin.NSObject
-import platform.posix.memcpy
 import pro.respawn.apiresult.ApiResult
+import kotlin.time.Clock
+import kotlin.time.ExperimentalTime
 
 class CameraServiceImpl : CameraService {
     private val imagePicker = UIImagePickerController()
     private val cameraDelegate = CameraDelegate()
-    override suspend fun takePhoto(): Flow<ApiResult<ByteArray>> = callbackFlow {
+    override suspend fun takePhoto(): Flow<ApiResult<String>> = callbackFlow {
         send(ApiResult.Loading())
 
         imagePicker.setSourceType(UIImagePickerControllerSourceType.UIImagePickerControllerSourceTypeCamera)
@@ -43,9 +48,9 @@ class CameraServiceImpl : CameraService {
 private class CameraDelegate : NSObject(), UIImagePickerControllerDelegateProtocol,
     UINavigationControllerDelegateProtocol {
 
-    var onPictureTaken: ((ApiResult<ByteArray>) -> Unit)? = null
+    var onPictureTaken: ((ApiResult<String>) -> Unit)? = null
 
-    @OptIn(ExperimentalForeignApi::class)
+    @OptIn(ExperimentalForeignApi::class, ExperimentalTime::class)
     override fun imagePickerController(
         picker: UIImagePickerController,
         didFinishPickingMediaWithInfo: Map<Any?, *>,
@@ -56,23 +61,31 @@ private class CameraDelegate : NSObject(), UIImagePickerControllerDelegateProtoc
             UIImagePickerControllerOriginalImage
         ) as? UIImage
 
-        image?.let {
-            val uiImagePNGRepresentation = UIImageJPEGRepresentation(image, 1.0)
-            uiImagePNGRepresentation?.let {
-                val bytes = ByteArray(uiImagePNGRepresentation.length.toInt())
-                memcpy(
-                    bytes.refTo(0),
-                    uiImagePNGRepresentation.bytes,
-                    uiImagePNGRepresentation.length
-                )
-                onPictureTaken?.invoke(ApiResult.Success(bytes))
-            } ?: {
-                onPictureTaken?.invoke(ApiResult.Error(Exception()))
-            }
+        image?.let { safeImage ->
+            val imageData = UIImageJPEGRepresentation(safeImage, 0.8) // Slightly compressed
+            imageData?.let { data ->
+                // Create temporary file URL
+                val documentsPath = NSFileManager.defaultManager.URLsForDirectory(
+                    NSDocumentDirectory,
+                    NSUserDomainMask
+                ).firstOrNull() as? NSURL
+
+                val fileName = "tmp_image_${Clock.System.now().toEpochMilliseconds()}.jpg"
+                val fileURL = documentsPath?.URLByAppendingPathComponent(fileName)
+
+                fileURL?.let { url ->
+                    // Write image data to file
+                    val success = data.writeToURL(url, atomically = true)
+                    if (success) {
+                        onPictureTaken?.invoke(ApiResult.Success(url.absoluteString ?: ""))
+                    } else {
+                        onPictureTaken?.invoke(ApiResult.Error(Exception("Failed to save image")))
+                    }
+                } ?: onPictureTaken?.invoke(ApiResult.Error(Exception("Failed to create file URL")))
+            } ?: onPictureTaken?.invoke(ApiResult.Error(Exception("Failed to get image data")))
+
             picker.dismissViewControllerAnimated(true, null)
-        } ?: {
-            onPictureTaken?.invoke(ApiResult.Error(Exception()))
-        }
+        } ?: onPictureTaken?.invoke(ApiResult.Error(Exception("No picture taken")))
     }
 
     override fun imagePickerControllerDidCancel(picker: UIImagePickerController) {

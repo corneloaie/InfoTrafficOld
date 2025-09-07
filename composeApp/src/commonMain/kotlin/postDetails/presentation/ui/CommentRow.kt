@@ -15,6 +15,7 @@ import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import core.presentation.util.imageLoader
 import feed.domain.model.Comment
+import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
 fun CommentRow(comment: Comment) {
@@ -48,3 +49,34 @@ fun CommentRow(comment: Comment) {
         }
     }
 }
+
+@Preview(showBackground = true)
+@Composable
+private fun CommentRowPreview() {
+    MaterialTheme {
+        CommentRow(
+            comment = Comment(
+                authorId = "user123",
+                id = "comment456",
+                likes = 5,
+                content = "This is a sample comment to show how the comment row looks in the app. It can be multiple lines long to test the layout."
+            )
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun CommentRowEmptyContentPreview() {
+    MaterialTheme {
+        CommentRow(
+            comment = Comment(
+                authorId = "user789",
+                id = "comment101",
+                likes = 0,
+                content = null
+            )
+        )
+    }
+}
+

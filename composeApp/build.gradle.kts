@@ -73,6 +73,7 @@ kotlin {
             implementation(libs.androidx.activity.compose)
             implementation(libs.firebase.crashlytics)
             implementation(libs.firebase.analytics)
+            implementation(compose.uiTooling)
         }
 
         iosMain.dependencies {

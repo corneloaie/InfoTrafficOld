@@ -12,6 +12,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
@@ -45,47 +47,53 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun App() {
     InfoTrafficTheme {
-        val snackbarHostState = remember { SnackbarHostState() }
-        val appViewModel = koinViewModel<AppViewModel>()
-        val state by appViewModel.uiState.collectAsStateWithLifecycle()
-        val navController: NavHostController = rememberNavController()
+        val rootNavController: NavHostController = rememberNavController()
+        NavHost(navController = rootNavController, startDestination = "ROOT") {
+            composable(route = "ROOT") {
 
-        AppEffect(
-            appViewModel = appViewModel,
-            snackbarHostState = snackbarHostState,
-            navController = navController
-        )
+                val snackbarHostState = remember { SnackbarHostState() }
+                val appViewModel = koinViewModel<AppViewModel>()
+                val state by appViewModel.uiState.collectAsStateWithLifecycle()
+                val navController: NavHostController = rememberNavController()
 
-        // Get current back stack entry
-        val backStackEntry by navController.currentBackStackEntryAsState()
+                AppEffect(
+                    appViewModel = appViewModel,
+                    snackbarHostState = snackbarHostState,
+                    navController = navController
+                )
 
-        val currentRoute =
-            backStackEntry?.toRoute() ?: Screen.Splash
+                // Get current back stack entry
+                val backStackEntry by navController.currentBackStackEntryAsState()
 
-        Scaffold(
-            snackbarHost = { SnackbarHost(snackbarHostState) },
-            bottomBar = {
-                if (state.showBottomNavigation) {
-                    AppBottomBar(currentRoute, navController)
-                }
-            },
-            floatingActionButton = {
-                if (state.showFloatingActionButton) {
-                    FloatingActionButton(onClick = {
-                        appViewModel.acceptIntent(AppIntent.ShowBottomActionSheet(true))
-                    }) {
-                        Icon(
-                            imageVector = Icons.Rounded.Add,
-                            contentDescription = stringResource(Res.string.add_post)
-                        )
+                val currentRoute =
+                    backStackEntry?.toRoute() ?: Screen.Splash
+
+                Scaffold(
+                    snackbarHost = { SnackbarHost(snackbarHostState) },
+                    bottomBar = {
+                        if (state.showBottomNavigation) {
+                            AppBottomBar(currentRoute, navController)
+                        }
+                    },
+                    floatingActionButton = {
+                        if (state.showFloatingActionButton) {
+                            FloatingActionButton(onClick = {
+                                appViewModel.acceptIntent(AppIntent.ShowBottomActionSheet(true))
+                            }) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Add,
+                                    contentDescription = stringResource(Res.string.add_post)
+                                )
+                            }
+                        }
+                    }
+                ) {
+                    AppNavHost(navController, appViewModel, it)
+
+                    if (state.showBottomActionSheet) {
+                        AppBottomActionSheet(appViewModel::acceptIntent)
                     }
                 }
-            }
-        ) {
-            AppNavHost(navController, appViewModel, it)
-
-            if (state.showBottomActionSheet) {
-                AppBottomActionSheet(appViewModel::acceptIntent)
             }
         }
     }

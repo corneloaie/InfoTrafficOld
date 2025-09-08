@@ -1,5 +1,6 @@
 package postDetails.presentation.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -28,6 +29,9 @@ import core.presentation.composables.InfoTrafficProgressIndicator
 import core.presentation.theme.InfoTrafficTheme
 import core.presentation.util.imageLoader
 import feed.presentation.ui.PostItem
+import infotraffic.composeapp.generated.resources.Res
+import infotraffic.composeapp.generated.resources.ic_profile
+import org.jetbrains.compose.resources.painterResource
 import postDetails.presentation.PostDetailsIntent
 import postDetails.presentation.PostDetailsViewModel
 
@@ -41,9 +45,8 @@ fun PostDetailsScreen(
     val state by postDetailsViewModel.uiState.collectAsState()
 
     Column(
-        modifier = modifier
+        modifier = modifier.background(color = MaterialTheme.colorScheme.background)
     ) {
-
         LazyColumn(modifier = Modifier.weight(1f)) {
 
             state.post?.let { post ->
@@ -120,7 +123,8 @@ fun PostDetailsScreen(
                     model = "https://picsum.photos/id/237/200/300",
                     imageLoader = imageLoader,
                     contentScale = ContentScale.Crop,
-                    contentDescription = "Profile picture" //TODO add to strings
+                    contentDescription = "Profile picture",
+                    placeholder = painterResource(Res.drawable.ic_profile)
                 )
 
                 Spacer(modifier = Modifier.width(InfoTrafficTheme.dimensions.size02))

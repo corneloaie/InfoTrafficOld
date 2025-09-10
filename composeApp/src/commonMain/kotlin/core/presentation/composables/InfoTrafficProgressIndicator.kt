@@ -1,8 +1,10 @@
 package core.presentation.composables
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -14,7 +16,10 @@ import androidx.compose.ui.Modifier
 @Composable
 fun InfoTrafficProgressIndicator() {
     // A Box is a layout composable that stacks its children on top of each other.
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+    Box(
+        modifier = Modifier.fillMaxSize().background(color = MaterialTheme.colorScheme.background),
+        contentAlignment = Alignment.Center
+    ) {
         // CircularProgressIndicator is a material design circular progress indicator.
         CircularProgressIndicator()
     }

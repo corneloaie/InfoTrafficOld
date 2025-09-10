@@ -4,7 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import app.domain.Screen
 import app.presentation.AppIntent
+import app.presentation.AppIntent.*
 import app.presentation.model.SnackbarUiModel
+import login.presentation.LoginEffect
 import login.presentation.LoginEffect.LoginError
 import login.presentation.LoginEffect.LoginSuccess
 import login.presentation.LoginViewModel
@@ -26,7 +28,7 @@ fun LoginEffectComposable(
             when (it) {
                 is LoginSuccess -> {
                     onAcceptIntent(
-                        AppIntent.NavigateToScreen(
+                        NavigateToScreen(
                             route = Screen.Main,
                             clearBackStack = true
                         )
@@ -35,10 +37,18 @@ fun LoginEffectComposable(
 
                 is LoginError -> {
                     onAcceptIntent(
-                        AppIntent.ShowSnackbar(
+                        ShowSnackbar(
                             SnackbarUiModel(
                                 message = it.message,
                             )
+                        )
+                    )
+                }
+
+                LoginEffect.NavigateToRegister -> {
+                    onAcceptIntent(
+                        NavigateToScreen(
+                            route = Screen.Register
                         )
                     )
                 }

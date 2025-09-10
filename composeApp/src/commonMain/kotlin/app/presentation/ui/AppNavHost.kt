@@ -20,6 +20,7 @@ import login.data.di.provideLoginScene
 import onboarding.data.di.provideOnboardingLocationScene
 import onboarding.data.di.provideOnboardingPushNotificationsScene
 import postDetails.data.di.providePostDetailsScene
+import register.data.di.provideRegisterScene
 import splash.data.di.provideSplashScene
 
 /**
@@ -45,6 +46,7 @@ fun AppNavHost(
     ) {
         provideSplashScene(onAcceptIntent = appViewModel::acceptIntent)
         provideLoginScene(onAcceptIntent = appViewModel::acceptIntent)
+        provideRegisterScene(onAcceptIntent = appViewModel::acceptIntent)
         provideAddPostScene(onAcceptIntent = appViewModel::acceptIntent)
         providePostDetailsScene(onAcceptIntent = appViewModel::acceptIntent)
         navigation<Screen.Onboarding>(

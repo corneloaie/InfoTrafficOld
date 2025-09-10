@@ -2,10 +2,16 @@ package core.presentation.util
 
 import core.presentation.util.ValidationResult.InputError
 import core.presentation.util.ValidationResult.InputSuccess
-import infotraffic.composeapp.generated.resources.*
+import infotraffic.composeapp.generated.resources.Res
+import infotraffic.composeapp.generated.resources.email_error
+import infotraffic.composeapp.generated.resources.empty_mandatory_field
+import infotraffic.composeapp.generated.resources.general_error_field
+import infotraffic.composeapp.generated.resources.password_error
+import infotraffic.composeapp.generated.resources.password_mismatch_error
 import org.jetbrains.compose.resources.getString
 
-const val REGEX_PASSWORD = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[A-Za-z\\d$@!%*?&]{8,}"
+const val REGEX_PASSWORD = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,}"
+
 const val REGEX_EMAIL = "^[A-Za-z](.*)(@)(.+)(\\.)(.+)"
 
 sealed interface ValidationResult {
@@ -33,6 +39,14 @@ suspend fun validatePasswordField(password: String): ValidationResult =
         isMandatoryField = true,
         additionalValidation = { it.matches(Regex(REGEX_PASSWORD)) },
         additionalValidationError = getString(Res.string.password_error)
+    )
+
+suspend fun validateRepeatedPasswordField(password: String, repeatedPassword: String): ValidationResult =
+    validateField(
+        repeatedPassword,
+        isMandatoryField = true,
+        additionalValidation = { password == it },
+        additionalValidationError = getString(Res.string.password_mismatch_error)
     )
 
 

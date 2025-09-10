@@ -18,6 +18,7 @@ import onboarding.data.di.onboardingModule
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import postDetails.data.di.postDetailsModule
+import register.data.di.registerModule
 import splash.data.di.splashModule
 
 /**
@@ -44,6 +45,7 @@ val featuresModules = listOf(
     resourcesPlatformModule,
     shareModule,
     onboardingModule,
+    registerModule,
     loginModule,
     feedModule,
     splashModule,

@@ -4,7 +4,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class UserCredentials(
+data class LoginUserCredentials(
     @SerialName(value = "username") val email: String?,
     @SerialName(value = "password") val password: String?
 )

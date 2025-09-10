@@ -1,9 +1,9 @@
 package login.domain
 
-import login.data.model.AuthResponse
-import login.domain.model.UserCredentials
+import login.data.model.LoginAuthResponse
+import login.domain.model.LoginUserCredentials
 import pro.respawn.apiresult.ApiResult
 
 interface LoginService {
-    suspend fun loginUser(userCredentials: UserCredentials): ApiResult<AuthResponse>
+    suspend fun loginUser(loginUserCredentials: LoginUserCredentials): ApiResult<LoginAuthResponse>
 }

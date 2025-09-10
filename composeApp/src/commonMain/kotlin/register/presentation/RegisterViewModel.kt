@@ -52,7 +52,7 @@ class RegisterViewModel(
         previousState: RegisterState,
         partialState: PartialState
     ): RegisterState = when (partialState) {
-        PartialState.Error -> TODO()
+        PartialState.Error -> previousState.copy(isLoading = false, isError = true)
         PartialState.Loading -> previousState.copy(isLoading = true)
         is PartialState.PasswordChanged -> previousState.copy(
             password = partialState.password,

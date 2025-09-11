@@ -50,7 +50,7 @@ fun AppEffect(
                         route = it.route,
                         navOptions = navOptions {
                             if (it.clearBackStack) {
-                                popUpTo(navController.graph.startDestinationId) {
+                                popUpTo(navController.graph.id) {
                                     inclusive = true
                                 }
                             }

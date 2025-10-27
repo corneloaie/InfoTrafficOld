@@ -42,7 +42,7 @@ jobs:
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
 
       - name: Upload
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: Release Android App Artifact
           path: composeApp/build/outputs/bundle/release/composeApp-release.aab

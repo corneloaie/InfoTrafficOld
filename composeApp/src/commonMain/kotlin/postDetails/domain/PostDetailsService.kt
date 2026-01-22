@@ -1,6 +1,5 @@
 package postDetails.domain
 
-import androidx.paging.PagingData
 import feed.domain.model.Comment
 import feed.domain.model.Post
 import pro.respawn.apiresult.ApiResult

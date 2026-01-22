@@ -7,8 +7,10 @@ import core.camera.di.cameraPlatformModule
 import core.database.di.dataStoreModule
 import core.gallery.di.galleryPlatformModule
 import core.network.di.networkModule
+import core.pagination.di.paginationModule
 import core.permissions.data.di.permissionPlatformModule
 import core.permissions.data.di.permissionsModule
+import core.resources.di.resourcesPlatformModule
 import core.share.di.shareModule
 import feed.data.di.feedModule
 import login.data.di.loginModule
@@ -16,6 +18,7 @@ import onboarding.data.di.onboardingModule
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import postDetails.data.di.postDetailsModule
+import register.data.di.registerModule
 import splash.data.di.splashModule
 
 /**
@@ -35,11 +38,14 @@ val featuresModules = listOf(
     dataStoreModule,
     networkModule,
     permissionPlatformModule,
+    paginationModule,
     permissionsModule,
     cameraPlatformModule,
     galleryPlatformModule,
+    resourcesPlatformModule,
     shareModule,
     onboardingModule,
+    registerModule,
     loginModule,
     feedModule,
     splashModule,

@@ -2,17 +2,16 @@ package addPost.presentation.ui
 
 import addPost.presentation.AddPostViewModel
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalFocusManager
@@ -35,8 +34,15 @@ fun AddPostScreen(
 
     AddPostEffectComposable(addPostViewModel = addPostViewModel, onAcceptIntent = onAcceptIntent)
 
-    Box(
-        modifier = Modifier.fillMaxSize()
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        bottomBar = {
+            AddPostActionBar(
+                modifier = Modifier.imePadding(),
+                onAcceptIntent = addPostViewModel::acceptIntent,
+                focusManager = focusManager,
+            )
+        }
     ) {
         LazyColumn(
             modifier = Modifier.fillMaxSize().imePadding()
@@ -44,7 +50,7 @@ fun AddPostScreen(
             verticalArrangement = Arrangement.Top,
             reverseLayout = true,
         ) {
-            item {
+            item(key = "body") {
                 AddPostBody(
                     state = state,
                     onAcceptIntent = addPostViewModel::acceptIntent,
@@ -52,11 +58,11 @@ fun AddPostScreen(
                 )
             }
 
-            item {
+            item(key = "picture") {
                 AddPostPicture(state = state, modifier = Modifier.fillMaxWidth())
             }
 
-            item {
+            item(key = "title") {
                 AddPostTitle(
                     state = state,
                     focusRequester = titleFocusRequester,
@@ -65,7 +71,7 @@ fun AddPostScreen(
                 )
             }
 
-            item {
+            item(key = "topbar") {
                 AddPostTopBar(
                     state = state,
                     onAcceptIntent = addPostViewModel::acceptIntent,
@@ -78,12 +84,6 @@ fun AddPostScreen(
                 )
             }
         }
-
-        AddPostActionBar(
-            modifier = Modifier.align(Alignment.BottomCenter).imePadding(),
-            onAcceptIntent = addPostViewModel::acceptIntent,
-            focusManager = focusManager,
-        )
     }
 
     LaunchedEffect(Unit) {

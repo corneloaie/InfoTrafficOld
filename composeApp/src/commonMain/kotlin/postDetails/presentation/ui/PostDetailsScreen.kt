@@ -1,18 +1,20 @@
 package postDetails.presentation.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -27,6 +29,9 @@ import core.presentation.composables.InfoTrafficProgressIndicator
 import core.presentation.theme.InfoTrafficTheme
 import core.presentation.util.imageLoader
 import feed.presentation.ui.PostItem
+import infotraffic.composeapp.generated.resources.Res
+import infotraffic.composeapp.generated.resources.ic_profile
+import org.jetbrains.compose.resources.painterResource
 import postDetails.presentation.PostDetailsIntent
 import postDetails.presentation.PostDetailsViewModel
 
@@ -40,18 +45,29 @@ fun PostDetailsScreen(
     val state by postDetailsViewModel.uiState.collectAsState()
 
     Column(
-        modifier = modifier
+        modifier = modifier.background(color = MaterialTheme.colorScheme.background)
     ) {
-
         LazyColumn(modifier = Modifier.weight(1f)) {
 
-            state.post?.let {
+            state.post?.let { post ->
                 item {
                     PostItem(
-                        post = it,
-                        onShareAction = { postDetailsViewModel.acceptIntent(PostDetailsIntent.SharePost(it)) },
+                        post = post,
+                        onShareAction = {
+                            postDetailsViewModel.acceptIntent(
+                                PostDetailsIntent.SharePost(
+                                    post
+                                )
+                            )
+                        },
                         onCommentAction = { },
-                        onLikeAction = { postDetailsViewModel.acceptIntent(PostDetailsIntent.LikePost(it)) }
+                        onLikeAction = {
+                            postDetailsViewModel.acceptIntent(
+                                PostDetailsIntent.LikePost(
+                                    post
+                                )
+                            )
+                        }
                     )
                 }
 
@@ -59,7 +75,7 @@ fun PostDetailsScreen(
 
                 item { HorizontalDivider() }
 
-                state.post?.comments?.let { comments ->
+                post.comments?.let { comments ->
                     item {
                         Row {
                             Text(
@@ -69,8 +85,8 @@ fun PostDetailsScreen(
                         }
                     }
 
-                    items(comments, key = { it.id }) {
-                        CommentRow(comment = it)
+                    items(comments, key = { it.id }) { comment ->
+                        CommentRow(comment = comment)
                     }
 
                 } ?: item {
@@ -94,7 +110,7 @@ fun PostDetailsScreen(
         state.post?.let { post ->
 
             val context = LocalPlatformContext.current
-            val imageLoader = remember { imageLoader(context) }
+            val imageLoader = remember(context) { imageLoader(context) }
 
             Row(
                 modifier = Modifier.padding(InfoTrafficTheme.dimensions.size01),
@@ -103,12 +119,12 @@ fun PostDetailsScreen(
                 AsyncImage(
                     modifier = Modifier.clip(CircleShape)
                         .height(InfoTrafficTheme.dimensions.size06)
-                        .width(InfoTrafficTheme.dimensions.size06)
-                    ,
+                        .width(InfoTrafficTheme.dimensions.size06),
                     model = "https://picsum.photos/id/237/200/300",
                     imageLoader = imageLoader,
                     contentScale = ContentScale.Crop,
-                    contentDescription = "Profile picture" //TODO add to strings
+                    contentDescription = "Profile picture",
+                    placeholder = painterResource(Res.drawable.ic_profile)
                 )
 
                 Spacer(modifier = Modifier.width(InfoTrafficTheme.dimensions.size02))
@@ -117,13 +133,23 @@ fun PostDetailsScreen(
                 OutlinedTextField(
                     state = postDetailsViewModel.commentState,
                     modifier = Modifier.fillMaxWidth()
-                        .height(InfoTrafficTheme.dimensions.size06)
-                       ,
-                    placeholder = { Text(text = "Scrie ceva aici", style = MaterialTheme.typography.bodySmall) },
+                        .height(InfoTrafficTheme.dimensions.size06),
+                    placeholder = {
+                        Text(
+                            text = "Scrie ceva aici",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    },
                     textStyle = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
                     contentPadding = PaddingValues(InfoTrafficTheme.dimensions.size01),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
-                    onKeyboardAction = { postDetailsViewModel.acceptIntent(PostDetailsIntent.PostComment(post.id)) },
+                    onKeyboardAction = {
+                        postDetailsViewModel.acceptIntent(
+                            PostDetailsIntent.PostComment(
+                                post.id
+                            )
+                        )
+                    },
                     lineLimits = TextFieldLineLimits.SingleLine
                 )
             }

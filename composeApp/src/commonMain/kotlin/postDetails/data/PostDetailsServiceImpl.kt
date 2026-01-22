@@ -2,7 +2,6 @@ package postDetails.data
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import androidx.paging.PagingData
 import core.database.USER_TOKEN
 import core.database.extractJWT
 import core.network.HttpRoutes

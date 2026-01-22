@@ -32,9 +32,9 @@ class AddPostRepositoryImpl(
     override suspend fun checkGalleryPermission(): ApiResult<PermissionState> =
         permissionsRepository.checkPermission(Permission.GALLERY)
 
-    override suspend fun takePhoto(): Flow<ApiResult<ByteArray>> =
+    override suspend fun takePhoto(): Flow<ApiResult<String>> =
         cameraService.takePhoto()
 
-    override suspend fun openGallery(): Flow<ApiResult<ByteArray>> =
+    override suspend fun openGallery(): Flow<ApiResult<String>> =
         galleryService.selectImage()
 }

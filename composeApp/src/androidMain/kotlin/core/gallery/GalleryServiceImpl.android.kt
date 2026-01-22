@@ -1,6 +1,5 @@
 package core.gallery
 
-import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -10,10 +9,9 @@ import kotlinx.coroutines.flow.callbackFlow
 import pro.respawn.apiresult.ApiResult
 
 internal class GalleryServiceImpl(
-    private val context: Context,
     private val activity: Lazy<ComponentActivity>,
 ) : GalleryService {
-    override suspend fun selectImage(): Flow<ApiResult<ByteArray>> = callbackFlow {
+    override suspend fun selectImage(): Flow<ApiResult<String>> = callbackFlow {
         send(ApiResult.Loading())
 
         val activityResultLauncher = activity.value.activityResultRegistry.register(
@@ -21,11 +19,8 @@ internal class GalleryServiceImpl(
             ActivityResultContracts.PickVisualMedia()
         ) { uri ->
             uri?.let {
-                val result = context.contentResolver.openInputStream(uri)?.readBytes()
-                result?.let {
-                    trySend(ApiResult.Success(result))
-                } ?: trySend(ApiResult.Error(Exception()))
-            } ?: trySend(ApiResult.Error(Exception()))
+                trySend(ApiResult.Success(uri.toString())) // Fix: Convert URI to String
+            } ?: trySend(ApiResult.Error(Exception("No image selected")))
         }
         activityResultLauncher.launch(PickVisualMediaRequest(mediaType = ActivityResultContracts.PickVisualMedia.ImageOnly))
 

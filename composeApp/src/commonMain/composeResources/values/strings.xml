@@ -13,6 +13,9 @@
     <string name="minute">%1$d minute</string>
     <string name="minutes">%1$d minutes</string>
     <string name="just_now">Just now</string>
+    <string name="password_error">Password must contain at least 8 characters, one uppercase letter, one lowercase letter and one number</string>
+    <string name="password_mismatch_error">Passwords don't match</string>
+    <string name="email_error">Invalid email address</string>
 
     <!-- App A11y Strings -->
     <string name="add_post">Add post</string>
@@ -28,8 +31,20 @@
     <string name="login_hide_password">Hide password</string>
     <string name="login_show_password">Show password</string>
     <string name="login_error">Invalid username or password</string>
-    <string name="password_error">Password must contain at least 8 characters, one uppercase letter, one lowercase letter and one number.</string>
-    <string name="email_error">Invalid email address</string>
+
+    <string name="register_button">Register</string>
+    <string name="register_validate_button">Confirm</string>
+    <string name="register_title">Let's create you an account</string>
+    <string name="register_subtitle">This is the first step towards the auto/moto community.</string>
+    <string name="register_username_hint">Email</string>
+    <string name="register_password_hint">Password</string>
+    <string name="register_repeat_password_hint">Retype Password</string>
+    <string name="register_hide_password">Hide password</string>
+    <string name="register_show_password">Show password</string>
+    <string name="register_error">Invalid username or password</string>
+    <string name="register_validation_error">Something went wrong</string>
+    <string name="register_confirmation_title">One more step</string>
+    <string name="register_confirmation_subtitle">Just enter the code received on email and you are good to go.</string>
 
     <!-- Feed Strings -->
     <string name="feed_error">Error loading feed</string>

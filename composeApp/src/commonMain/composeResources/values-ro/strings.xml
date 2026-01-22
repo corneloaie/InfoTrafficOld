@@ -12,6 +12,12 @@
     <string name="minute">%1$d minut</string>
     <string name="minutes">%1$d minute</string>
     <string name="just_now">Chiar acum</string>
+    <string name="password_error">Parola trebuie să conțină cel puțin 8 caractere, o literă mare, o literă mică și un număr</string>
+    <string name="password_mismatch_error">Parolele nu se potrivesc</string>
+    <string name="email_error">Adresă de email invalidă</string>
+
+    <!-- App A11y Strings -->
+    <string name="add_post">Adaugă postare</string>
 
     <!-- Login Strings -->
     <string name="login_title">Să te conectăm.</string>
@@ -24,8 +30,20 @@
     <string name="login_hide_password">Ascunde parola</string>
     <string name="login_show_password">Arată parola</string>
     <string name="login_error">Nume de utilizator sau parolă incorecte</string>
-    <string name="password_error">Parola trebuie să conțină cel puțin 8 caractere, o literă mare, o literă mică și un număr.</string>
-    <string name="email_error">Adresă de email invalidă</string>
+
+    <string name="register_button">Înregistrează-te</string>
+    <string name="register_validate_button">Confirmă</string>
+    <string name="register_title">Haide să îți creăm un cont</string>
+    <string name="register_subtitle">Acesta este primul pas către comunitatea auto/moto.</string>
+    <string name="register_username_hint">Email</string>
+    <string name="register_password_hint">Parolă</string>
+    <string name="register_repeat_password_hint">Rescrie Parola</string>
+    <string name="register_hide_password">Ascunde parola</string>
+    <string name="register_show_password">Arată parola</string>
+    <string name="register_error">Nume de utilizator sau parolă incorecte</string>
+    <string name="register_validation_error">Ceva n-a mers cum trebuie</string>
+    <string name="register_validation_title">Încă un pas</string>
+    <string name="register_validation_subtitle">Doar introdu codul primit pe email și ești gata să începi.</string>
 
     <!-- Feed Strings -->
     <string name="feed_error">Eroare la încărcarea feed-ului</string>

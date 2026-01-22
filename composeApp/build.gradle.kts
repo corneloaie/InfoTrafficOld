@@ -18,7 +18,7 @@ kotlin {
             .configureEach {
                 compilerOptions {
                     jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
-                    languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_0
+                    languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_2
                 }
             }
     }
@@ -43,7 +43,7 @@ kotlin {
             implementation(compose.animation)
             implementation(compose.components.resources)
             implementation(compose.components.uiToolingPreview)
-            implementation(compose.material3)
+            implementation(libs.material3)
             implementation(compose.materialIconsExtended)
             implementation(compose.runtimeSaveable)
             implementation(libs.bundles.ktor)
@@ -58,7 +58,6 @@ kotlin {
             implementation(libs.bundles.stately)
             implementation(libs.bundles.androidx.lifecycle)
             implementation(libs.navigation)
-            implementation(libs.paging)
         }
 
         commonTest.dependencies {
@@ -74,6 +73,7 @@ kotlin {
             implementation(libs.androidx.activity.compose)
             implementation(libs.firebase.crashlytics)
             implementation(libs.firebase.analytics)
+            implementation(compose.uiTooling)
         }
 
         iosMain.dependencies {
@@ -81,7 +81,7 @@ kotlin {
         }
     }
 
-    task("testClasses")
+    tasks.register("testClasses")
 }
 
 android {

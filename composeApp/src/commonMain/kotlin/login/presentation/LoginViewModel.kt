@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import login.domain.LoginRepository
-import login.domain.model.UserCredentials
+import login.domain.model.LoginUserCredentials
 import login.presentation.LoginState.PartialState
 import org.jetbrains.compose.resources.getString
 import pro.respawn.apiresult.onError
@@ -29,17 +29,10 @@ class LoginViewModel(
             LoginIntent.ForgotPassword -> TODO()
             is LoginIntent.Login -> login(intent.username, intent.password)
 
-            LoginIntent.Register -> TODO()
+            LoginIntent.Register -> navigateToRegister()
             is LoginIntent.PasswordChanged -> onPasswordChangedTextChanged(intent.password)
             is LoginIntent.UsernameChanged -> onUsernameChangedTextChanged(intent.username)
         }
-
-    private fun onUsernameChangedTextChanged(username: String): Flow<PartialState> =
-        flowOf(PartialState.UsernameChanged(username))
-
-    private fun onPasswordChangedTextChanged(password: String): Flow<PartialState> =
-        flowOf(PartialState.PasswordChanged(password))
-
 
     override fun reduceUiState(
         previousState: LoginState,
@@ -62,10 +55,20 @@ class LoginViewModel(
         PartialState.Success -> previousState.copy(isError = false, isLoading = false)
     }
 
+    private fun onUsernameChangedTextChanged(username: String): Flow<PartialState> =
+        flowOf(PartialState.UsernameChanged(username))
+
+    private fun onPasswordChangedTextChanged(password: String): Flow<PartialState> =
+        flowOf(PartialState.PasswordChanged(password))
+
+    private fun navigateToRegister(): Flow<PartialState> = flow {
+        sendEffect(LoginEffect.NavigateToRegister)
+    }
+
     private fun login(username: String, password: String): Flow<PartialState> =
         flow {
             emit(PartialState.Loading)
-            loginRepository.loginUser(UserCredentials(email = username.trim(), password = password.trim()))
+            loginRepository.loginUser(LoginUserCredentials(email = username.trim(), password = password.trim()))
                 .onSuccess {
                     emit(PartialState.Success)
                     sendEffect(LoginEffect.LoginSuccess)

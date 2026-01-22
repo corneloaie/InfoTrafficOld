@@ -5,7 +5,7 @@ import androidx.navigation.compose.composable
 import app.domain.Screen
 import app.presentation.AppIntent
 import login.presentation.LoginViewModel
-import login.presentation.ui.LoginScreen
+import login.presentation.ui.LoginScreenSetup
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
@@ -23,7 +23,7 @@ fun NavGraphBuilder.provideLoginScene(onAcceptIntent: (AppIntent) -> Unit) {
     composable<Screen.Login> {
         onAcceptIntent(AppIntent.ShowBottomNavigationAndFloatingAb(false))
         val loginViewModel = koinViewModel<LoginViewModel>()
-        LoginScreen(loginViewModel) { appIntent ->
+        LoginScreenSetup(loginViewModel) { appIntent ->
             onAcceptIntent(appIntent)
         }
     }

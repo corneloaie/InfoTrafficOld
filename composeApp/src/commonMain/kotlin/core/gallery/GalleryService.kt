@@ -4,5 +4,5 @@ import kotlinx.coroutines.flow.Flow
 import pro.respawn.apiresult.ApiResult
 
 interface GalleryService {
-    suspend fun selectImage(): Flow<ApiResult<ByteArray>>
+    suspend fun selectImage(): Flow<ApiResult<String>>
 }

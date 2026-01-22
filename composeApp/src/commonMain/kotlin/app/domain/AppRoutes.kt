@@ -5,7 +5,6 @@ import androidx.compose.material.icons.automirrored.rounded.Chat
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Public
-import feed.domain.model.Post
 import infotraffic.composeapp.generated.resources.Res
 import infotraffic.composeapp.generated.resources.chat
 import infotraffic.composeapp.generated.resources.feed
@@ -21,9 +20,9 @@ import kotlinx.serialization.Serializable
  */
 val bottomNavItems = listOf(
     Triple(Screen.Feed, Res.string.feed, Icons.Rounded.Home),
-    Triple(Screen.Profile, Res.string.profile, Icons.Rounded.Person),
     Triple(Screen.Notifications, Res.string.notifications, Icons.Rounded.Public),
     Triple(Screen.Chat, Res.string.chat, Icons.AutoMirrored.Rounded.Chat),
+    Triple(Screen.Profile, Res.string.profile, Icons.Rounded.Person),
 )
 
 @Serializable
@@ -31,6 +30,12 @@ sealed interface Screen {
 
     @Serializable
     data object Login : Screen
+
+    @Serializable
+    data object Register : Screen
+
+    @Serializable
+    data object Main : Screen
 
     @Serializable
     data object Feed : Screen

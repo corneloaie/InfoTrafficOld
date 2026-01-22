@@ -49,7 +49,11 @@ fun AppBottomBar(
                 onClick = {
                     navController.navigate(
                         route = navItem.first, navOptions {
+                            popUpTo(Screen.Main) {
+                                saveState = true
+                            }
                             launchSingleTop = true
+                            restoreState = true
                         }
                     )
                 }

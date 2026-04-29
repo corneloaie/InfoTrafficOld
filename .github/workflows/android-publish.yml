@@ -25,7 +25,7 @@ jobs:
 
       - name: Decode Keystore
         id: decoded_keystore
-        uses: timheuer/base64-to-file@v1
+        uses: timheuer/base64-to-file@v2
         with:
           fileName: 'release.jks'
           fileDir: './composeApp/keystore/'
